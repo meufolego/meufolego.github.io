@@ -41,7 +41,9 @@
   --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%}
-html{padding-top:env(safe-area-inset-top,0px)}
+html{padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:clip;overscroll-behavior:none}
+body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
 img{max-width:100%}
 [hidden]{display:none!important}
@@ -245,9 +247,18 @@ label.f textarea{min-height:84px;resize:vertical;line-height:1.45}
 .ring{display:flex;align-items:center;gap:14px}
 .hand{font-family:var(--hand);color:var(--pink);font-size:22px;line-height:1.1}
 .strat p{margin:0} .strat ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
-.sheet{position:fixed;inset:auto 0 0 0;background:var(--panel);border-radius:20px 20px 0 0;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:45;box-shadow:0 -20px 60px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:12px}
-.sheet-bg{position:fixed;inset:0;background:rgba(30,10,20,.4);z-index:44}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);background:var(--panel);border-radius:26px 0 0 26px;padding:calc(18px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) 16px;z-index:45;box-shadow:-24px 0 60px rgba(30,10,20,.3);display:flex;flex-direction:column;gap:14px;overflow-y:auto;overscroll-behavior:contain;animation:drawerIn .3s cubic-bezier(.2,.8,.2,1)}
+.sheet-bg{position:fixed;inset:0;background:rgba(30,10,20,.45);z-index:44;animation:fadeIn .25s ease}
 .sheet nav.menu a{font-size:15px;padding:11px 10px}
+.sheet .sh-head{display:flex;align-items:center;gap:8px}
+.sheet .sh-head .me{flex:1}
+.sheet .sh-foot{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+#sheet.closing .sheet{animation:drawerOut .22s ease forwards}
+#sheet.closing .sheet-bg{animation:fadeOut .22s ease forwards}
+@keyframes drawerIn{from{transform:translateX(100%)}to{transform:none}}
+@keyframes drawerOut{to{transform:translateX(100%)}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes fadeOut{to{opacity:0}}
 
 @media (max-width:1180px){.gHome{grid-template-columns:1fr 1fr}.gHome .span2{grid-column:1/-1}.gHome2{grid-template-columns:1fr 1fr}.gHome2>:first-child{grid-column:1/-1}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.mgrid{grid-template-columns:1fr;overflow:auto}.mleft{border-right:0;border-bottom:1px solid var(--line);overflow:visible}.mright{overflow:visible}.pubgrid{grid-template-columns:1fr}}
@@ -255,12 +266,14 @@ label.f textarea{min-height:84px;resize:vertical;line-height:1.45}
   .app,.app.collapsed{grid-template-columns:1fr}
   aside.side{display:none}
   .mtop{display:flex;justify-content:space-between;align-items:center;margin:0 auto 14px;max-width:1200px}
-  main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px calc(96px + env(safe-area-inset-bottom,0px))}
-  .fab{display:none}
-  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--panel);border-top:1px solid var(--line);padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));justify-content:space-around;align-items:center}
-  .tabbar a,.tabbar button.tb{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:700;color:var(--muted);text-decoration:none;border:0;background:transparent;padding:4px 8px;cursor:pointer}
-  .tabbar a[aria-current="page"]{color:var(--pink-deep)}
-  .tabbar .plus{width:48px;height:48px;border-radius:99px;background:var(--ink);color:var(--bg);border:0;font-size:24px;margin-top:-18px;box-shadow:0 8px 20px rgba(0,0,0,.25);cursor:pointer}
+  main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px calc(150px + env(safe-area-inset-bottom,0px))}
+  input,select,textarea{font-size:16px!important}
+  .fab{right:max(18px,env(safe-area-inset-right,0px));bottom:calc(98px + env(safe-area-inset-bottom,0px));width:50px;height:50px;background:var(--pink);color:#fff;font-size:26px;box-shadow:0 10px 24px rgba(200,40,110,.35)}
+  .toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
+  .tabbar{display:flex;position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;background:#241a1e;border:1px solid rgba(255,255,255,.1);border-radius:32px;padding:7px;gap:2px;justify-content:space-between;align-items:stretch;box-shadow:0 16px 36px rgba(30,10,20,.38),0 2px 8px rgba(0,0,0,.18)}
+  .tabbar a,.tabbar button.tb{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700;color:rgba(255,255,255,.6);text-decoration:none;border:0;background:transparent;padding:9px 2px 8px;border-radius:25px;cursor:pointer;white-space:nowrap;font-family:var(--body);transition:background .2s,color .2s}
+  .tabbar svg.i{width:22px;height:22px}
+  .tabbar a[aria-current="page"],.tabbar button.tb[aria-expanded="true"]{background:rgba(255,255,255,.09);color:#ff5c9a}
   .gHome,.gHome2,.g3,.g2{grid-template-columns:1fr}
   .gHome .span2,.gHome2>:first-child{grid-column:auto}
   .form{grid-template-columns:1fr}
@@ -404,7 +417,7 @@ async function bootDemo(){
 }
 const notConfigured = () => !window.FOLEGO || !FOLEGO.firebase || /COLE_/.test(FOLEGO.firebase.apiKey || "COLE_");
 async function bootDb(){
-  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && notConfigured() && await bootDemo()) return;
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && (notConfigured() || /[?&]demo\b/.test(location.search)) && await bootDemo()) return;
   if (!window.firebase || notConfigured()) { S.dbError = "config"; render(); return; }
   firebase.initializeApp(FOLEGO.firebase);
   AUTH = firebase.auth(); FDB = firebase.firestore();
@@ -542,16 +555,20 @@ function navHtml(cur){
 function renderChrome(){
   const cur = route();
   document.getElementById("nav").innerHTML = navHtml(cur);
-  const ls = lastSync();
-  document.getElementById("sync").innerHTML = `<i class="dot ${ls ? "on" : "off"}"></i><span>${ls ? "Sincronizado " + new Date(ls).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "Aguardando 1ª sincronização"}</span>`;
+  document.getElementById("sync").innerHTML = syncHtml();
   document.getElementById("theme").innerHTML = themeButtons();
-  document.getElementById("tabbar").innerHTML = [["geral","Geral"],["conteudo","Conteúdo"]].map(([k, l]) => `<a href="#${k}" ${k === cur ? 'aria-current="page"' : ""}>${ico(k)}${l}</a>`).join("") + `<button class="plus" data-act="new-content" aria-label="Novo conteúdo">+</button>` + [["bau","Baú"]].map(([k, l]) => `<a href="#${k}" ${k === cur ? 'aria-current="page"' : ""}>${ico(k)}${l}</a>`).join("") + `<button class="tb" data-act="sheet">${ico("menu")}Menu</button>`;
+  const open = !!document.querySelector("#sheet .sheet") && !document.getElementById("sheet").classList.contains("closing");
+  const tb = `${[["geral","Início"],["conteudo","Conteúdo"],["bau","Baú"],["analises","Análises"]].map(([k, l]) => `<a href="#${k}" ${k === cur && !open ? 'aria-current="page"' : ""}>${ico(k)}<span>${l}</span></a>`).join("")}<button class="tb" data-act="sheet" aria-expanded="${open}" aria-label="Mais opções">${ico("menu")}<span>Mais</span></button>`;
+  const tbEl = document.getElementById("tabbar"); if (tbEl.innerHTML !== tb) tbEl.innerHTML = tb;
 }
+function syncHtml(){ const ls = lastSync(); return `<i class="dot ${ls ? "on" : "off"}"></i><span>${ls ? "Sincronizado " + new Date(ls).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "Aguardando 1ª sincronização"}</span>`; }
+let LAST_VIEW = "";
 function render(){
   renderChrome();
   const fn = { geral: vGeral, conteudo: vConteudo, bau: vBau, analises: vAnalises, repost: vRepost, meta: vMeta, parcerias: vParcerias, radar: vRadar, estrategia: vEstrategia }[route()];
   const v = document.getElementById("view"); const ae = document.activeElement && document.activeElement.id; const val = ae && document.getElementById(ae) ? document.getElementById(ae).value : null;
-  const sy = window.scrollY; v.innerHTML = dbBanner() + fn(); window.scrollTo(0, sy);
+  const html = dbBanner() + fn(); if (html === LAST_VIEW && v.childElementCount) return; LAST_VIEW = html;
+  const sy = window.scrollY; v.style.minHeight = v.offsetHeight + "px"; v.innerHTML = html; window.scrollTo(0, sy); requestAnimationFrame(() => { v.style.minHeight = ""; });
   if (ae && v.querySelector("#" + ae)) { const el = v.querySelector("#" + ae); if (val !== null && "value" in el) el.value = val; el.focus(); }
 }
 addEventListener("hashchange", () => { closeSheet(); render(); window.scrollTo(0, 0); });
@@ -562,8 +579,21 @@ function dbBanner(){
   if (S.dbError === "revoked") return `<div class="banner warn"><div><b>O acesso a este sistema mudou.</b>Recarregue a página.</div></div>`;
   return "";
 }
-function openSheet(){ document.getElementById("sheet").innerHTML = `<div class="sheet-bg" data-act="sheet-close"></div><div class="sheet" role="dialog" aria-label="Menu"><nav class="menu">${navHtml(route())}</nav><div class="theme" role="group" aria-label="Tema">${themeButtons()}</div></div>`; }
-function closeSheet(){ document.getElementById("sheet").innerHTML = ""; }
+function openSheet(){
+  const sh = document.getElementById("sheet"); const again = !!sh.querySelector(".sheet") && !sh.classList.contains("closing"); sh.classList.remove("closing");
+  sh.innerHTML = `<div class="sheet-bg" data-act="sheet-close"${again ? ' style="animation:none"' : ""}></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Menu"${again ? ' style="animation:none"' : ""}>
+    <div class="sh-head"><div class="me"><img src="avatar.jpg" alt="Foto da Thais"><div class="who"><b>Thais Kaufmann</b><span>@thais.kaufmann_</span></div></div><button class="iconbtn" data-act="sheet-close" aria-label="Fechar menu"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <nav class="menu">${navHtml(route())}</nav>
+    <div class="sh-foot"><div class="sync">${syncHtml()}</div><div class="theme" role="group" aria-label="Tema">${themeButtons()}</div><button class="btn wide" data-act="logout">Sair da conta</button></div>
+  </div>`;
+  document.documentElement.style.overflow = "hidden"; renderChrome();
+}
+function closeSheet(){
+  const sh = document.getElementById("sheet"); document.documentElement.style.overflow = "";
+  if (!sh.querySelector(".sheet") || sh.classList.contains("closing")) return;
+  sh.classList.add("closing"); renderChrome();
+  setTimeout(() => { if (sh.classList.contains("closing")) { sh.innerHTML = ""; sh.classList.remove("closing"); } }, 230);
+}
 
 /* ===================== GERAL ===================== */
 function vGeral(){
@@ -899,7 +929,7 @@ document.addEventListener("click", async e => {
   const b = e.target.closest("[data-act]"); if (!b) return; const a = b.dataset.act;
   if (a === "collapse") { S.ui.collapsed = !S.ui.collapsed; store.set("collapsed", S.ui.collapsed ? "1" : "0"); applyCollapse(); }
   else if (a === "theme") { S.ui.theme = b.dataset.v; store.set("theme", S.ui.theme); applyTheme(); renderChrome(); if (document.querySelector(".sheet")) openSheet(); }
-  else if (a === "sheet") openSheet(); else if (a === "sheet-close") closeSheet();
+  else if (a === "sheet") { const sh = document.getElementById("sheet"); if (sh.querySelector(".sheet") && !sh.classList.contains("closing")) closeSheet(); else openSheet(); } else if (a === "sheet-close") closeSheet();
   else if (a === "new-content") { closeSheet(); openContent(null, { data: b.dataset.date, status: b.dataset.status }); }
   else if (a === "plan-week" || a === "goto-esteira") { S.ui.cview = "esteira"; store.set("cview", "esteira"); location.hash = "conteudo"; render(); }
   else if (a === "cview") { S.ui.cview = b.dataset.v; store.set("cview", b.dataset.v); render(); }
