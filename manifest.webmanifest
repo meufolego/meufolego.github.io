@@ -1,0 +1,16 @@
+{
+  "name": "Fôlego",
+  "short_name": "Fôlego",
+  "description": "O sistema de conteúdo da Thais Kaufmann.",
+  "start_url": "./#geral",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF6F8",
+  "theme_color": "#E2407F",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
