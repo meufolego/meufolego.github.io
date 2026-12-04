@@ -428,6 +428,24 @@ dialog.quick{width:min(470px,calc(100vw - 24px));max-height:calc(100dvh - 40px);
 }
 @media (max-width:420px){.g4{grid-template-columns:1fr 1fr}.kpi b{font-size:22px}.big{font-size:28px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* inspirações */
+.icards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
+.icard{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--h);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);min-width:0}
+.icard.used{opacity:.6}
+.icard-h{display:flex;gap:10px;align-items:center;min-width:0}
+.icard-h .ic{width:42px;height:52px;border-radius:10px;background:linear-gradient(135deg,var(--pink-soft),var(--violet-bg));display:grid;place-items:center;font-size:19px;flex:none}
+.icard-h b{display:block} .icard-h .mini{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.igostei{font-family:var(--hand);font-size:19px;color:var(--pink-deep);line-height:1.15}
+.ist{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--b);color:var(--c);align-self:flex-start}
+.iana{background:var(--panel2);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;margin:0}
+.iana dt{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.iana dd{margin:0}
+.iana .hook{font-family:var(--display);font-size:17px;font-weight:700;line-height:1.25}
+.islot{display:inline-flex;gap:6px;align-items:center;font-weight:800;background:var(--violet-bg);color:var(--violet);border-radius:10px;padding:5px 9px;font-size:12px}
+.icuid{font-size:12px;color:var(--ink2);background:var(--warn-bg);border-radius:10px;padding:8px 10px}
+.ifoot{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ipaste{background:var(--panel2);border:0;border-radius:12px;font:800 12px var(--body);padding:0 12px;color:var(--pink-deep);cursor:pointer;white-space:nowrap}
+.composer textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:500 14px var(--body);background:var(--bg);color:var(--ink);resize:vertical;min-height:56px}
 </style>
 
 </head>
@@ -940,8 +958,8 @@ dlg.addEventListener("click", async e => {
 
 /* ===================== BAÚ ===================== */
 const TIPOS = [["ideia","Ideia"],["pergunta","Pergunta da audiência"],["extra","Extra (lifestyle)"],["radar","Do radar"]];
-const TCOL = { ideia: "#E2407F", pergunta: "#2F7FE0", extra: "#8A4FE0", radar: "#F08A24" };
-const TSHORT = { ideia: "Ideia", pergunta: "Pergunta", extra: "Extra", radar: "Do radar" };
+const TCOL = { ideia: "#E2407F", pergunta: "#2F7FE0", extra: "#8A4FE0", radar: "#F08A24", inspiracao: "#6D3FC0" };
+const TSHORT = { ideia: "Ideia", pergunta: "Pergunta", extra: "Extra", radar: "Do radar", inspiracao: "Inspiração" };
 const audioSrc = u => /^data:audio\/(webm|ogg|mp4|mpeg|aac|x-m4a)(;codecs=[\w.,]+)?;base64,[A-Za-z0-9+/=]+$/.test(String(u || "")) ? String(u) : null;
 const mmss = s => Math.floor((s || 0) / 60) + ":" + pad(Math.round(s || 0) % 60);
 let REC = null; // gravação de áudio em andamento: { mr, chunks, t0, timer, stream, form }
@@ -965,16 +983,57 @@ function ideaSquare(i){
     <div class="isq-f"><span class="mini">${i.criadoEm ? esc(dShort(i.criadoEm.slice(0, 10))) : ""}</span><span style="display:flex;gap:4px"><button class="iconbtn" data-act="idel" data-id="${esc(i.id)}" aria-label="Apagar ideia"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg></button><button class="btn sm dark" data-act="ito" data-id="${esc(i.id)}">Virar conteúdo</button></span></div>
   </article>`;
 }
+const IGOST = ["o gancho","o formato","o áudio","o tema","a edição","a legenda"];
+const IVER = { combina: ["var(--good-bg)","var(--good)","combina"], ajuste: ["var(--warn-bg)","var(--warn)","combina com ajuste"], nao: ["var(--bad-bg)","var(--bad)","não combina"] };
+const igWho = l => { const m = String(l || "").match(/instagram\.com\/(?!p\/|reel\/|reels\/|tv\/)([A-Za-z0-9._]+)/); return m ? "@" + m[1] : "post do Instagram"; };
+const igKind = l => /\/(reel|reels)\//.test(l || "") ? "reel" : /\/p\//.test(l || "") ? "post" : "link";
+function inspCard(i){
+  const a = i.ana || {}, st = i.usada ? "usada" : i.status === "analisada" && a.versao ? "analisada" : "fila";
+  const v = IVER[a.veredito] || IVER.combina, h = st === "fila" ? "#B9A6B0" : st === "usada" ? "#2EA36A" : "#6D3FC0", url = httpsOnly(i.link);
+  const badge = st === "fila" ? `<span class="ist" style="--b:var(--panel2);--c:var(--muted)">⏳ ${i.pedirOutra ? "pedido de outra versão · " : ""}na fila · o radar analisa de manhã</span>`
+    : st === "usada" ? '<span class="ist" style="--b:var(--good-bg);--c:var(--good)">✓ virou conteúdo</span>'
+    : `<span class="ist" style="--b:${v[0]};--c:${v[1]}">● ${v[2]}</span>`;
+  return `<article class="icard ${st === "usada" ? "used" : ""}" style="--h:${h}">
+    <div class="icard-h"><div class="ic">${igKind(i.link) === "reel" ? "🎬" : "🖼️"}</div><div style="flex:1;min-width:0"><b>${esc(i.quem || igWho(i.link))} <span class="mini" style="display:inline">· ${esc(igKind(i.link))}</span></b><span class="mini">${esc(String(i.link || "").replace(/^https?:\/\/(www\.)?/, ""))}</span></div>${url ? `<button class="btn sm" data-href="${esc(url)}">Abrir</button>` : ""}</div>
+    ${i.texto && i.texto !== i.link ? `<div class="igostei">"${esc(i.texto)}"</div>` : ""}
+    ${(i.tags || []).length ? `<div class="chips">${i.tags.map(t => `<span class="chip" style="cursor:default;padding:3px 9px;font-size:11px">gostei de ${esc(t)}</span>`).join("")}</div>` : ""}
+    ${badge}
+    ${st !== "fila" && a.versao ? `<dl class="iana">
+      ${a.oque ? `<div><dt>O que é</dt><dd>${esc(a.oque)}</dd></div>` : ""}
+      ${a.formula ? `<div><dt>Fórmula</dt><dd>${esc(a.formula)}</dd></div>` : ""}
+      <div><dt>Sua versão</dt><dd class="hook">${esc(a.versao)}</dd>${a.sub ? `<dd class="mini">${esc(a.sub)}</dd>` : ""}</div>
+      ${a.slot ? `<div><dt>Onde encaixa</dt><dd><span class="islot">🗓️ ${esc(a.slot)}</span></dd></div>` : ""}
+      ${a.cuidado ? `<div class="icuid">⚠️ ${esc(a.cuidado)}</div>` : ""}
+    </dl>` : ""}
+    <div class="ifoot"><span class="mini">${i.criadoEm ? esc(dShort(i.criadoEm.slice(0, 10))) : ""}</span><span style="flex:1"></span>
+      ${st === "analisada" ? `<button class="btn sm ghost" data-act="iouter" data-id="${esc(i.id)}">Pedir outra versão</button><button class="btn sm dark" data-act="iuse" data-id="${esc(i.id)}">Virar conteúdo</button>` : ""}
+      <button class="iconbtn" data-act="idel" data-id="${esc(i.id)}" aria-label="Apagar inspiração"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg></button></div>
+  </article>`;
+}
+function vInsp(){
+  const f = S.ui.inspF || "todas", g = S.ui.inspG || [];
+  const all = S.ideias.filter(i => i.tipo === "inspiracao").sort((a, b) => (b.criadoEm || "").localeCompare(a.criadoEm || ""));
+  const isA = i => i.status === "analisada" && i.ana && i.ana.versao;
+  const list = all.filter(i => f === "todas" ? !i.usada : f === "fila" ? !i.usada && !isA(i) : f === "prontas" ? !i.usada && isA(i) : i.usada);
+  return `<form class="composer" data-form="insp">
+    <div class="composer-row"><input id="il" name="link" placeholder="Cole o link do post (instagram.com/reel/…)" inputmode="url" autocomplete="off" aria-label="Link da inspiração"><button type="button" class="ipaste" data-act="ipaste">Colar</button><button class="btn dark send" type="submit" aria-label="Guardar inspiração"><span>Guardar</span><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    <div class="chips" style="flex-wrap:wrap"><span class="mini" style="align-self:center">gostei de:</span>${IGOST.map(x => `<button type="button" class="chip" data-act="igost" data-v="${esc(x)}" aria-pressed="${g.includes(x)}">${esc(x)}</button>`).join("")}</div>
+    <textarea name="nota" id="in" placeholder="Se quiser, fala com as suas palavras (ex.: queria fazer isso com os pets)" aria-label="O que você gostou">${esc(S.ui.inspN || "")}</textarea>
+    <span class="mini">No Instagram: Compartilhar → Copiar link. Toda manhã o radar olha o post e escreve aqui embaixo a sua versão e o dia que encaixa.</span>
+  </form>
+  <div class="chips scrollx" role="group" aria-label="Filtro">${[["todas","Todas"],["fila","Na fila"],["prontas","Analisadas"],["usadas","Viraram conteúdo"]].map(([k, l]) => `<button class="chip" data-act="ifilter" data-v="${k}" aria-pressed="${f === k}">${l}</button>`).join("")}</div>
+  ${list.length ? `<div class="icards">${list.map(inspCard).join("")}</div>` : '<div class="empty">Nada aqui ainda. Viu um post que gostou? Cola o link acima.</div>'}`;
+}
 function vBau(){
   const f = S.ui.bauF, q = S.ui.bauQ.toLowerCase(), t = today();
   const old = i => i.criadoEm && i.criadoEm.slice(0, 10) < iso(addDays(t, -30));
-  let list = S.ideias.filter(i => f === "todas" ? !i.usada : f === "fav" ? i.fav : f === "parada" ? old(i) && !i.usada : f === "usadas" ? i.usada : f === "audio" ? !!audioSrc(i.audio) : i.tipo === f && !i.usada);
+  let list = S.ideias.filter(i => i.tipo !== "inspiracao").filter(i => f === "todas" ? !i.usada : f === "fav" ? i.fav : f === "parada" ? old(i) && !i.usada : f === "usadas" ? i.usada : f === "audio" ? !!audioSrc(i.audio) : i.tipo === f && !i.usada);
   if (q) list = list.filter(i => (i.texto + " " + (i.detalhe || "")).toLowerCase().includes(q));
   list.sort((a, b) => (b.criadoEm || "").localeCompare(a.criadoEm || ""));
   const gs = [...S.ganchos].sort((a, b) => (num(b.views) || 0) - (num(a.views) || 0));
   return `
-  <div class="ph"><div><div class="eyebrow">ideias · perguntas · ganchos</div><h1>Baú</h1></div><div class="seg" role="group">${[["visao","Baú de ideias"],["ganchos","Fábrica de ganchos"]].map(([k, l]) => `<button data-act="bview" data-v="${k}" aria-pressed="${(S.ui.bview || "visao") === k}">${l} ${k === "visao" ? S.ideias.filter(i => !i.usada).length : S.ganchos.length}</button>`).join("")}</div></div>
-  ${(S.ui.bview || "visao") === "visao" ? `
+  <div class="ph"><div><div class="eyebrow">ideias · inspirações · ganchos</div><h1>Baú</h1></div><div class="seg" role="group">${[["visao","Ideias"],["insp","Inspirações"],["ganchos","Ganchos"]].map(([k, l]) => `<button data-act="bview" data-v="${k}" aria-pressed="${(S.ui.bview || "visao") === k}">${l} ${k === "visao" ? S.ideias.filter(i => !i.usada && i.tipo !== "inspiracao").length : k === "insp" ? S.ideias.filter(i => i.tipo === "inspiracao" && !i.usada).length : S.ganchos.length}</button>`).join("")}</div></div>
+  ${S.ui.bview === "insp" ? vInsp() : (S.ui.bview || "visao") === "visao" ? `
   ${ideaComposer("bau")}
   <div class="bau-bar"><h2>Minhas ideias <span class="sub">(${list.length})</span></h2><label class="search" style="max-width:300px;flex:1;min-width:180px"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="bq" placeholder="Buscar por palavra-chave" value="${esc(S.ui.bauQ)}" aria-label="Buscar ideias"></label></div>
   <div class="chips scrollx" role="group" aria-label="Filtro">${[["todas","Todas"],["fav","★ Favoritas"],["ideia","Ideias"],["pergunta","Perguntas"],["extra","Extras"],["radar","Do radar"],["audio","Áudios"],["parada","Paradas há +30 dias"],["usadas","Já usadas"]].map(([k, l]) => `<button class="chip" data-act="bfilter" data-v="${k}" aria-pressed="${f === k}">${l}</button>`).join("")}</div>
@@ -1123,6 +1182,12 @@ document.addEventListener("click", async e => {
   else if (a === "aview") { S.ui.aview = b.dataset.v; if (route() !== "analises") location.hash = "analises"; else render(); }
   else if (a === "sort") { const k = b.dataset.k; S.ui.sort = S.ui.sort.k === k ? { k, d: -S.ui.sort.d } : { k, d: -1 }; render(); }
   else if (a === "bview") { S.ui.bview = b.dataset.v; render(); }
+  else if (a === "igost") { const v = b.dataset.v, g = S.ui.inspG || []; S.ui.inspG = g.includes(v) ? g.filter(x => x !== v) : [...g, v]; b.setAttribute("aria-pressed", S.ui.inspG.includes(v)); }
+  else if (a === "ifilter") { S.ui.inspF = b.dataset.v; render(); }
+  else if (a === "ipaste") { try { const t = await navigator.clipboard.readText(); const el = document.getElementById("il"); if (el) el.value = t.trim(); } catch (_) { toast("Toque e segure no campo pra colar"); document.getElementById("il")?.focus(); } }
+  else if (a === "iouter") { const i = S.ideias.find(x => x.id === b.dataset.id); if (i && await saveDoc("ideias", i.id, { ...stripId(i), status: "fila", pedirOutra: true })) toast("O radar manda outra versão amanhã"); }
+  else if (a === "iuse") { const i = S.ideias.find(x => x.id === b.dataset.id); if (!i || !i.ana) return; const an = i.ana;
+    openQuick({ titulo: String(an.versao || "").slice(0, 90), pilar: PILARES.includes(an.pilar) ? an.pilar : "", data: /^\d{4}-\d{2}-\d{2}$/.test(an.data || "") ? an.data : "", hora: /^\d{2}:\d{2}$/.test(an.hora || "") ? an.hora : "", notas: ["Inspiração: " + (i.link || ""), an.sub, an.formula ? "Fórmula: " + an.formula : "", an.cuidado ? "Cuidado: " + an.cuidado : ""].filter(Boolean).join("\n"), fromIdea: i.id }); }
   else if (a === "bfilter") { S.ui.bauF = b.dataset.v; render(); }
   else if (a === "ifav") { const i = S.ideias.find(x => x.id === b.dataset.id); if (i) await saveDoc("ideias", i.id, { ...stripId(i), fav: !i.fav }); }
   else if (a === "idel") { if (b.dataset.confirm) delDoc("ideias", b.dataset.id); else { b.dataset.confirm = "1"; b.innerHTML = "<b style='font-size:11px'>apagar?</b>"; } }
@@ -1143,8 +1208,21 @@ document.addEventListener("input", e => {
   if (e.target.id === "bq") { S.ui.bauQ = e.target.value; clearTimeout(window._bq); window._bq = setTimeout(render, 250); }
   if (e.target.id === "q") searchFor(e.target.value);
   if (/^ni-/.test(e.target.id)) S.ui.niText = e.target.value;
+  if (e.target.id === "in") S.ui.inspN = e.target.value;
 });
 document.addEventListener("submit", async e => {
+  const fi = e.target.closest('[data-form="insp"]');
+  if (fi) { e.preventDefault(); const fd = new FormData(fi); let link = String(fd.get("link") || "").trim(); const nota = String(fd.get("nota") || "").trim();
+    if (!link) { toast("Cole o link do post"); return; }
+    const m = link.match(/https?:\/\/\S+/); if (m) link = m[0]; if (!/^https?:\/\//.test(link)) link = "https://" + link.replace(/^\/+/, "");
+    if (!/^https:\/\/([a-z0-9-]+\.)*(instagram\.com|tiktok\.com|youtube\.com|youtu\.be|pinterest\.com|pin\.it)\//i.test(link.replace(/^http:/, "https:"))) { toast("Esse link não parece de Instagram, TikTok, YouTube ou Pinterest"); return; }
+    link = link.replace(/^http:/, "https:").replace(/[?#].*$/, m => /img_index/.test(m) ? "" : m.startsWith("?") ? "" : m);
+    link = link.replace(/^https:\/\/(www\.|m\.)/i, "https://").replace(/\/?$/, "/");
+    const norm = u => String(u || "").replace(/^https?:\/\/(www\.|m\.)?/i, "").replace(/[?#].*$/, "").replace(/\/+$/, "").toLowerCase();
+    if (S.ideias.some(i => i.tipo === "inspiracao" && norm(i.link) === norm(link))) { toast("Esse post já está nas inspirações"); return; }
+    const tags = [...(S.ui.inspG || [])], prevG = S.ui.inspG, prevN = S.ui.inspN; S.ui.inspG = []; S.ui.inspN = ""; S.ui.inspF = "todas";
+    if (await saveDoc("ideias", null, { texto: nota || link, link, tipo: "inspiracao", tags, status: "fila", pilar: "", detalhe: "", fav: false, usada: false, criadoEm: new Date().toISOString() })) { fi.reset(); toast("Guardada · o radar analisa de manhã"); } else { S.ui.inspG = prevG; S.ui.inspN = prevN; }
+    return; }
   const f = e.target.closest('[data-form="ideia"]'); if (!f) return; e.preventDefault();
   const texto = String(new FormData(f).get("texto") || "").trim(); if (!texto) { toast("Escreva a ideia ou grave um áudio"); return; }
   const tipo = S.ui.niTipo || "ideia";
@@ -1203,7 +1281,7 @@ function playAudio(b){
 /* ===================== painel rápido de adicionar ===================== */
 let QK = null;
 function openQuick(p = {}){
-  QK = { tab: p.tab || "conteudo", titulo: p.titulo || "", data: p.data ?? iso(today()), hora: "18:00", pilar: p.pilar || "", formato: "Reel", status: p.status || "ideia", parceria: "", notas: p.notas || "", fromIdea: p.fromIdea || null };
+  QK = { tab: p.tab || "conteudo", titulo: p.titulo || "", data: p.data ?? iso(today()), hora: p.hora || "18:00", pilar: p.pilar || "", formato: "Reel", status: p.status || "ideia", parceria: "", notas: p.notas || "", fromIdea: p.fromIdea || null };
   dlg.classList.add("quick"); drawQuick(); if (!dlg.open) dlg.showModal();
   setTimeout(() => { const t = dlg.querySelector(".qk-title, .composer input"); if (t && !window.matchMedia("(max-width:820px)").matches) t.focus(); }, 30);
 }
