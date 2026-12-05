@@ -437,6 +437,11 @@ dialog.quick{width:min(470px,calc(100vw - 24px));max-height:calc(100dvh - 40px);
 .rd-b a{color:var(--pink-deep);font-weight:700}
 .rd-f{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
 .isq .rdbtn{font-size:12px} .isq-dt{white-space:nowrap;margin-left:6px} .isq-t.can-read{cursor:pointer} .isq-t.can-read:hover{text-decoration:underline;text-decoration-color:var(--line)}
+.fb{border-top:1px solid var(--line);padding:12px 16px;display:flex;flex-direction:column;gap:8px;background:var(--panel2)}
+.fb b{font-size:13px} .fb .chips{flex-wrap:wrap} .rd-b{min-height:80px;flex:1 1 auto}
+.fb textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:500 14px var(--body);background:var(--panel);color:var(--ink);resize:vertical;min-height:64px}
+.fb-old{background:var(--panel);border-radius:12px;padding:8px 10px;font-size:13px;white-space:pre-wrap}
+.fbdot{font-size:12px;margin-left:6px}
 /* inspirações */
 .icards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
 .icard{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--h);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);min-width:0}
@@ -985,7 +990,7 @@ function ideaComposer(where){
 function ideaSquare(i){
   const a = audioSrc(i.audio), h = TCOL[i.tipo] || "#9A8590";
   return `<article class="isq ${i.usada ? "used" : ""}" style="--h:${h}">
-    <div class="isq-top"><span style="display:flex;align-items:center;min-width:0"><span class="pt" style="--h:${h}">${a ? "🎙 " : ""}${esc(TSHORT[i.tipo] || i.tipo || "Ideia")}</span>${i.criadoEm ? `<span class="mini isq-dt">${esc(dShort(i.criadoEm.slice(0, 10)))}</span>` : ""}</span><button class="iconbtn star" data-act="ifav" data-id="${esc(i.id)}" aria-label="${i.fav ? "Tirar dos favoritos" : "Favoritar"}" aria-pressed="${!!i.fav}">${i.fav ? "★" : "☆"}</button></div>
+    <div class="isq-top"><span style="display:flex;align-items:center;min-width:0"><span class="pt" style="--h:${h}">${a ? "🎙 " : ""}${esc(TSHORT[i.tipo] || i.tipo || "Ideia")}</span>${i.criadoEm ? `<span class="mini isq-dt">${esc(dShort(i.criadoEm.slice(0, 10)))}</span>` : ""}${i.feedback && i.feedback.texto ? `<span class="fbdot" title="Você deu feedback">💬</span>` : ""}</span><button class="iconbtn star" data-act="ifav" data-id="${esc(i.id)}" aria-label="${i.fav ? "Tirar dos favoritos" : "Favoritar"}" aria-pressed="${!!i.fav}">${i.fav ? "★" : "☆"}</button></div>
     <p class="isq-t${i.detalhe ? " can-read" : ""}"${i.detalhe ? ` data-act="iread" data-id="${esc(i.id)}" role="button" tabindex="0"` : ""}>${esc(i.texto)}</p>
     ${a ? `<button class="aud" data-act="aplay" data-id="${esc(i.id)}" aria-label="Ouvir áudio"><span class="pl">▶</span><span class="wave">${Array.from({ length: 18 }, (_, n) => `<i style="height:${30 + Math.round(Math.abs(Math.sin(n * 1.7 + i.texto.length)) * 70)}%"></i>`).join("")}</span><span class="mini">${mmss(i.dur)}</span></button>` : ""}
     ${i.detalhe ? `<div class="mini isq-d">${esc(i.detalhe)}</div>` : ""}
@@ -1021,11 +1026,20 @@ function inspCard(i){
 }
 function linkify(t){ return esc(t).replace(/https:\/\/[^\s<"']+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`); }
 function openRead(i){
-  closeRead(); const h = TCOL[i.tipo] || "#9A8590";
+  closeRead(); S.ui.fbId = i.id; S.ui.fbNota = undefined; const h = TCOL[i.tipo] || "#9A8590";
   const el = document.createElement("div"); el.className = "rd-bg"; el.id = "rd";
-  el.innerHTML = `<div class="rd" role="dialog" aria-modal="true" aria-label="${esc(i.texto)}"><div class="rd-h"><div style="flex:1;min-width:0"><span class="pt" style="--h:${h}">${esc(TSHORT[i.tipo] || "Ideia")}</span>${i.pilar ? " " + pilTag(i.pilar) : ""}<h2>${esc(i.texto)}</h2></div><button class="iconbtn" data-act="iread-close" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="rd-b">${linkify(i.detalhe || "")}</div><div class="rd-f">${i.usada ? '<span class="mini" style="align-self:center">já virou conteúdo</span>' : `<button class="btn dark" data-act="iread-to" data-id="${esc(i.id)}" style="flex:1">Virar conteúdo</button>`}<button class="btn" data-act="iread-close">Fechar</button></div></div>`;
+  el.innerHTML = `<div class="rd" role="dialog" aria-modal="true" aria-label="${esc(i.texto)}"><div class="rd-h"><div style="flex:1;min-width:0"><span class="pt" style="--h:${h}">${esc(TSHORT[i.tipo] || "Ideia")}</span>${i.pilar ? " " + pilTag(i.pilar) : ""}<h2>${esc(i.texto)}</h2></div><button class="iconbtn" data-act="iread-close" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="rd-b">${linkify(i.detalhe || "")}</div>${fbBlock(i)}<div class="rd-f">${i.usada ? '<span class="mini" style="align-self:center">já virou conteúdo</span>' : `<button class="btn dark" data-act="iread-to" data-id="${esc(i.id)}" style="flex:1">Virar conteúdo</button>`}<button class="btn" data-act="iread-close">Fechar</button></div></div>`;
   el.addEventListener("click", e => { if (e.target === el) closeRead(); });
   document.body.appendChild(el); document.body.style.overflow = "hidden";
+}
+const FBN = [["amei","💗 Amei"],["ajuste","✏️ Gostei, mas mudaria"],["nao","👎 Não é a minha cara"]];
+function fbBlock(i){
+  const f = i.feedback || {}, n = S.ui.fbNota !== undefined && S.ui.fbId === i.id ? S.ui.fbNota : (f.nota || "");
+  return `<form class="fb" data-form="fb" data-id="${esc(i.id)}"><b>O que você achou? ${String(i.id).startsWith("muse-") ? "(eu leio e passo pro Muse)" : "(eu leio e ajusto o radar)"}</b>
+    ${f.texto ? `<div class="fb-old"><span class="mini">Seu último feedback · ${esc(f.em ? dShort(f.em.slice(0, 10)) : "")} · ${f.lido ? "lido ✓" : "ainda não lido"}</span>\n${esc(f.texto)}</div>` : ""}
+    <div class="chips">${FBN.map(([k, l]) => `<button type="button" class="chip" data-act="fbnota" data-id="${esc(i.id)}" data-v="${k}" aria-pressed="${n === k}">${l}</button>`).join("")}</div>
+    <textarea name="texto" placeholder="Escreve do seu jeito: o que gostou, o que mudaria, se é a sua cara…" aria-label="Seu feedback"></textarea>
+    <button class="btn dark" type="submit">Enviar feedback</button></form>`;
 }
 function closeRead(){ const el = document.getElementById("rd"); if (el) el.remove(); document.body.style.overflow = ""; }
 document.addEventListener("keydown", e => { if (e.key === "Escape" && document.getElementById("rd")) closeRead(); });
@@ -1203,6 +1217,7 @@ document.addEventListener("click", async e => {
   else if (a === "bview") { S.ui.bview = b.dataset.v; render(); }
   else if (a === "iread") { const i = S.ideias.find(x => x.id === b.dataset.id); if (i) openRead(i); }
   else if (a === "iread-close") { closeRead(); }
+  else if (a === "fbnota") { S.ui.fbId = b.dataset.id; S.ui.fbNota = b.dataset.v; b.parentElement.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b)); }
   else if (a === "iread-to") { const id = b.dataset.id; closeRead(); const i = S.ideias.find(x => x.id === id); if (i) openQuick({ titulo: i.texto.slice(0, 90), pilar: PILARES.includes(i.pilar) ? i.pilar : "", notas: i.detalhe || "", data: "", fromIdea: i.id }); }
   else if (a === "igost") { const v = b.dataset.v, g = S.ui.inspG || []; S.ui.inspG = g.includes(v) ? g.filter(x => x !== v) : [...g, v]; b.setAttribute("aria-pressed", S.ui.inspG.includes(v)); }
   else if (a === "ifilter") { S.ui.inspF = b.dataset.v; render(); }
@@ -1233,6 +1248,14 @@ document.addEventListener("input", e => {
   if (e.target.id === "in") S.ui.inspN = e.target.value;
 });
 document.addEventListener("submit", async e => {
+  const fb = e.target.closest('[data-form="fb"]');
+  if (fb) { e.preventDefault(); const i = S.ideias.find(x => x.id === fb.dataset.id); if (!i) return;
+    const texto = String(new FormData(fb).get("texto") || "").trim(), nota = S.ui.fbId === i.id ? (S.ui.fbNota || "") : "";
+    if (!texto && !nota) { toast("Escolhe uma opção ou escreve o que achou"); return; }
+    const notaTxt = (FBN.find(x => x[0] === nota) || [, ""])[1];
+    const feedback = { nota, texto: [notaTxt, texto].filter(Boolean).join(" · "), em: new Date().toISOString(), lido: false };
+    if (await saveDoc("ideias", i.id, { ...stripId(i), feedback })) { toast("Feedback enviado · eu leio amanhã de manhã"); const ni = S.ideias.find(x => x.id === i.id) || { ...i, feedback }; openRead({ ...ni, feedback }); }
+    return; }
   const fi = e.target.closest('[data-form="insp"]');
   if (fi) { e.preventDefault(); const fd = new FormData(fi); let link = String(fd.get("link") || "").trim(); const nota = String(fd.get("nota") || "").trim();
     if (!link) { toast("Cole o link do post"); return; }
