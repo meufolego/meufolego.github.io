@@ -1354,7 +1354,12 @@ document.addEventListener("click", async e => {
   else if (a === "iread") { const i = S.ideias.find(x => x.id === b.dataset.id); if (i) openRead(i); }
   else if (a === "iread-close") { closeRead(); }
   else if (a === "fbnota") { S.ui.fbId = b.dataset.id; S.ui.fbNota = b.dataset.v; b.parentElement.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b)); }
-  else if (a === "iread-to") { const id = b.dataset.id; closeRead(); const i = S.ideias.find(x => x.id === id); if (i) openQuick({ titulo: i.texto.slice(0, 90), pilar: PILARES.includes(i.pilar) ? i.pilar : "", notas: i.detalhe || "", data: "", fromIdea: i.id }); }
+  else if (a === "iread-to") { const id = b.dataset.id; closeRead(); const i = S.ideias.find(x => x.id === id); if (i) openQuick({ titulo: i.texto.slice(0, 90), pilar: PILARES.includes(i.pilar) ? i.pilar : "", notas: [(i.partes || []).map(p => p.t + ":
+" + p.x).join("
+
+"), i.detalhe || ""].filter(Boolean).join("
+
+"), data: /^d{4}-d{2}-d{2}$/.test(i.data || "") ? i.data : "", hora: /^d{2}:d{2}$/.test(i.hora || "") ? i.hora : "", fromIdea: i.id }); }
   else if (a === "igost") { const v = b.dataset.v, g = S.ui.inspG || []; S.ui.inspG = g.includes(v) ? g.filter(x => x !== v) : [...g, v]; b.setAttribute("aria-pressed", S.ui.inspG.includes(v)); }
   else if (a === "ifilter") { S.ui.inspF = b.dataset.v; render(); }
   else if (a === "ipaste") { try { const t = await navigator.clipboard.readText(); const el = document.getElementById("il"); if (el) el.value = t.trim(); } catch (_) { toast("Toque e segure no campo pra colar"); document.getElementById("il")?.focus(); } }
@@ -1364,7 +1369,12 @@ document.addEventListener("click", async e => {
   else if (a === "bfilter") { S.ui.bauF = b.dataset.v; render(); }
   else if (a === "ifav") { const i = S.ideias.find(x => x.id === b.dataset.id); if (i) await saveDoc("ideias", i.id, { ...stripId(i), fav: !i.fav }); }
   else if (a === "idel") { if (b.dataset.confirm) delDoc("ideias", b.dataset.id); else { b.dataset.confirm = "1"; b.innerHTML = "<b style='font-size:11px'>apagar?</b>"; } }
-  else if (a === "ito") { const i = S.ideias.find(x => x.id === b.dataset.id); if (!i) return; openQuick({ titulo: i.texto.slice(0, 90), pilar: PILARES.includes(i.pilar) ? i.pilar : "", notas: i.detalhe || "", data: "", fromIdea: i.id }); }
+  else if (a === "ito") { const i = S.ideias.find(x => x.id === b.dataset.id); if (!i) return; openQuick({ titulo: i.texto.slice(0, 90), pilar: PILARES.includes(i.pilar) ? i.pilar : "", notas: [(i.partes || []).map(p => p.t + ":
+" + p.x).join("
+
+"), i.detalhe || ""].filter(Boolean).join("
+
+"), data: /^d{4}-d{2}-d{2}$/.test(i.data || "") ? i.data : "", hora: /^d{2}:d{2}$/.test(i.hora || "") ? i.hora : "", fromIdea: i.id }); }
   else if (a === "gcopy") { const g = S.ganchos.find(x => x.id === b.dataset.id); if (g) openContent(null, { titulo: "Novo gancho: " + (g.estrutura || ""), pilar: PILARES.includes(g.pilar) ? g.pilar : "", notas: "Estrutura: " + (g.estrutura || "") + "\nReferência: " + g.texto, data: "" }); }
   else if (a === "rall") { S.ui.rAll = !S.ui.rAll; render(); }
   else if (a === "rno") { await saveDoc("reposts", b.dataset.code, { decisao: "nao", em: new Date().toISOString() }); }
