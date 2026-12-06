@@ -137,6 +137,45 @@ h2{font-family:var(--display);font-size:19px;margin:0}
 .tabbar a.novo::after{content:"novo";position:absolute;margin:-14px 0 0 30px;background:var(--pink);color:#fff;font-size:8px;border-radius:99px;padding:0 4px;line-height:13px}
 .foot{bottom:78px !important;padding-bottom:10px !important}
 .wrap,.ed{padding-bottom:190px !important}
+.side{display:none}
+.rgrid,.edgrid{display:block}
+@media (min-width:900px){
+  .mtop,.tabbar{display:none}
+  body{padding-left:248px}
+  .proto{margin-left:-248px}
+  .side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:248px;background:#FFFDFD;border-right:1px solid var(--line);padding:18px 14px;z-index:5}
+  .side .logo span small{display:block;font:600 11px var(--body);color:var(--muted)}
+  .smenu{display:flex;flex-direction:column;gap:2px;margin-top:22px}
+  .smenu a{padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--ink2);font-weight:600;font-size:13.5px}
+  .smenu a:hover{background:var(--panel2)}
+  .smenu a.cur{background:var(--pink-soft);color:var(--pink-deep)}
+  .smenu em{font-style:normal;background:var(--pink);color:#fff;font-size:9px;border-radius:99px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+  .smenu hr{border:0;border-top:1px solid var(--line);margin:8px 4px}
+  .side .me{margin-top:auto;display:flex;gap:10px;align-items:center;font-size:13px}
+  .side .me small{display:block;color:var(--muted);font-size:11px}
+  .wrap{max-width:1040px;padding:28px 36px 60px !important}
+  .wrap h1{font-size:36px}
+  .wrap > .post{display:inline-grid;width:calc(50% - 6px);margin-right:8px;vertical-align:top}
+  .wrap > .post:nth-of-type(2n){margin-right:0}
+  .rgrid{display:grid;grid-template-columns:250px 1fr;gap:20px;align-items:start;margin-top:18px}
+  .rgrid .chips{flex-direction:column;margin:0;padding:0;overflow:visible}
+  .rgrid .chip{border-radius:14px;padding:10px 12px 10px 8px;font-size:13.5px}
+  .rcard{padding:28px 30px 24px}
+  .rtxt{font-size:32px}
+  .foot{position:static !important;background:none !important;padding:14px 0 0 270px !important}
+  .foot .in{max-width:none;justify-content:flex-end}
+  .foot .btn{flex:none;min-width:180px}
+  .ed{max-width:1180px;padding:24px 36px 40px !important}
+  .edgrid{display:grid;grid-template-columns:330px 1fr;grid-template-areas:"l r" "t t";gap:16px 24px;align-items:start}
+  .edL{grid-area:l}.edR{grid-area:r}.edgrid .tl{grid-area:t}
+  .tela{width:270px}
+  .edR .tools{margin-top:8px}
+  .ed .foot{padding-left:0 !important}
+  .modal{align-items:center}
+  .sheet{border-radius:22px}
+  .prompter{max-width:820px;width:100%;margin:0 auto}
+  .ctrl{max-width:820px;width:100%;margin:auto auto 0}
+}
 /* área: gravar | editar */
 .area{display:flex;background:var(--ink);border-radius:99px;padding:4px;gap:4px;margin:14px 0 4px}
 .area button{flex:1;border:0;background:none;border-radius:99px;padding:10px;font-weight:800;color:#cdbfc6}
@@ -210,6 +249,9 @@ h2{font-family:var(--display);font-size:19px;margin:0}
 <body>
 <div class="proto">PROTÓTIPO · grava de verdade, mas nada é salvo (some ao recarregar). Os textos são de exemplo.</div>
 <div class="mtop"><span class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5c-2.2 0-3.5 1.4-3.5 3.8V20"/><path d="M8 11h6"/><path d="M14.5 15c1.6-1.4 3.2 1.4 5 0"/><path d="M14.5 18.5c1.6-1.4 3.2 1.4 5 0"/></svg></span>Fôlego</span><span class="av">TK</span></div>
+<aside class="side"><div class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5c-2.2 0-3.5 1.4-3.5 3.8V20"/><path d="M8 11h6"/><path d="M14.5 15c1.6-1.4 3.2 1.4 5 0"/><path d="M14.5 18.5c1.6-1.4 3.2 1.4 5 0"/></svg></span><span>Fôlego<small>seu sistema sem neura</small></span></div>
+  <nav class="smenu"><a href="#">Início</a><a href="#">Conteúdo</a><a href="#">Baú</a><a href="#" class="cur">Edição <em>novo</em></a><a href="#">Análises</a><hr><a href="#">Radar</a><a href="#">Marcas</a></nav>
+  <div class="me"><span class="av">TK</span><span><b>Thais Kaufmann</b><small>@thais.kaufmann_</small></span></div></aside>
 <nav class="tabbar" aria-label="Navegação">
   <a href="#"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>Início</a>
   <a href="#"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Conteúdo</a>
@@ -302,7 +344,7 @@ function render(){
     <div class="eyebrow">${p.dia} ${p.num} · narração</div><h1>${esc(p.titulo)}</h1>
     <div class="bar" style="height:8px"><i style="width:${n/tot*100}%"></i></div><div class="sub" style="margin-top:4px">${n} de ${tot} trechos prontos</div>
     ${S.voltaEd ? `<button class="btn sec" style="width:100%;margin-top:10px" data-a="abrirEd" data-id="${p.id}">‹ Voltar pra edição</button>` : ''}
-    <div class="chips">${p.trechos.map((x, i) => { const ok = S.fav[p.id+':'+i] != null;
+    <div class="rgrid"><div class="chips">${p.trechos.map((x, i) => { const ok = S.fav[p.id+':'+i] != null;
       return `<button class="chip ${i===S.idx?'on':''} ${ok?'ok':''}" data-a="ir" data-i="${i}"><span>${ok?'✓':i+1}</span>${esc(x.t)}</button>`; }).join('')}</div>
     <div class="rcard">
       <div class="rtop"><span class="tag">Trecho ${S.idx+1} de ${tot}</span><button class="camb" data-a="camera">🤳 Gravar com câmera</button></div>
@@ -315,7 +357,7 @@ function render(){
         ${tk.cam ? `<video src="${tk.url}" controls playsinline></video>` : `<audio src="${tk.url}" controls></audio>`}
         <div class="acts">${fav===i?'':`<button class="btn good" data-a="favIn" data-i="${i}">✓ Esse ficou bom</button>`}<button class="btn ghost" data-a="delIn" data-i="${i}">Apagar</button></div></div>`).join('')}
     </div>
-    ${n === tot ? `<div class="final"><h2>Narração pronta ✓</h2><div class="sub" style="margin:4px 0 10px">Todos os trechos têm um take escolhido.</div>
+    </div>${n === tot ? `<div class="final"><h2>Narração pronta ✓</h2><div class="sub" style="margin:4px 0 10px">Todos os trechos têm um take escolhido.</div>
       <button class="btn good" data-a="tudo">▶ Ouvir tudo</button>
       <button class="btn pri" data-a="abrirEd" data-id="${p.id}" style="margin-left:6px">🎬 Ir pra edição</button><div id="tudoP"></div></div>` : ''}
     <div class="help"><b>Os [colchetes]</b> são os fatos que só você sabe. No app de verdade, eles já vêm preenchidos com o que você respondeu no Baú. Se algum ainda estiver vazio, aparece em amarelo pra você falar com as suas palavras.</div>
@@ -439,7 +481,7 @@ const EDIT = {
 };
 EDIT.treino.slots.forEach(s => s.card = false);
 const E = {tool:'cenas', sel:0, t:0, playing:false, last:0, cur:-1, exp:'pc'};
-const PX = 13;
+let PX = 13;
 const ed = () => EDIT[S.post.id];
 const sdur = s => s.clip ? Math.max(.5, (s.fim ?? s.len) - s.ini) : s.dur;
 const total = () => ed().slots.reduce((a, s) => a + sdur(s), 0);
@@ -449,12 +491,13 @@ function slotAt(t){ let a = 0; const sl = ed().slots; for (let i = 0; i < sl.len
 function startOf(i){ return ed().slots.slice(0, i).reduce((a, s) => a + sdur(s), 0); }
 
 function renderEd(){
+  PX = innerWidth >= 900 ? 24 : 13;
   const p = S.post, e = ed(), sl = e.slots;
   const toolBtn = (k, l) => `<button data-a="tool" data-k="${k}" aria-pressed="${E.tool===k}">${l}</button>`;
   $('ed').innerHTML = `<button class="back" data-a="voltarEd">‹ Edição</button>
     <div class="eyebrow">${p.dia} ${p.num}</div><h2>${esc(p.titulo)}</h2>
-    <div class="stage"><div class="tela" id="tela"><video id="tv" playsinline muted hidden></video><div class="ph" id="tph"></div><div class="txt" id="ttx"></div><div class="cap" id="tcap"></div><div class="marca" id="tmk" hidden></div><div class="card" id="tcard" hidden></div></div></div>
-    <div class="play"><button class="round2" data-a="edBack" title="Voltar pro começo">⏮</button><button class="round2" data-a="edPlay" id="bPlay">${E.playing?'❚❚':'▶'}</button><span class="tm" id="ttm"></span></div>
+    <div class="edgrid"><div class="edL"><div class="stage"><div class="tela" id="tela"><video id="tv" playsinline muted hidden></video><div class="ph" id="tph"></div><div class="txt" id="ttx"></div><div class="cap" id="tcap"></div><div class="marca" id="tmk" hidden></div><div class="card" id="tcard" hidden></div></div></div>
+    <div class="play"><button class="round2" data-a="edBack" title="Voltar pro começo">⏮</button><button class="round2" data-a="edPlay" id="bPlay">${E.playing?'❚❚':'▶'}</button><span class="tm" id="ttm"></span></div></div>
     <div class="tl"><div class="sc" id="tlsc">
       <div class="lab">Vídeo</div>
       <div class="track">${sl.map((s, i) => `<button class="blk v ${s.clip?'has':''} ${s.card?'card':''} ${E.sel===i?'sel':''}" style="width:${sdur(s)*PX}px" data-a="sel" data-i="${i}" title="${esc(s.t)}">${s.card?'▦ ':s.clip?'▶ ':'+ '}${esc(s.t)}</button>`).join('')}</div>
@@ -463,8 +506,8 @@ function renderEd(){
         return `<button class="blk n ${off?'off':tk?'':'miss'}" style="width:${sdur(s)*PX}px" data-a="sel" data-i="${i}">${off?'som do vídeo':tk?'🎙 '+esc(p.trechos[s.narr].t):'falta gravar'}</button>`; }).join('')}</div>
       <div class="head" id="thead"></div>
     </div></div>
-    <div class="tools">${toolBtn('cenas','🎬 Cena')}${toolBtn('legenda','💬 Legenda')}${toolBtn('textos','Aa Texto na tela')}${e.quadro.on||p.id==='geleia'?toolBtn('quadro','▦ Quadro da receita'):''}${toolBtn('marca','🏷 Marca')}</div>
-    <div class="panel" id="pn">${painel()}</div>
+    <div class="edR"><div class="tools">${toolBtn('cenas','🎬 Cena')}${toolBtn('legenda','💬 Legenda')}${toolBtn('textos','Aa Texto na tela')}${e.quadro.on||p.id==='geleia'?toolBtn('quadro','▦ Quadro da receita'):''}${toolBtn('marca','🏷 Marca')}</div>
+    <div class="panel" id="pn">${painel()}</div></div></div>
     <div class="foot"><div class="in"><button class="btn pri" data-a="exportar">⬇ Gerar vídeo</button></div></div>`;
   E.cur = -1; draw();
 }
