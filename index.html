@@ -321,6 +321,35 @@ label.f textarea{min-height:84px;resize:vertical;line-height:1.45}
 .pulse{width:10px;height:10px;border-radius:99px;background:var(--pink);animation:blink 1s infinite} @keyframes blink{50%{opacity:.25}}
 .tchip[aria-pressed="true"]{background:color-mix(in srgb,var(--h) 18%,var(--panel));border-color:var(--h);color:color-mix(in srgb,var(--h) 75%,var(--ink))}
 .bau-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.b2-tabs{display:flex;gap:6px;margin:6px 0 16px;overflow-x:auto;padding-bottom:2px}
+.b2-tabs button{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--ink2);border-radius:99px;padding:9px 14px;font:700 13px var(--body);cursor:pointer;display:flex;gap:6px;align-items:center}
+.b2-tabs button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.b2-n{background:var(--pink);color:#fff;border-radius:99px;font-size:11px;padding:0 7px;line-height:18px}
+.b2-help{background:var(--pink-soft);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--ink2);margin-bottom:14px}.b2-help b{color:var(--pink-deep)}
+.b2-wk{display:flex;align-items:center;gap:10px;margin-bottom:10px}.b2-wk h2{margin:0}.b2-wk>div{flex:1}
+.b2-day{background:var(--panel);border-radius:16px;box-shadow:var(--shadow);margin-bottom:10px;display:grid;grid-template-columns:64px 1fr;overflow:hidden;border:1px solid var(--line)}
+.b2-d{background:var(--panel2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 4px;text-align:center}
+.b2-d b{font-family:var(--display);font-size:22px;line-height:1}.b2-d span{font-size:11px;color:var(--muted);font-weight:800;text-transform:uppercase}.b2-d small{font-size:11px;color:var(--ink2);margin-top:4px}
+.b2-day.is-today .b2-d{background:var(--pink);color:#fff}.b2-day.is-today .b2-d span,.b2-day.is-today .b2-d small{color:#fff}
+.b2-c{padding:12px 14px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.b2-it+.b2-it{border-top:1px dashed var(--line);padding-top:10px}
+.b2-pil{font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.b2-pil i{font-style:normal;color:var(--pink-deep);text-transform:none;letter-spacing:0;font-weight:700}
+.b2-t{font-weight:800;font-size:15px;margin:2px 0 6px;color:var(--ink)}.b2-muted{color:var(--muted)}
+.b2-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.b2-r{margin-left:auto;display:flex;gap:6px}
+.b2-st{font-size:12px;font-weight:800;border-radius:99px;padding:3px 10px;display:inline-flex;gap:5px;align-items:center}
+.b2-voce{background:var(--warn-bg);color:var(--warn)}.b2-pronto{background:var(--blue-bg);color:var(--blue)}.b2-ok{background:var(--good-bg);color:var(--good)}.b2-vazio{background:var(--panel2);color:var(--muted)}
+.b2-need{font-size:13px;color:var(--ink2);margin-top:6px}
+.b2-card .b2-k{font-size:11.5px;font-weight:800;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}
+.b2-txt{white-space:pre-wrap;font-size:13.5px;color:var(--ink2);margin:6px 0}
+.b2-card textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:14px var(--body);resize:vertical;min-height:70px;background:var(--panel2);color:var(--ink);margin-top:8px}
+.b2-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.b2-idea{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.b2-idea p{margin:0;font-size:13px;color:var(--ink2)}.b2-idea .b2-t{margin:0;font-size:14.5px}.b2-old{opacity:.8}
+.btn.b2-pink{background:var(--pink);color:#fff;border-color:var(--pink)}
+.b2-arch{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px;margin-top:18px}
+.b2-fbd{border-top:1px solid var(--line);padding:0 16px}.b2-fbd summary{cursor:pointer;font-weight:800;font-size:13.5px;padding:12px 0;color:var(--pink-deep)}.b2-fbd .fb{border-top:0;padding:0 0 12px}
+.b2-secs{white-space:normal;display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.b2-sec{background:var(--panel2);border-radius:12px;padding:10px 12px}.b2-sec h3{margin:0 0 4px;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--pink-deep)}.b2-sec div{white-space:pre-wrap}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
 .isq{aspect-ratio:1/1;max-width:100%;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--h) 14%,var(--panel)),var(--panel) 70%);border:1px solid color-mix(in srgb,var(--h) 22%,var(--line));box-shadow:var(--shadow);transition:transform .15s}
 .isq:hover{transform:translateY(-2px)}
@@ -1028,7 +1057,7 @@ function linkify(t){ return esc(t).replace(/https:\/\/[^\s<"']+/g, u => `<a href
 function openRead(i){
   closeRead(); S.ui.fbId = i.id; S.ui.fbNota = undefined; const h = TCOL[i.tipo] || "#9A8590";
   const el = document.createElement("div"); el.className = "rd-bg"; el.id = "rd";
-  el.innerHTML = `<div class="rd" role="dialog" aria-modal="true" aria-label="${esc(i.texto)}"><div class="rd-h"><div style="flex:1;min-width:0"><span class="pt" style="--h:${h}">${esc(TSHORT[i.tipo] || "Ideia")}</span>${i.pilar ? " " + pilTag(i.pilar) : ""}<h2>${esc(i.texto)}</h2></div><button class="iconbtn" data-act="iread-close" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="rd-b">${linkify(i.detalhe || "")}</div>${fbBlock(i)}<div class="rd-f">${i.usada ? '<span class="mini" style="align-self:center">já virou conteúdo</span>' : `<button class="btn dark" data-act="iread-to" data-id="${esc(i.id)}" style="flex:1">Virar conteúdo</button>`}<button class="btn" data-act="iread-close">Fechar</button></div></div>`;
+  el.innerHTML = `<div class="rd" role="dialog" aria-modal="true" aria-label="${esc(i.texto)}"><div class="rd-h"><div style="flex:1;min-width:0"><span class="pt" style="--h:${h}">${esc(TSHORT[i.tipo] || "Ideia")}</span>${i.pilar ? " " + pilTag(i.pilar) : ""}<h2>${esc(i.texto)}</h2></div><button class="iconbtn" data-act="iread-close" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="rd-b">${(i.partes || []).length ? `<div class="b2-secs">${b2Partes(i)}</div>` : ""}${i.detalhe ? linkify(i.detalhe) : ""}</div><details class="b2-fbd"><summary>💬 Comentar ou pedir ajuste${i.feedback && i.feedback.texto ? " · você já comentou" : ""}</summary>${fbBlock(i)}</details><div class="rd-f">${i.usada ? '<span class="mini" style="align-self:center">já virou conteúdo</span>' : `<button class="btn dark" data-act="iread-to" data-id="${esc(i.id)}" style="flex:1">Virar conteúdo</button>`}<button class="btn" data-act="iread-close">Fechar</button></div></div>`;
   el.addEventListener("click", e => { if (e.target === el) closeRead(); });
   document.body.appendChild(el); document.body.style.overflow = "hidden";
 }
@@ -1057,7 +1086,7 @@ function vInsp(){
   <div class="chips scrollx" role="group" aria-label="Filtro">${[["todas","Todas"],["fila","Na fila"],["prontas","Analisadas"],["usadas","Viraram conteúdo"]].map(([k, l]) => `<button class="chip" data-act="ifilter" data-v="${k}" aria-pressed="${f === k}">${l}</button>`).join("")}</div>
   ${list.length ? `<div class="icards">${list.map(inspCard).join("")}</div>` : '<div class="empty">Nada aqui ainda. Viu um post que gostou? Cola o link acima.</div>'}`;
 }
-function vBau(){
+function vBauLegacy(){
   const f = S.ui.bauF, q = S.ui.bauQ.toLowerCase(), t = today();
   const old = i => i.criadoEm && i.criadoEm.slice(0, 10) < iso(addDays(t, -30));
   let list = S.ideias.filter(i => i.tipo !== "inspiracao").filter(i => f === "todas" ? !i.usada : f === "fav" ? i.fav : f === "parada" ? old(i) && !i.usada : f === "usadas" ? i.usada : f === "audio" ? !!audioSrc(i.audio) : i.tipo === f && !i.usada);
@@ -1073,6 +1102,112 @@ function vBau(){
   ${list.length ? `<div class="bgrid">${list.map(i => ideaSquare(i)).join("")}</div>` : '<div class="empty">Nada neste filtro.</div>'}`
   : `<div class="card"><div class="card-h"><h2>Fábrica de ganchos</h2><span class="sub">o que já testamos e o resultado</span></div>
     ${gs.length ? `<div class="grid g3">${gs.map(g => `<div class="card" style="box-shadow:none"><div class="card-h"><span class="pill ${g.status === "vencedor" ? "s-postado" : g.status === "perdedor" ? "s-atrasado" : "s-ideia"}">${esc(g.status === "vencedor" ? "funcionou" : g.status === "perdedor" ? "não funcionou" : "testar")}</span><span class="mini">${g.views ? kfmt(num(g.views)) + " views" : ""}</span></div><b style="font-size:14.5px">${esc(g.texto)}</b><div class="mini"><b>Estrutura:</b> ${esc(g.estrutura || "")}</div><div class="mini">${esc(g.pilar || "")}</div>${g.status !== "perdedor" ? `<button class="btn sm" data-act="gcopy" data-id="${esc(g.id)}" style="align-self:flex-start">Usar essa estrutura</button>` : ""}</div>`).join("")}</div>` : '<div class="empty">Sem ganchos registrados.</div>'}</div>`}`;
+}
+
+/* ===================== BAÚ v2 (aprovado em 06/12/2026) ===================== */
+const B2_PIL = {
+  1: ["Comida sem neura", ["Receita que eu faço de verdade","Compras com número","O que eu como num dia de treino","Troca que eu fiz e funcionou"], "O que você comeu ou fez essa semana que valeu a pena?"],
+  2: ["Corrida", ["A corrida de hoje contada","Número da semana","Perrengue real com humor","O que mudou desde que comecei"], "Como foi a corrida? Qual momento você lembra?"],
+  3: ["Treino de inferior", ["Treino comentado","O exercício que eu odeio (ou amo)","Carga que subiu","Erro de iniciante que eu cometi"], "O que doeu, o que você conseguiu, o que te irritou?"],
+  4: ["Diário BOS", ["Episódio da semana","Episódio da semana","Episódio da semana","Episódio da semana"], "Como foram as corridas da semana?"],
+  5: ["Receita ou arrume-se", ["Receita de lanche","Arrume-se comigo (Amo)","Receita de lanche","Recebidos e o que eu achei"], "Fez alguma receita? Chegou alguma coisa?"],
+  6: ["Corrida ou rolê", ["A corrida de sábado","Rolê de verdade","A corrida de sábado (outro ângulo)","Sábado em casa"], "Correu? Saiu? O que fez no sábado?"],
+  0: ["Vida em casa", ["Recebidos e casa","Pets","Autocuidado de domingo","Preparando a semana"], "O que aconteceu em casa? Os pets aprontaram?"]
+};
+const B2_CICLO0 = "2026-12-07";
+const B2_ET = { voce: ["b2-voce","🟡 Precisa de você"], pronto: ["b2-pronto","🔵 Roteiro pronto"], ok: ["b2-ok","🟢 Aprovado"], vazio: ["b2-vazio","⚪ Em aberto"] };
+const B2_DIAS = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+function b2Aba(i){ if (i.arquivada) return "arquivo"; if (i.tipo === "inspiracao") return "insp"; return i.aba || "ideia"; }
+function b2Ciclo(monIso){ const w = Math.round((parseISO(monIso) - parseISO(B2_CICLO0)) / 864e5 / 7); return ((w % 4) + 4) % 4; }
+function b2Off(){ return typeof S.ui.bwk === "number" ? S.ui.bwk : (today().getDay() === 0 ? 1 : 0); }
+function b2Mon(off){ const t = today(); const d = addDays(t, -((t.getDay() + 6) % 7) + 7 * off); return d; }
+function b2Etapa(i){ if (i.usada) return "ok"; return B2_ET[i.etapa] ? i.etapa : "voce"; }
+function b2Tabs(){
+  const act = S.ideias.filter(i => !i.usada);
+  const nR = act.filter(i => b2Aba(i) === "responder" && !(i.feedback && i.feedback.texto)).length;
+  const nI = act.filter(i => b2Aba(i) === "ideia").length, nIn = act.filter(i => b2Aba(i) === "insp").length;
+  const v = b2View();
+  return `<div class="b2-tabs scrollx" role="group" aria-label="Partes do Baú">${[["semana","📅 Esta semana",0],["responder","✍️ Pra responder",nR],["ideias","💡 Ideias guardadas",nI],["insp","🔗 Inspirações",nIn],["relatorios","📊 Relatórios",0]].map(([k, l, n]) => `<button data-act="bview" data-v="${k}" aria-pressed="${v === k}">${l}${n ? ` <span class="b2-n">${n}</span>` : ""}</button>`).join("")}</div>`;
+}
+function b2View(){ const v = S.ui.bview; return ["semana","responder","ideias","insp","relatorios","ganchos","arquivo"].includes(v) ? v : "semana"; }
+function b2Help(t){ return `<div class="b2-help">${t}</div>`; }
+function b2Semana(){
+  const off = b2Off(), mon = b2Mon(off), monI = iso(mon), cyc = b2Ciclo(monI), ti = iso(today());
+  const sun = addDays(mon, 6);
+  const rows = Array.from({ length: 7 }, (_, k) => {
+    const d = addDays(mon, k), di = iso(d), wd = d.getDay(), P = B2_PIL[wd];
+    const cards = S.ideias.filter(i => b2Aba(i) === "semana" && i.data === di && !i.arquivada).sort((a, b) => String(a.hora || "19").localeCompare(String(b.hora || "19")));
+    const cal = S.conteudos.filter(c => c.data === di);
+    const sub = (cards.find(c => c.subtema) || {}).subtema || P[1][cyc];
+    const items = [
+      ...cal.map(c => `<div class="b2-it"><div class="b2-t">${esc(c.titulo || "Conteúdo")}</div><div class="b2-row"><span class="b2-st b2-ok">🟢 No calendário · ${esc(stLabel(c.status))}</span><span class="b2-r"><button class="btn sm" data-open="${esc(c.id)}">Abrir</button></span></div></div>`),
+      ...cards.filter(i => !i.usada || !cal.length).map(i => { const e = B2_ET[b2Etapa(i)]; return `<div class="b2-it"><div class="b2-t">${i.hora ? `<span class="mini">${esc(i.hora)} · </span>` : ""}${esc(i.texto)}</div><div class="b2-row"><span class="b2-st ${e[0]}">${e[1]}</span><span class="b2-r">${b2Etapa(i) === "pronto" ? `<button class="btn sm dark" data-act="b2-aprovar" data-id="${esc(i.id)}">✅ Aprovar</button>` : ""}<button class="btn sm ${b2Etapa(i) === "pronto" ? "" : "dark"}" data-act="iread" data-id="${esc(i.id)}">Abrir</button></span></div>${i.falta && !i.usada ? `<div class="b2-need">${esc(i.falta)}</div>` : ""}</div>`; })
+    ];
+    if (!items.length) items.push(`<div class="b2-it"><div class="b2-t b2-muted">Ainda sem pauta</div><div class="b2-row"><span class="b2-st b2-vazio">⚪ Em aberto</span></div><div class="b2-need">${esc(P[2])}</div></div>`);
+    return `<div class="b2-day ${di === ti ? "is-today" : ""}"><div class="b2-d"><span>${B2_DIAS[wd]}</span><b>${pad(d.getDate())}</b><small>${wd === 4 ? "18h" : "19h"}</small></div><div class="b2-c"><div class="b2-pil">${esc(P[0])} · <i>${esc(sub)}</i></div>${items.join("")}</div></div>`;
+  }).join("");
+  return b2Help("Cada dia tem o seu assunto fixo. A cor diz o que falta: <b>🟡 precisa de você</b> (gravar ou contar o que aconteceu) · <b>🔵 roteiro pronto</b> (ler e aprovar) · <b>🟢 aprovado</b> (já está no calendário).") +
+    `<div class="b2-wk"><button class="iconbtn" data-act="b2-wk" data-v="-1" aria-label="Semana anterior">‹</button><div><h2>${pad(mon.getDate())}/${pad(mon.getMonth() + 1)} a ${pad(sun.getDate())}/${pad(sun.getMonth() + 1)}</h2><span class="mini">semana ${cyc + 1} do ciclo${off === 0 ? " · esta semana" : off === 1 ? " · semana que vem" : ""}${today().getDay() === 0 && off === 1 ? " (hoje é domingo)" : ""}</span></div><button class="iconbtn" data-act="b2-wk" data-v="1" aria-label="Próxima semana">›</button></div>` + rows;
+}
+function b2Partes(i){ const p = Array.isArray(i.partes) ? i.partes.filter(x => x && x.t) : []; return p.map(x => `<div class="b2-sec"><h3>${esc(x.t)}</h3><div>${linkify(String(x.x || ""))}</div></div>`).join(""); }
+function b2Responder(){
+  const all = S.ideias.filter(i => b2Aba(i) === "responder" && !i.usada).sort((a, b) => (b.criadoEm || "").localeCompare(a.criadoEm || ""));
+  const open = all.filter(i => !(i.feedback && i.feedback.texto)), done = all.filter(i => i.feedback && i.feedback.texto).slice(0, 5);
+  const card = (i, ans) => `<div class="card b2-card"><div class="b2-k">${esc(i.rotulo || "Pergunta do escritório")}</div><div class="b2-t" style="font-size:16px">${esc(i.texto)}</div>${b2Partes(i)}${i.detalhe && !(i.partes || []).length ? `<div class="b2-txt">${linkify(i.detalhe)}</div>` : ""}
+    ${ans ? `<div class="fb-old"><span class="mini">Você respondeu · ${esc(i.feedback.em ? dShort(i.feedback.em.slice(0, 10)) : "")} · ${i.feedback.lido ? "o escritório já leu ✓" : "o escritório lê no próximo horário"}</span>\n${esc(i.feedback.texto)}</div>` :
+    `<form data-form="b2resp" data-id="${esc(i.id)}"><textarea name="texto" placeholder="Escreve do seu jeito, como se fosse pra uma amiga…" aria-label="Sua resposta"></textarea><div class="b2-row" style="margin-top:8px"><button type="button" class="btn sm" data-act="b2-depois" data-id="${esc(i.id)}">Agora não</button><span class="b2-r"><button class="btn dark" type="submit">Enviar</button></span></div></form>`}</div>`;
+  return b2Help("Aqui ficam as perguntas do escritório pra você. É daqui que saem os ganchos de verdade: sem a sua resposta, ninguém inventa.") +
+    (open.length ? open.map(i => card(i, false)).join("") : '<div class="empty">Nada pra responder agora. 🎉</div>') +
+    (done.length ? `<h2 style="margin:18px 0 8px">Respondidas</h2>` + done.map(i => card(i, true)).join("") : "");
+}
+function b2Ideias(){
+  const f = S.ui.b2F || "todas", q = (S.ui.bauQ || "").toLowerCase();
+  let list = S.ideias.filter(i => b2Aba(i) === "ideia" && !i.usada);
+  const dKey = i => i.dia || (i.curto ? "12h" : "");
+  if (f === "sua") list = list.filter(i => !i.dia && !i.curto); else if (f !== "todas") list = list.filter(i => dKey(i) === f);
+  if (q) list = list.filter(i => (i.texto + " " + (i.detalhe || "") + " " + (i.subtema || "")).toLowerCase().includes(q));
+  list.sort((a, b) => (b.querFazer ? 1 : 0) - (a.querFazer ? 1 : 0) || (b.criadoEm || "").localeCompare(a.criadoEm || ""));
+  const nArq = S.ideias.filter(i => i.arquivada || (i.usada && i.tipo !== "inspiracao")).length;
+  return b2Help("Ideias que ainda não têm dia, separadas pelo dia da semana em que cabem. Quando uma te animar, toca em <b>Quero fazer</b> e o escritório te pede o fato que falta.") + ideaComposer("bau") +
+    `<div class="bau-bar"><div class="chips scrollx" role="group" aria-label="Filtro por dia">${[["todas","Todas"],["Seg","Seg"],["Ter","Ter"],["Qua","Qua"],["Qui","Qui"],["Sex","Sex"],["Sáb","Sáb"],["Dom","Dom"],["12h","Curtos 12h"],["sua","Minhas anotações"]].map(([k, l]) => `<button class="chip" data-act="b2-f" data-v="${k}" aria-pressed="${f === k}">${l}</button>`).join("")}</div>
+    <label class="search" style="max-width:260px;flex:1;min-width:160px"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="bq" placeholder="Buscar" value="${esc(S.ui.bauQ || "")}" aria-label="Buscar ideias"></label></div>` +
+    (list.length ? `<div class="b2-grid">${list.map(i => { const a = audioSrc(i.audio); return `<article class="b2-idea">
+      <div class="b2-pil">${esc(i.dia || (i.curto ? "12h" : "Sua anotação"))}${i.subtema ? ` · <i>${esc(i.subtema)}</i>` : ""}${i.querFazer ? ' <span class="b2-st b2-pronto" style="font-size:11px">quero fazer ✓</span>' : ""}</div>
+      <div class="b2-t">${esc(i.texto)}</div>
+      ${a ? `<button class="aud" data-act="aplay" data-id="${esc(i.id)}" aria-label="Ouvir áudio"><span class="pl">▶</span><span class="wave">${Array.from({ length: 14 }, (_, n) => `<i style="height:${30 + Math.round(Math.abs(Math.sin(n * 1.7 + i.texto.length)) * 70)}%"></i>`).join("")}</span><span class="mini">${mmss(i.dur)}</span></button>` : ""}
+      ${i.resumo || i.detalhe ? `<p>${esc(String(i.resumo || i.detalhe).slice(0, 140))}${!i.resumo && String(i.detalhe).length > 140 ? "…" : ""}</p>` : ""}
+      <div class="b2-row" style="margin-top:auto">${i.detalhe || (i.partes || []).length ? `<button class="btn sm" data-act="iread" data-id="${esc(i.id)}">Abrir</button>` : ""}<button class="btn sm" data-act="b2-nao" data-id="${esc(i.id)}">Não curti</button><span class="b2-r">${i.querFazer ? `<button class="btn sm dark" data-act="ito" data-id="${esc(i.id)}">Virar conteúdo</button>` : `<button class="btn sm b2-pink" data-act="b2-quero" data-id="${esc(i.id)}">Quero fazer</button>`}</span></div></article>`; }).join("")}</div>` : '<div class="empty">Nada neste filtro.</div>') +
+    `<div class="b2-arch"><span>🗄 Arquivo: ${nArq} cards antigos (já usados, radar antigo, Muse, descartados)</span><button class="btn sm" data-act="bview" data-v="arquivo">Ver</button></div>`;
+}
+function b2Relatorios(){
+  const list = S.ideias.filter(i => b2Aba(i) === "relatorio").sort((a, b) => (b.criadoEm || "").localeCompare(a.criadoEm || "")).slice(0, 12);
+  return b2Help("Leitura, não tarefa: o que o escritório pesquisou. Você não precisa fazer nada aqui.") +
+    (list.length ? list.map(i => `<div class="card b2-card"><div class="b2-k">${esc(i.rotulo || "Relatório")}${i.criadoEm ? " · " + esc(dShort(i.criadoEm.slice(0, 10))) : ""}</div><div class="b2-t" style="font-size:16px">${esc(i.texto)}</div>${i.resumo ? `<div class="b2-txt">${esc(i.resumo)}</div>` : ""}<div class="b2-row" style="margin-top:8px"><button class="btn sm" data-act="iread" data-id="${esc(i.id)}">Ler</button></div></div>`).join("") : '<div class="empty">Os relatórios aparecem aqui depois das pesquisas.</div>') +
+    `<div class="b2-arch"><span>🧪 Fábrica de ganchos: o que já testamos e o resultado</span><button class="btn sm" data-act="bview" data-v="ganchos">Ver</button></div>`;
+}
+function b2Arquivo(){
+  const list = S.ideias.filter(i => i.tipo !== "inspiracao" && (i.arquivada || i.usada)).sort((a, b) => (b.criadoEm || "").localeCompare(a.criadoEm || ""));
+  return `<div class="b2-row" style="margin-bottom:12px"><button class="btn sm" data-act="bview" data-v="ideias">‹ Voltar</button><h2 style="margin:0">Arquivo <span class="sub">(${list.length})</span></h2></div>` +
+    b2Help("Nada foi apagado. Se quiser trazer alguma coisa de volta, toca em <b>Trazer de volta</b>.") +
+    (list.length ? `<div class="b2-grid">${list.map(i => `<article class="b2-idea b2-old"><div class="b2-pil">${esc(i.usada ? "virou conteúdo" : "arquivada")}${i.criadoEm ? " · " + esc(dShort(i.criadoEm.slice(0, 10))) : ""}</div><div class="b2-t">${esc(i.texto)}</div><div class="b2-row" style="margin-top:auto">${i.detalhe || (i.partes || []).length ? `<button class="btn sm" data-act="iread" data-id="${esc(i.id)}">Abrir</button>` : ""}${i.arquivada && !i.usada ? `<span class="b2-r"><button class="btn sm" data-act="b2-volta" data-id="${esc(i.id)}">Trazer de volta</button></span>` : ""}</div></article>`).join("")}</div>` : '<div class="empty">Arquivo vazio.</div>');
+}
+function vBau(){
+  const v = b2View();
+  if (v === "ganchos") return vBauLegacy();
+  const body = v === "responder" ? b2Responder() : v === "ideias" ? b2Ideias() : v === "insp" ? vInsp() : v === "relatorios" ? b2Relatorios() : v === "arquivo" ? b2Arquivo() : b2Semana();
+  return `<div class="ph"><div><div class="eyebrow">a sua mesa de trabalho</div><h1>Baú</h1><div class="sub">Tudo que o escritório preparou, organizado pelo que você precisa fazer.</div></div></div>${b2Tabs()}${body}`;
+}
+async function b2Act(a, b){
+  const i = b.dataset.id ? S.ideias.find(x => x.id === b.dataset.id) : null;
+  if (a === "b2-wk") { S.ui.bwk = b2Off() + Number(b.dataset.v); render(); return true; }
+  if (a === "b2-f") { S.ui.b2F = b.dataset.v; render(); return true; }
+  if (!i) return a.startsWith("b2-");
+  if (a === "b2-quero") { if (await saveDoc("ideias", i.id, { ...stripId(i), querFazer: true, feedback: { nota: "amei", texto: "💗 Quero fazer", em: new Date().toISOString(), lido: false } })) toast("Anotado: o escritório te pede o fato que falta"); return true; }
+  if (a === "b2-nao") { if (await saveDoc("ideias", i.id, { ...stripId(i), arquivada: true, feedback: { nota: "nao", texto: "👎 Não curti", em: new Date().toISOString(), lido: false } })) toast("Foi pro arquivo"); return true; }
+  if (a === "b2-volta") { await saveDoc("ideias", i.id, { ...stripId(i), arquivada: false }); toast("Voltou pro Baú"); return true; }
+  if (a === "b2-depois") { b.closest(".b2-card").style.display = "none"; toast("Fica aqui pra depois"); return true; }
+  if (a === "b2-aprovar") { openQuick({ titulo: i.texto.slice(0, 90), pilar: PILARES.includes(i.pilar) ? i.pilar : "", notas: [(i.partes || []).map(p => p.t + ":\n" + p.x).join("\n\n"), i.detalhe || ""].filter(Boolean).join("\n\n"), data: /^\d{4}-\d{2}-\d{2}$/.test(i.data || "") ? i.data : "", hora: /^\d{2}:\d{2}$/.test(i.hora || "") ? i.hora : "", fromIdea: i.id }); return true; }
+  return false;
 }
 
 /* ===================== ANÁLISES ===================== */
@@ -1206,6 +1341,7 @@ document.addEventListener("click", async e => {
   else if (a === "sheet") { const sh = document.getElementById("sheet"); if (sh.querySelector(".sheet") && !sh.classList.contains("closing")) closeSheet(); else openSheet(); } else if (a === "sheet-close") closeSheet();
   else if (a === "new-content") { closeSheet(); openQuick({ data: b.dataset.date, status: b.dataset.status }); }
   else if (a === "cal-day") { S.ui.calDay = b.dataset.d; const d = parseISO(b.dataset.d); S.ui.calMonth = iso(new Date(d.getFullYear(), d.getMonth(), 1)); render(); if (window.matchMedia("(max-width:820px)").matches) { const m = document.querySelector(".mday"); if (m) m.scrollIntoView({ behavior: "smooth", block: "nearest" }); } }
+  else if (a && a.startsWith("b2-") && await b2Act(a, b)) {}
   else if (ideaAct(a, b)) {}
   else if (a === "plan-week" || a === "goto-esteira") { S.ui.cview = "esteira"; store.set("cview", "esteira"); location.hash = "conteudo"; render(); }
   else if (a === "cview") { S.ui.cview = b.dataset.v; store.set("cview", b.dataset.v); render(); }
@@ -1256,6 +1392,9 @@ document.addEventListener("submit", async e => {
     const feedback = { nota, texto: [notaTxt, texto].filter(Boolean).join(" · "), em: new Date().toISOString(), lido: false };
     if (await saveDoc("ideias", i.id, { ...stripId(i), feedback })) { toast("Feedback enviado · eu leio amanhã de manhã"); const ni = S.ideias.find(x => x.id === i.id) || { ...i, feedback }; openRead({ ...ni, feedback }); }
     return; }
+  const br = e.target.closest('[data-form="b2resp"]');
+  if (br) { e.preventDefault(); const i = S.ideias.find(x => x.id === br.dataset.id); if (!i) return; const texto = String(new FormData(br).get("texto") || "").trim(); if (!texto) { toast("Escreve a sua resposta"); return; }
+    if (await saveDoc("ideias", i.id, { ...stripId(i), feedback: { nota: "resposta", texto, em: new Date().toISOString(), lido: false } })) toast("Enviado pro escritório"); return; }
   const fi = e.target.closest('[data-form="insp"]');
   if (fi) { e.preventDefault(); const fd = new FormData(fi); let link = String(fd.get("link") || "").trim(); const nota = String(fd.get("nota") || "").trim();
     if (!link) { toast("Cole o link do post"); return; }
