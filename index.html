@@ -1163,16 +1163,16 @@ function b2Responder(){
 function b2Ideias(){
   const f = S.ui.b2F || "todas", q = (S.ui.bauQ || "").toLowerCase();
   let list = S.ideias.filter(i => b2Aba(i) === "ideia" && !i.usada);
-  const dKey = i => i.dia || (i.curto ? "12h" : "");
+  const dKey = i => i.curto ? "12h" : (i.dia || "");
   if (f === "sua") list = list.filter(i => !i.dia && !i.curto); else if (f !== "todas") list = list.filter(i => dKey(i) === f);
   if (q) list = list.filter(i => (i.texto + " " + (i.detalhe || "") + " " + (i.subtema || "")).toLowerCase().includes(q));
   list.sort((a, b) => (b.querFazer ? 1 : 0) - (a.querFazer ? 1 : 0) || (b.criadoEm || "").localeCompare(a.criadoEm || ""));
   const nArq = S.ideias.filter(i => i.arquivada || (i.usada && i.tipo !== "inspiracao")).length;
   return b2Help("Ideias que ainda não têm dia, separadas pelo dia da semana em que cabem. Quando uma te animar, toca em <b>Quero fazer</b> e o escritório te pede o fato que falta.") + ideaComposer("bau") +
-    `<div class="bau-bar"><div class="chips scrollx" role="group" aria-label="Filtro por dia">${[["todas","Todas"],["Seg","Seg"],["Ter","Ter"],["Qua","Qua"],["Qui","Qui"],["Sex","Sex"],["Sáb","Sáb"],["Dom","Dom"],["12h","Curtos 12h"],["sua","Minhas anotações"]].map(([k, l]) => `<button class="chip" data-act="b2-f" data-v="${k}" aria-pressed="${f === k}">${l}</button>`).join("")}</div>
+    `<div class="bau-bar"><div class="chips scrollx" role="group" aria-label="Filtro por dia">${[["todas","Todas"],["Seg","Seg"],["Ter","Ter"],["Qua","Qua"],["Qui","Qui"],["Sex","Sex"],["Sáb","Sáb"],["Dom","Dom"],["12h","Curtos"],["sua","Minhas anotações"]].map(([k, l]) => `<button class="chip" data-act="b2-f" data-v="${k}" aria-pressed="${f === k}">${l}</button>`).join("")}</div>
     <label class="search" style="max-width:260px;flex:1;min-width:160px"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="bq" placeholder="Buscar" value="${esc(S.ui.bauQ || "")}" aria-label="Buscar ideias"></label></div>` +
     (list.length ? `<div class="b2-grid">${list.map(i => { const a = audioSrc(i.audio); return `<article class="b2-idea">
-      <div class="b2-pil">${esc(i.dia || (i.curto ? "12h" : "Sua anotação"))}${i.subtema ? ` · <i>${esc(i.subtema)}</i>` : ""}${i.querFazer ? ' <span class="b2-st b2-pronto" style="font-size:11px">quero fazer ✓</span>' : ""}</div>
+      <div class="b2-pil">${esc((i.curto ? "Curto" + (i.dia ? " · " + i.dia : "") : i.dia) || "Sua anotação")}${i.subtema ? ` · <i>${esc(i.subtema)}</i>` : ""}${i.querFazer ? ' <span class="b2-st b2-pronto" style="font-size:11px">quero fazer ✓</span>' : ""}</div>
       <div class="b2-t">${esc(i.texto)}</div>
       ${a ? `<button class="aud" data-act="aplay" data-id="${esc(i.id)}" aria-label="Ouvir áudio"><span class="pl">▶</span><span class="wave">${Array.from({ length: 14 }, (_, n) => `<i style="height:${30 + Math.round(Math.abs(Math.sin(n * 1.7 + i.texto.length)) * 70)}%"></i>`).join("")}</span><span class="mini">${mmss(i.dur)}</span></button>` : ""}
       ${i.resumo || i.detalhe ? `<p>${esc(String(i.resumo || i.detalhe).slice(0, 140))}${!i.resumo && String(i.detalhe).length > 140 ? "…" : ""}</p>` : ""}
