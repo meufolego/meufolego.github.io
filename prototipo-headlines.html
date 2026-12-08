@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Protótipo · Headlines virais</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap">
+<style>
+:root{--bg:#FBF6F8;--panel:#fff;--panel2:#F7EEF2;--ink:#2A1E24;--ink2:#4A3A42;--muted:#8A7580;--line:#EEDFE6;--pink:#E2407F;--pink-soft:#FCE3EE;--pink-deep:#A81F5D;--good:#2E7D4F;--good-bg:#E2F3E9;--warn:#946200;--warn-bg:#FFF2CF;--blue:#2F5FB8;--blue-bg:#E7EEFB;--display:"Fraunces",Georgia,serif;--body:"Manrope",system-ui,sans-serif;--hand:"Caveat",cursive;--shadow:0 1px 2px rgba(110,40,70,.05),0 6px 20px rgba(110,40,70,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#171114;--panel:#221A1E;--panel2:#2C2228;--ink:#F6ECF0;--ink2:#D9C9D0;--muted:#A8949D;--line:#3A2D34;--pink-soft:#3D1C2B;--pink-deep:#FF8AB6;--good:#7FD3A0;--good-bg:#1D3326;--warn:#F2C55C;--warn-bg:#3A2F14;--blue:#9DB8F0;--blue-bg:#1E2A44}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+a{color:var(--pink-deep)}
+.proto{background:#2A1E24;color:#fff;font-size:12px;padding:8px 14px;text-align:center}
+.mtop{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 0;max-width:760px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:18px}
+.logo .mark{width:30px;height:30px;border-radius:9px;background:var(--pink);display:grid;place-items:center}
+.logo .mark svg{width:18px;height:18px}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#F7B6CF,#E2407F);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.tabbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:9;background:#241a1e;border:1px solid rgba(255,255,255,.1);border-radius:32px;padding:7px;gap:2px;box-shadow:0 16px 36px rgba(30,10,20,.38);max-width:536px;margin:0 auto}
+.tabbar a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.6);text-decoration:none;padding:9px 2px 8px;border-radius:25px;white-space:nowrap}
+.tabbar svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a.cur{background:rgba(255,255,255,.09);color:#ff5c9a}
+.side{display:none}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 120px}
+.eyebrow{font-family:var(--hand);color:var(--pink);font-size:19px;line-height:1}
+h1{font-family:var(--display);font-size:30px;margin:2px 0 4px;line-height:1.1}
+.sub{color:var(--muted);font-size:12.5px}
+.switch{display:flex;background:#2A1E24;border-radius:99px;padding:4px;gap:4px;margin:12px 0 16px}
+.switch a{flex:1;text-align:center;border-radius:99px;padding:9px 4px;font-weight:800;font-size:13.5px;color:#cdbfc6;text-decoration:none;white-space:nowrap}
+.switch a.cur{background:#fff;color:#2A1E24}
+.lede{font-size:15px;color:var(--ink2);margin:8px 0 4px}.lede b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 4px;max-width:520px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 6px;font-size:11px;line-height:1.25;color:var(--muted);font-weight:700;text-align:center}
+.stat b{display:block;font-family:var(--display);font-size:20px;color:var(--ink);line-height:1.1}
+.filters{display:flex;gap:6px;overflow-x:auto;margin:14px 0 12px;padding-bottom:2px}
+.filters button{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:7px 13px;font-weight:800;font-size:12.5px;color:var(--ink2)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;gap:12px}
+.hl{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:15px 16px}
+.hl.fit{border-left:4px solid var(--pink)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tag{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.pill{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.pill.good{background:var(--good-bg);color:var(--good)}.pill.blue{background:var(--blue-bg);color:var(--blue)}.pill.pink{background:var(--pink-soft);color:var(--pink-deep)}.pill.warn{background:var(--warn-bg);color:var(--warn)}.pill.grey{background:var(--panel2);color:var(--muted)}
+.hl h3{margin:0;font-size:16px;line-height:1.3}
+.mult{font-family:var(--display);font-weight:700;font-size:26px;color:var(--pink);line-height:1;text-align:right;flex:none}
+.mult small{display:block;font:700 10px var(--body);color:var(--muted)}
+.molde{background:var(--panel2);border-radius:12px;padding:10px 12px;margin:10px 0 8px;font-size:14px;font-weight:700}
+.molde span{display:block;font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.pv{background:var(--pink-soft);border-radius:12px;padding:9px 11px;font-size:13px}.pv b{color:var(--pink-deep)}
+.care{font-size:12px;color:var(--warn);font-weight:700;margin-top:7px}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{font-weight:800;color:var(--pink-deep);cursor:pointer;font-size:13px}
+.ex{display:block;padding:9px 0;border-top:1px solid var(--line);font-size:13px;color:inherit;text-decoration:none}
+.ex:first-of-type{border-top:0}
+.ex q{display:block;font-style:italic;color:var(--ink2)}
+.ex .m{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-top:3px}
+.ex .m em{font-style:normal;color:var(--pink-deep)}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:99px;padding:9px 15px;font-weight:800;font-size:13px;background:var(--pink);color:#fff}
+.btn.ghost{background:var(--panel2);color:var(--ink2)}
+.btn[disabled]{background:var(--good-bg);color:var(--good);cursor:default}
+.note{font-size:12px;color:var(--muted);margin:18px 2px 0}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#2A1E24;color:#fff;padding:9px 16px;border-radius:99px;font-weight:700;font-size:13px;z-index:20}
+@media (min-width:900px){
+  .mtop,.tabbar{display:none}
+  body{padding-left:248px}.proto{margin-left:-248px}
+  .side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:248px;background:var(--panel);border-right:1px solid var(--line);padding:18px 14px;z-index:5}
+  .side .logo span small{display:block;font:600 11px var(--body);color:var(--muted)}
+  .smenu{display:flex;flex-direction:column;gap:2px;margin-top:22px}
+  .smenu a{padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--ink2);font-weight:600;font-size:13.5px}
+  .smenu a.cur{background:var(--pink-soft);color:var(--pink-deep)}
+  .smenu hr{border:0;border-top:1px solid var(--line);margin:8px 4px}
+  .side .me{margin-top:auto;display:flex;gap:10px;align-items:center;font-size:13px}
+  .side .me small{display:block;color:var(--muted);font-size:11px}
+  .wrap{max-width:1060px;padding:28px 36px 60px}
+  h1{font-size:36px}.switch{max-width:520px}
+  .list{grid-template-columns:1fr 1fr;align-items:start}
+}
+</style>
+</head>
+<body>
+<div class="proto">PROTÓTIPO · headlines reais do compilado da mesa de Reels curtos, mas os botões não salvam nada.</div>
+<div class="mtop"><span class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5c-2.2 0-3.5 1.4-3.5 3.8V20"/><path d="M8 11h6"/><path d="M14.5 15c1.6-1.4 3.2 1.4 5 0"/><path d="M14.5 18.5c1.6-1.4 3.2 1.4 5 0"/></svg></span>Fôlego</span><span class="av">TK</span></div>
+<aside class="side"><div class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5c-2.2 0-3.5 1.4-3.5 3.8V20"/><path d="M8 11h6"/><path d="M14.5 15c1.6-1.4 3.2 1.4 5 0"/><path d="M14.5 18.5c1.6-1.4 3.2 1.4 5 0"/></svg></span><span>Fôlego<small>seu sistema sem neura</small></span></div>
+  <nav class="smenu"><a href="#">Início</a><a href="#">Conteúdo</a><a href="#">Baú</a><a href="#">Edição</a><a href="#">Análises</a><hr><a href="#" class="cur">Radar</a><a href="#">Estratégia</a></nav>
+  <div class="me"><span class="av">TK</span><span><b>Thais Kaufmann</b><small>@thais.kaufmann_</small></span></div></aside>
+<nav class="tabbar"><a href="#"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>Início</a><a href="#"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Conteúdo</a><a href="#"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM3 5h18v3H3zM10 12h4"/></svg>Baú</a><a href="#" class="cur"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Análises</a><a href="#"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Mais</a></nav>
+
+<div class="wrap">
+  <nav class="switch"><a href="#">📊 Análises</a><a href="#">📡 Radar</a><a href="#" class="cur">🔥 Headlines</a></nav>
+  <div class="eyebrow">o que viraliza no seu nicho</div><h1>Headlines</h1>
+  <p class="lede">Os <b>moldes de texto na tela</b> que a mesa de Reels curtos achou viralizando. Você copia <b>o molde, nunca a frase</b>: os exemplos são só pra estudar.</p>
+  <div class="stats" id="stats"></div>
+  <div class="filters" id="filters"></div>
+  <div class="list" id="list"></div>
+  <p class="note">Atualizado pela mesa de Reels curtos em 07/12. A cada pesquisa ela soma moldes novos e mais exemplos aos que já existem; nada é apagado.</p>
+</div>
+
+<script>
+const H = [
+ {id:"A",nome:"Confissão + contradição + placar",efeito:"seg",fit:true,novo:false,mult:"11,8x",
+  molde:"[o que eu ainda não consigo] e [a coisa ousada que eu fiz mesmo assim] (1x0 pra mim)",
+  pv:"[algo que você ainda não consegue na corrida ou no treino] + [o que você fez mesmo assim]. Combina com a fase de iniciante.",
+  care:"Só com uma contradição que aconteceu de verdade.",
+  sinal:"996 envios, comentários \"faço isso direto kkkk\"",
+  ex:[{q:"Não corro nem 1Km sem parar e me inscrevi em uma corrida de 5km 🤡 (1x0 pra mim)",c:"@joygraziella",v:"79,6 mil",m:"11,8x",u:"https://www.instagram.com/reel/DgTkE8Ztv_I/"},
+      {q:"Quando eu fico triste por não terminar o ano magra 🥲",c:"@joygraziella",v:"32,5 mil",m:"4,8x",u:"https://www.instagram.com/reel/DgSj1Q3SmPs/"}]},
+ {id:"B",nome:"\"Quando eu [sentimento] por [situação]...\" sobre a cena de esforço",efeito:"seg",fit:true,novo:false,mult:"6,0x",
+  molde:"Quando eu [sentimento] por [situação] + você treinando ou correndo",
+  pv:"um sentimento real seu da semana, por cima de um take de treino que você já tem.",
+  care:"",
+  sinal:"identificação + série reconhecível",
+  ex:[{q:"As vezes eu fico desanimada por ainda não estar magra",c:"@joygraziella",v:"40,8 mil",m:"6,0x",u:"https://www.instagram.com/reel/DdOyHE1yIkF/"},
+      {q:"Quando eu to treinando pra emagrecer e lembro...",c:"@joygraziella",v:"36,1 mil",m:"5,3x",u:"https://www.instagram.com/reel/Dc6OU-PSQfS/"},
+      {q:"O som que a vida começa a ter quando eu volto pro modo obcecada pelo shape...",c:"@maynesouza",v:"5,6 mil curtidas",m:"~8x",u:"https://www.instagram.com/reel/DgW7mXxIUHy/",f:"Explorar"}]},
+ {id:"C",nome:"Tradição do momento + a versão de quem treina",efeito:"alc",fit:false,novo:false,mult:"6,7x",
+  molde:"[tradição da época]... eu vou [a versão de quem treina] 🤣",
+  pv:"dezembro favorece: réveillon, amigo secreto, ceia. Só se a piada sair natural pra você.",
+  care:"Só 1 exemplo até agora.",
+  sinal:"433 envios pra 479 curtidas",
+  ex:[{q:"Branco atrai paz, vermelho atrai amor... Eu vou passar o réveillon com roupa de academia pra ver se atrai meu shape 🤣",c:"@nushenfitness",v:"40,3 mil",m:"6,7x",u:"https://www.instagram.com/reel/Dgcgxavh_Tw/"}]},
+ {id:"D",nome:"Pergunta que fazem + resposta honesta que desmonta",efeito:"alc",fit:true,novo:false,mult:"6,9x",
+  molde:"[pergunta que te fizeram] / [resposta sincera, sem pose]",
+  pv:"só com uma pergunta que te fizeram de verdade.",
+  care:"Nunca inventar a pergunta.",
+  sinal:"alcance + identificação",
+  ex:[{q:"Você treina pra quê? / E tu acha que eu sei? / Tem dia que vou pensando no shape, tem dia que é por saúde mental...",c:"@nushenfitness",v:"41,9 mil",m:"6,9x",u:"https://www.instagram.com/reel/Dga8rrlISOJ/"}]},
+ {id:"E",nome:"Promessa de lista na tela + lista inteira na legenda",efeito:"alc",fit:false,novo:false,mult:"605x",
+  molde:"[número] coisas que [resultado] / na legenda 👇",
+  pv:"só em 1ª pessoa, como \"o que eu estou aprendendo\", nunca como especialista.",
+  care:"Traz muito salvamento, mas seguidora só quando a conta tem série.",
+  sinal:"alcance enorme e salvamento",
+  ex:[{q:"10 truquinhos que te farão CORRER 5km SEM PARAR",c:"@prigusmao",v:"2,8 mi",m:"605x",u:"https://www.instagram.com/reel/DaSfR51MxS2/"},
+      {q:"50 COISAS para fazer sozinha ainda esse ano / na legenda 👇",c:"@biancazamberlann",v:"82,7 mil",m:"5,8x",u:"https://www.instagram.com/reel/DgQqRqrpB-z/",f:"Explorar"}]},
+ {id:"F",nome:"Reação a uma notícia boa (print + dança)",efeito:"alc",fit:false,novo:false,mult:"4,2x",
+  molde:"Eu vendo que [notícia boa que aconteceu] + o print",
+  pv:"guarde pra quando acontecer algo de verdade: inscrição numa prova, marca nova, meta batida.",
+  care:"",
+  sinal:"181 comentários de parabéns",
+  ex:[{q:"Eu vendo que fui sorteada pra Maratona do Rio",c:"@correarquiteta",v:"57,9 mil",m:"4,2x",u:"https://www.instagram.com/reel/DgQTV4VBrk6/"}]},
+ {id:"G",nome:"Bordão da série + o episódio de hoje",efeito:"seg",fit:true,novo:true,mult:"21,5x",
+  molde:"[BORDÃO FIXO] / [como eu acordei hoje, com humor] / [fechamento de ânimo]",
+  pv:"um bordão seu, sempre igual, de roupa de treino em casa ou no carro. Vira série: a pessoa volta pro próximo.",
+  care:"A versão de fé do mesmo bordão alcança muito, mas não serve pra você.",
+  sinal:"406 envios (37%), série reconhecível",
+  ex:[{q:"BOOM DIAAAA / Bora pra mais um episódio da série: eu não sei como eu vou dar conta, mas sempre dou conta!",c:"@larabonafe.daily",v:"40,1 mil",m:"21,5x",u:"https://www.instagram.com/reel/DgesYOYT-ay/",f:"Explorar"},
+      {q:"BOOM DIAAAA / Hoje eu acordei com muito sono e pouca coragem...",c:"@_lulancaste_",v:"1,8 mil curtidas",m:"?",u:"https://www.instagram.com/reel/DfoqNsUIo1V/",f:"Explorar"},
+      {q:"Bom dia agoniadas. A máquina de vencer já acordou...",c:"@_lulancaste_",v:"2,8 mi",m:"4,5x",u:"https://www.instagram.com/reel/DfJ9LNyoaFd/"}]},
+ {id:"H",nome:"A fala dos outros + a resposta em lista",efeito:"seg",fit:false,novo:true,mult:"61x",
+  molde:"\"[frase que alguém te disse]\" / [resposta em lista, um item por linha] / [frase final]",
+  pv:"só com uma frase que alguém te disse de verdade.",
+  care:"Só 1 exemplo até agora.",
+  sinal:"1,8 mil reposts, 1,4 mil envios",
+  ex:[{q:"\"Seus padrões são altos demais.\" / Eu não fumo. / Não vivo em baladas. / Eu treino. Como bem...",c:"@kathamu",v:"291 mil",m:"61x",u:"https://www.instagram.com/reel/DfujYHfpRkL/",f:"Explorar"}]},
+ {id:"I",nome:"\"O problema é que eu quero [tudo] e ainda [o desejo exagerado]\"",efeito:"seg",fit:true,novo:true,mult:"70x",
+  molde:"O problema é que eu quero [lista da sua rotina real]... e ainda [o desejo que entrega o humor] 😅",
+  pv:"a lista do que você tenta dar conta na semana, de verdade, com o humor no fim. Take seu correndo.",
+  care:"",
+  sinal:"5,4 mil envios (25%), comentários \"Não tô só 😂\"",
+  ex:[{q:"O problema é que eu quero ser mãe presente, trabalhar, fazer vários esportes, estudar... e ainda ter a audácia de querer ser boa em tudo. 😅",c:"@marianakister",v:"589 mil",m:"70x",u:"https://www.instagram.com/reel/DgQdf7pTzyX/",f:"Explorar"}]},
+ {id:"J",nome:"\"Eu posso estar [o caos], mas você sempre vai me ver [o que eu faço mesmo assim]\"",efeito:"seg",fit:true,novo:true,mult:"45x",
+  molde:"eu posso estar [o caos], mas tu sempre vai me ver [o que você faz mesmo assim]",
+  pv:"da mesma família do seu \"Orgulhosa de mim\" (37 envios), que já funcionou no seu perfil.",
+  care:"",
+  sinal:"1,3 mil reposts, 1,1 mil envios",
+  ex:[{q:"eu posso estar com mil coisas na cabeça mas tu sempre vai me ver maquiada, indo treinar, dando meu melhor e sendo gentil.",c:"@kathamu",v:"215 mil",m:"45x",u:"https://www.instagram.com/reel/DfFiDC7pNV0/",f:"Explorar"}]}
+];
+const F = [["all","Todas"],["fit","Combinam com você"],["seg","Trazem seguidora"],["alc","Só alcance"],["novo","Novas"]];
+let cur = "all"; const usadas = new Set();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function card(h){
+  const efeito = h.efeito === "seg" ? '<span class="pill good">traz seguidora</span>' : '<span class="pill blue">só alcance</span>';
+  return `<article class="hl${h.fit ? " fit" : ""}">
+    <div class="top"><div><div class="tag">${efeito}${h.fit ? '<span class="pill pink">combina com você</span>' : ""}${h.novo ? '<span class="pill warn">nova</span>' : ""}</div>
+      <h3>${esc(h.id)}. ${esc(h.nome)}</h3><div class="sub">${esc(h.sinal)}</div></div>
+      <div class="mult">${esc(h.mult)}<small>a média da conta</small></div></div>
+    <div class="molde"><span>o molde</span>${esc(h.molde)}</div>
+    <div class="pv"><b>Pra você:</b> ${esc(h.pv)}</div>
+    ${h.care ? `<div class="care">⚠ ${esc(h.care)}</div>` : ""}
+    <details><summary>Ver ${h.ex.length} exemplo${h.ex.length > 1 ? "s" : ""} (só pra estudar)</summary>
+      ${h.ex.map(e => `<a class="ex" href="${esc(e.u)}" target="_blank" rel="noopener"><q>${esc(e.q)}</q><span class="m">${esc(e.c)} · ${esc(e.v)} · <em>${esc(e.m)}</em>${e.f ? " · do seu Explorar" : ""} · abrir reel ↗</span></a>`).join("")}
+    </details>
+    <div class="acts">${usadas.has(h.id) ? '<button class="btn" disabled>✓ No Baú</button>' : `<button class="btn" data-use="${h.id}">Usar essa</button>`}</div>
+  </article>`;
+}
+function render(){
+  const n = k => H.filter(h => k === "all" || (k === "fit" ? h.fit : k === "novo" ? h.novo : h.efeito === k)).length;
+  document.getElementById("stats").innerHTML = `<div class="stat"><b>${H.length}</b>moldes</div><div class="stat"><b>${n("seg")}</b>trazem seguidora</div><div class="stat"><b>${n("fit")}</b>combinam com você</div><div class="stat"><b>${H.reduce((s, h) => s + h.ex.length, 0)}</b>exemplos</div>`;
+  document.getElementById("filters").innerHTML = F.map(([k, l]) => `<button data-f="${k}" aria-pressed="${k === cur}">${l} · ${n(k)}</button>`).join("");
+  const list = H.filter(h => cur === "all" || (cur === "fit" ? h.fit : cur === "novo" ? h.novo : h.efeito === cur));
+  document.getElementById("list").innerHTML = list.map(card).join("");
+}
+document.addEventListener("click", e => {
+  const f = e.target.closest("[data-f]"); if (f){ cur = f.dataset.f; render(); return; }
+  const u = e.target.closest("[data-use]");
+  if (u){ usadas.add(u.dataset.use); render(); const t = document.createElement("div"); t.className = "toast"; t.textContent = "Foi pro Baú como ideia de reel curto"; document.body.appendChild(t); setTimeout(() => t.remove(), 1800); }
+});
+render();
+</script>
+</body>
+</html>
