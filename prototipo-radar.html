@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Protótipo · Resumo do dia e Radar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap">
+<style>
+:root{--bg:#FBF6F8;--panel:#fff;--panel2:#F7EEF2;--ink:#2A1E24;--ink2:#4A3A42;--muted:#8A7580;--line:#EEDFE6;--pink:#E2407F;--pink-soft:#FCE3EE;--pink-deep:#A81F5D;--good:#2E7D4F;--good-bg:#E2F3E9;--warn:#946200;--warn-bg:#FFF2CF;--bad:#C2410C;--bad-bg:#FDEBE2;--blue:#2F5FB8;--blue-bg:#E7EEFB;--display:"Fraunces",Georgia,serif;--body:"Manrope",system-ui,sans-serif;--hand:"Caveat",cursive;--shadow:0 1px 2px rgba(110,40,70,.05),0 6px 20px rgba(110,40,70,.05)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+a{color:var(--pink-deep)}
+.proto{background:var(--ink);color:#fff;font-size:12px;padding:8px 14px;text-align:center}
+.mtop{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 0;max-width:760px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:18px}
+.logo .mark{width:30px;height:30px;border-radius:9px;background:var(--pink);display:grid;place-items:center}
+.logo .mark svg{width:18px;height:18px}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#F7B6CF,#E2407F);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.tabbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:9;background:#241a1e;border:1px solid rgba(255,255,255,.1);border-radius:32px;padding:7px;gap:2px;box-shadow:0 16px 36px rgba(30,10,20,.38);max-width:536px;margin:0 auto}
+.tabbar a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.6);text-decoration:none;padding:9px 2px 8px;border-radius:25px;white-space:nowrap}
+.tabbar svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a.cur{background:rgba(255,255,255,.09);color:#ff5c9a}
+.side{display:none}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 120px}
+.eyebrow{font-family:var(--hand);color:var(--pink);font-size:19px;line-height:1}
+h1{font-family:var(--display);font-size:30px;margin:2px 0 4px;line-height:1.1}
+h2{font-family:var(--display);font-size:20px;margin:0}
+h3{margin:0;font-size:15px}
+.sub{color:var(--muted);font-size:12.5px}
+.switch{display:flex;background:var(--ink);border-radius:99px;padding:4px;gap:4px;margin:12px 0 16px}
+.switch button{flex:1;border:0;background:none;border-radius:99px;padding:10px;font-weight:800;color:#cdbfc6}
+.switch button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.card{background:var(--panel);border-radius:20px;box-shadow:var(--shadow);padding:16px;margin-bottom:12px;border:1px solid var(--line)}
+.pill{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.pill.good{background:var(--good-bg);color:var(--good)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.pill.pink{background:var(--pink-soft);color:var(--pink-deep)}
+.pill.blue{background:var(--blue-bg);color:var(--blue)}
+.pill.grey{background:var(--panel2);color:var(--muted)}
+/* resumo do dia */
+.resumo{background:linear-gradient(160deg,#fff 0%,#FFF5F9 100%);border:1px solid #F5D3E2}
+.rhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.rhead .who{display:flex;gap:8px;align-items:center;margin-top:6px}
+.mini-av{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--panel2)}
+.big{font-family:var(--display);font-size:20px;line-height:1.3;margin:14px 0 12px}
+.big b{color:var(--pink-deep)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.kpi b{display:block;font-family:var(--display);font-size:22px;line-height:1.1}
+.kpi span{font-size:11px;color:var(--muted);font-weight:700}
+.kpi i{display:block;font-style:normal;font-size:10.5px;font-weight:800;margin-top:3px}
+.kpi i.up{color:var(--good)} .kpi i.dn{color:var(--bad)} .kpi i.eq{color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{border-radius:14px;padding:11px 12px;font-size:13px}
+.box h4{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.box ul{margin:0;padding-left:17px}
+.box li{margin:3px 0}
+.box.ok{background:var(--good-bg)} .box.ok h4{color:var(--good)}
+.box.fix{background:var(--warn-bg)} .box.fix h4{color:var(--warn)}
+.sec-t{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:16px 0 6px}
+.desks{display:grid;gap:6px}
+.desk{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:8px 10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:13px}
+.desk .ic{font-size:18px;text-align:center}
+.desk b{display:block;font-size:13px}
+.desk span.t{color:var(--ink2)}
+.todo{display:grid;gap:6px}
+.td{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}
+.td .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--pink);color:#fff;font-weight:800;font-size:11px;display:grid;place-items:center;margin-top:1px}
+.td .grow{flex:1}
+.td .when{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.btn{border:0;border-radius:99px;padding:8px 14px;font-weight:800;font-size:12.5px;background:var(--pink-soft);color:var(--pink-deep);white-space:nowrap}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.ghost{background:none;color:var(--muted);padding:8px 4px}
+.more{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+details.full{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+details.full summary{font-weight:800;color:var(--pink-deep);cursor:pointer;list-style:none}
+details.full summary::-webkit-details-marker{display:none}
+details.full p{margin:8px 0;font-size:13px;color:var(--ink2)}
+.hist{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin:6px 0 12px}
+.hist button{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:6px 10px;font-weight:700;font-size:12px;color:var(--ink2);text-align:left}
+.hist button b{display:block;font-size:11px;color:var(--muted)}
+.hist button[aria-pressed=true]{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink-soft)}
+/* tabela de posts */
+.prow{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.prow:first-of-type{border-top:0}
+.thumb{width:44px;height:56px;border-radius:9px;background:var(--panel2);display:grid;place-items:center;font-size:20px}
+.bar{height:6px;background:var(--panel2);border-radius:9px;overflow:hidden;margin-top:5px;position:relative}
+.bar i{display:block;height:100%;background:var(--pink);border-radius:9px}
+.bar .med{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+/* radar */
+.rtop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.lede{font-size:15px;color:var(--ink2);margin:10px 0 0}
+.lede b{color:var(--ink)}
+.today{display:grid;gap:10px}
+.tcard{border-left:4px solid var(--pink);background:var(--panel);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tcard .when{font-size:11px;font-weight:800;color:var(--pink-deep);text-transform:uppercase;letter-spacing:.04em}
+.tcard h3{margin:2px 0 6px}
+.tcard .tip{background:var(--panel2);border-radius:10px;padding:8px 10px;font-size:13px}
+.tcard .tip b{color:var(--pink-deep)}
+.tcard .care{font-size:12px;color:var(--warn);margin-top:6px;font-weight:600}
+.filters{display:flex;gap:6px;overflow-x:auto;margin:4px 0 10px;padding-bottom:2px}
+.filters button{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 12px;font-weight:800;font-size:12px;color:var(--ink2)}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.virals{display:grid;gap:10px}
+.vcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.vtop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mult{font-family:var(--display);font-weight:700;font-size:24px;color:var(--pink);line-height:1;text-align:right}
+.mult small{display:block;font:700 10px var(--body);color:var(--muted)}
+.vcard .what{font-size:14px;font-weight:700;margin:8px 0 4px}
+.vcard .why{font-size:13px;color:var(--ink2);margin:0 0 8px}
+.foryou{background:var(--pink-soft);border-radius:12px;padding:9px 11px;font-size:13px}
+.foryou b{color:var(--pink-deep)}
+.vacts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.pautas{display:grid;gap:10px}
+.pauta{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.pauta h3{margin:6px 0 4px}
+.need{font-size:12px;color:var(--warn);font-weight:700;margin-top:6px}
+details.sm{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+details.sm summary{font-weight:800;cursor:pointer}
+details.sm ul{margin:8px 0 0;padding-left:18px;font-size:13px}
+details.sm li{margin:5px 0}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:99px;font-weight:700;font-size:13px;z-index:20}
+@media (max-width:520px){.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media (min-width:900px){
+  .mtop,.tabbar{display:none}
+  body{padding-left:248px}
+  .proto{margin-left:-248px}
+  .side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:248px;background:#FFFDFD;border-right:1px solid var(--line);padding:18px 14px;z-index:5}
+  .side .logo span small{display:block;font:600 11px var(--body);color:var(--muted)}
+  .smenu{display:flex;flex-direction:column;gap:2px;margin-top:22px}
+  .smenu a{padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--ink2);font-weight:600;font-size:13.5px}
+  .smenu a.cur{background:var(--pink-soft);color:var(--pink-deep)}
+  .smenu hr{border:0;border-top:1px solid var(--line);margin:8px 4px}
+  .side .me{margin-top:auto;display:flex;gap:10px;align-items:center;font-size:13px}
+  .side .me small{display:block;color:var(--muted);font-size:11px}
+  .wrap{max-width:1060px;padding:28px 36px 60px}
+  h1{font-size:36px}
+  .switch{max-width:420px}
+  .dgrid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
+  .virals,.pautas{grid-template-columns:1fr 1fr}
+  .today{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="proto">PROTÓTIPO · números reais de 08/12, mas os botões não salvam nada.</div>
+<div class="mtop"><span class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5c-2.2 0-3.5 1.4-3.5 3.8V20"/><path d="M8 11h6"/><path d="M14.5 15c1.6-1.4 3.2 1.4 5 0"/><path d="M14.5 18.5c1.6-1.4 3.2 1.4 5 0"/></svg></span>Fôlego</span><span class="av">TK</span></div>
+<aside class="side"><div class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5c-2.2 0-3.5 1.4-3.5 3.8V20"/><path d="M8 11h6"/><path d="M14.5 15c1.6-1.4 3.2 1.4 5 0"/><path d="M14.5 18.5c1.6-1.4 3.2 1.4 5 0"/></svg></span><span>Fôlego<small>seu sistema sem neura</small></span></div>
+  <nav class="smenu"><a href="#">Início</a><a href="#">Conteúdo</a><a href="#">Baú</a><a href="#">Edição</a><a href="#" id="sA" class="cur">Análises</a><hr><a href="#" id="sR">Radar</a><a href="#">Estratégia</a></nav>
+  <div class="me"><span class="av">TK</span><span><b>Thais Kaufmann</b><small>@thais.kaufmann_</small></span></div></aside>
+<nav class="tabbar"><a href="#"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>Início</a><a href="#"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Conteúdo</a><a href="#"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM3 5h18v3H3zM10 12h4"/></svg>Baú</a><a href="#" id="tA" class="cur"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Análises</a><a href="#"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Mais</a></nav>
+
+<div class="wrap">
+  <div class="switch"><button data-v="a" aria-pressed="true">📊 Análises</button><button data-v="r" aria-pressed="false">📡 Radar</button></div>
+
+  <!-- ===================== ANÁLISES ===================== -->
+  <section id="vA">
+    <div class="eyebrow">o que aconteceu</div><h1>Análises</h1>
+    <div class="hist" id="hA"><button aria-pressed="true"><b>hoje</b>ter 08/12</button><button><b>ontem</b>seg 07/12</button><button><b>sex</b>05/12</button><button><b>qui</b>04/12</button></div>
+    <div class="dgrid">
+      <div>
+        <div class="card resumo">
+          <div class="rhead"><div><div class="eyebrow" style="font-size:17px">resumo do dia</div><h2>Terça, 08/12</h2>
+            <div class="who"><span class="mini-av">🗂</span><span class="sub">escrito pela mesa de Fechamento às 17h30 · lido em 1 min</span></div></div>
+            <span class="pill good">Geleia acima da média</span></div>
+          <p class="big">A geleia já passou da média do perfil e ainda está chegando em gente nova, mas <b>não trouxe seguidora</b>. O que falta é o pedido de salvar e a geleia em close no começo.</p>
+          <div class="kpis">
+            <div class="kpi"><b>622</b><span>views</span><i class="up">▲ mediana 592</i></div>
+            <div class="kpi"><b>76%</b><span>não seguem</span><i class="up">▲ era 67% ontem</i></div>
+            <div class="kpi"><b>3</b><span>salvos</span><i class="eq">= normal</i></div>
+            <div class="kpi"><b>0</b><span>seguidoras</span><i class="dn">▼ EP1 teve 3</i></div>
+          </div>
+          <div class="two">
+            <div class="box ok"><h4>Deu certo</h4><ul><li>Comida puxou conversa: 6 comentários, o melhor desde o EP1.</li><li>5 reposts levaram o vídeo pra gente nova.</li></ul></div>
+            <div class="box fix"><h4>Pra próxima receita</h4><ul><li>Abrir com a geleia em close e movimento; a reação vem depois.</li><li>Receita no quadro do fim e um pedido só: salvar.</li></ul></div>
+          </div>
+          <div class="sec-t">O que as mesas fizeram</div>
+          <div class="desks">
+            <div class="desk"><span class="ic">📈</span><span><b>Dados</b><span class="t">13 posts atualizados. Salvos e retenção vieram depois, do seu perfil.</span></span><span class="pill warn">parcial</span></div>
+            <div class="desk"><span class="ic">🧭</span><span><b>Diretoria</b><span class="t">Carrossel de hoje sai sem a BOS, que fica pro Diário.</span></span><span class="pill good">feito</span></div>
+            <div class="desk"><span class="ic">📡</span><span><b>Radar</b><span class="t">5 virais. O melhor pra você: treino escrito na tela (15x).</span></span><span class="pill good">feito</span></div>
+            <div class="desk"><span class="ic">✍️</span><span><b>Criação</b><span class="t">Não escreveu: nenhum fato novo chegou.</span></span><span class="pill grey">esperando você</span></div>
+            <div class="desk"><span class="ic">🎬</span><span><b>Reels curtos</b><span class="t">Parada hoje, volta amanhã às 13h30.</span></span><span class="pill grey">pausa</span></div>
+          </div>
+          <div class="sec-t">O que falta de você</div>
+          <div class="todo">
+            <div class="td"><span class="n">1</span><span class="grow"><span class="when">hoje, antes das 19h</span>Treino da corrida em lista, quanto deu cada tiro e a frase do fim.</span><button class="btn" data-toast="Abre a pergunta no Baú">Responder</button></div>
+            <div class="td"><span class="n">2</span><span class="grow"><span class="when">hoje ou amanhã cedo</span>As 6 perguntas da perna, pro vlog de quarta.</span><button class="btn" data-toast="Abre a pergunta no Baú">Responder</button></div>
+            <div class="td"><span class="n">3</span><span class="grow"><span class="when">até quinta</span>As roupas da Amo chegaram? Se não, qual receita você fez?</span><button class="btn" data-toast="Abre a pergunta no Baú">Responder</button></div>
+          </div>
+          <details class="full"><summary>Ler a análise completa da geleia ›</summary>
+            <p><b>Abertura:</b> o vídeo abre com você comendo, de longe. Quem não te conhece ainda não sabe o que é. 52,9% saíram antes dos 3s.</p>
+            <p><b>Meio:</b> tempo médio de 14s em 47s. Faltou um segundo gancho perto dos 15s, por exemplo o pote na balança com 170 g.</p>
+            <p><b>Legenda:</b> a receita inteira estava lá, então ninguém precisou salvar. E "fortuna" sem número soa exagero: o seu fato real é o potinho caro que acaba em dois dias.</p>
+            <p><b>Muse x Ana:</b> as duas análises batem. A diferença: o post não parou, ele voltou a circular pelos reposts.</p>
+          </details>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="rhead"><h2>Últimos posts</h2><span class="sub">a linha preta é a média</span></div>
+          <div style="margin-top:8px">
+            <div class="prow"><span class="thumb">🍓</span><span><b>Geleia de morango</b><div class="sub">seg 07/12 · Reel · 622 views · 0 seguidoras</div><div class="bar"><i style="width:62%"></i><span class="med" style="left:59%"></span></div></span><span class="pill good">acima</span></div>
+            <div class="prow"><span class="thumb">💬</span><span><b>Concordam?</b><div class="sub">dom 30/11 · Reel · 336 views · 0 seguidoras</div><div class="bar"><i style="width:34%;background:var(--bad)"></i><span class="med" style="left:59%"></span></div></span><span class="pill bad">abaixo</span></div>
+            <div class="prow"><span class="thumb">🏃‍♀️</span><span><b>Diário EP2</b><div class="sub">qui 26/11 · Reel · 600 views · 2 seguidoras</div><div class="bar"><i style="width:60%"></i><span class="med" style="left:59%"></span></div></span><span class="pill good">na média</span></div>
+            <div class="prow"><span class="thumb">✨</span><span><b>A vida começa a mudar…</b><div class="sub">dom 22/11 · Reel · 670 views · 0 seguidoras</div><div class="bar"><i style="width:67%"></i><span class="med" style="left:59%"></span></div></span><span class="pill good">acima</span></div>
+            <div class="prow"><span class="thumb">🏃‍♀️</span><span><b>Diário EP1</b><div class="sub">qua 18/11 · Reel · 698 views · 3 seguidoras</div><div class="bar"><i style="width:70%"></i><span class="med" style="left:59%"></span></div></span><span class="pill good">acima</span></div>
+          </div>
+          <div class="more"><button class="btn dark" data-toast="Abre a tabela completa (a de hoje)">Ver todos os posts</button></div>
+        </div>
+        <div class="card">
+          <h2>O que traz seguidora</h2>
+          <div class="sub" style="margin-bottom:8px">a meta é mil; hoje são 539</div>
+          <div class="desks">
+            <div class="desk"><span class="ic">🏃‍♀️</span><span><b>Diário de quinta</b><span class="t">5 seguidoras em 2 episódios</span></span><span class="pill good">melhor</span></div>
+            <div class="desk"><span class="ic">🛒</span><span><b>Comida com número</b><span class="t">Mercado do mês: 8 seguidoras</span></span><span class="pill good">forte</span></div>
+            <div class="desk"><span class="ic">💬</span><span><b>Frase solta</b><span class="t">0 seguidoras nos 3 últimos</span></span><span class="pill bad">cortar</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RADAR ===================== -->
+  <section id="vR" hidden>
+    <div class="rtop"><div><div class="eyebrow">o que está bombando</div><h1>Radar</h1></div></div>
+    <div class="hist"><button aria-pressed="true"><b>hoje · 9h30</b>ter 08/12</button><button><b>ontem</b>seg 07/12</button><button><b>sex</b>05/12</button><button><b>semanal</b>qui 03/12</button></div>
+    <div class="card resumo">
+      <div class="rhead"><div><div class="eyebrow" style="font-size:17px">o radar em 3 linhas</div><h2>O útil vai escrito na tela</h2></div><span class="pill grey">5 virais · 13 contas</span></div>
+      <p class="lede">Hoje, quem multiplicou escreveu o conteúdo por cima do vídeo: <b>o treino minuto a minuto</b> (15x), <b>certo x errado em tela dividida</b> (6x) e <b>sobremesa de 2 ingredientes</b> com a colher cortando logo no começo (17x).</p>
+      <p class="sub" style="margin-top:8px">Pesquisado na busca do seu perfil. O Explorar veio fora do nicho hoje.</p>
+    </div>
+
+    <div class="sec-t">Pra hoje e amanhã</div>
+    <div class="today">
+      <div class="tcard"><div class="when">hoje · ter 08 · 19h</div><h3>Carrossel: o meu treino de corrida</h3>
+        <div class="tip"><b>Use no slide 3:</b> o treino em lista, do jeito que está no relógio, e o total em destaque. É o slide que as pessoas salvam.</div>
+        <div class="care">⚠ É "o que eu fiz hoje", nunca "faça esse treino".</div></div>
+      <div class="tcard"><div class="when">amanhã · qua 09 · 19h</div><h3>Correr e treinar perna</h3>
+        <div class="tip"><b>Ideia pro meio do vídeo:</b> 3 segundos de tela dividida "antes / hoje" num exercício que você mudou o jeito de fazer.</div>
+        <div class="care">⚠ Só se for verdade.</div></div>
+    </div>
+
+    <div class="sec-t">Em alta no nicho</div>
+    <div class="filters" id="fil"><button aria-pressed="true" data-f="all">Todos</button><button data-f="Ter">Ter · corrida</button><button data-f="Qua">Qua · perna</button><button data-f="Sex">Sex · receita</button><button data-f="Sáb">Sáb · corrida longa</button></div>
+    <div class="virals">
+      <div class="vcard" data-d="Ter"><div class="vtop"><div><span class="pill blue">corrida</span> <span class="pill pink">Ter · Número da semana</span><div class="what">Treino escrito na tela, minuto a minuto, sobre alguém correndo</div><div class="sub">@stsassessoriaonline · 12,7 mil seguidores</div></div><div class="mult">15x<small>108 mil views</small></div></div>
+        <p class="why">O vídeo é só fundo: o conteúdo é a lista que dá pra printar. Comentários: "tô precisando dessa planilha".</p>
+        <div class="foryou"><b>Pra você:</b> "o treino que eu fiz hoje", com os seus blocos do relógio. Você conta, não receita.</div>
+        <div class="vacts"><button class="btn dark" data-toast="Vira pauta no Baú, na aba Ideias">Guardar no Baú</button><a class="btn ghost" href="#" data-toast="Abre o reel no Instagram">Ver o reel ↗</a></div></div>
+      <div class="vcard" data-d="Sex"><div class="vtop"><div><span class="pill blue">comida</span> <span class="pill pink">Sex · Receita de lanche</span><div class="what">Sobremesa gelada com 2 ingredientes, abrindo na colher cortando</div><div class="sub">@saborfit__1 · 20 mil seguidores</div></div><div class="mult">17x<small>300 mil views</small></div></div>
+        <p class="why">O número pequeno de ingredientes e a recompensa no primeiro quadro. 367 envios: a pessoa manda pra quem vai fazer junto.</p>
+        <div class="foryou"><b>Pra você:</b> uma sobremesa de geladeira que você faz de verdade, abrindo no pedaço sendo cortado. Dezembro favorece.</div>
+        <div class="vacts"><button class="btn dark" data-toast="Vira pauta no Baú, na aba Ideias">Guardar no Baú</button><a class="btn ghost" href="#" data-toast="Abre o reel no Instagram">Ver o reel ↗</a></div></div>
+      <div class="vcard" data-d="Qua"><div class="vtop"><div><span class="pill blue">academia</span> <span class="pill pink">Qua · Erro de iniciante</span><div class="what">Certo x errado em tela dividida, no mesmo aparelho</div><div class="sub">@personalcartaxo · 13,9 mil · e @gipirespersonal (4,9x)</div></div><div class="mult">6x<small>28 mil views</small></div></div>
+        <p class="why">Dá pra entender sem som em 1 segundo. Duas contas usaram no mesmo dia: é formato, não sorte.</p>
+        <div class="foryou"><b>Pra você:</b> você dos dois lados, "eu em [mês] / eu hoje". Só se tiver o vídeo antigo.</div>
+        <div class="vacts"><button class="btn dark" data-toast="Vira pauta no Baú, na aba Ideias">Guardar no Baú</button><a class="btn ghost" href="#" data-toast="Abre o reel no Instagram">Ver o reel ↗</a></div></div>
+      <div class="vcard" data-d="Sáb"><div class="vtop"><div><span class="pill blue">corrida</span> <span class="pill pink">Sáb · Corrida de sábado</span><div class="what">Poses de foto de corrida pra fazer com a amiga</div><div class="sub">@annettecestari · 9,8 mil · postado em 28/11</div></div><div class="mult">210x<small>857 mil views</small></div></div>
+        <p class="why">É útil e é envio ao mesmo tempo: "manda pra sua dupla de corrida".</p>
+        <div class="foryou"><b>Pra você:</b> "as fotos que eu consigo tirar correndo sozinha". Já está no Baú desde 06/12.</div>
+        <div class="vacts"><span class="pill good">já está no Baú</span><a class="btn ghost" href="#" data-toast="Abre o reel no Instagram">Ver o reel ↗</a></div></div>
+    </div>
+
+    <div class="sec-t">Pautas prontas pra depois</div>
+    <div class="pautas">
+      <div class="pauta"><span class="pill pink">Ter · Número da semana</span><h3>O treino que eu fiz hoje, minuto a minuto</h3><div class="sub">Reel curto com a lista na tela sobre você correndo.</div><div class="need">Precisa de você: os blocos do relógio e o total.</div><div class="vacts"><button class="btn dark" data-toast="Abre o card no Baú">Abrir no Baú</button></div></div>
+      <div class="pauta"><span class="pill pink">Sex · Receita de lanche</span><h3>A sobremesa de geladeira que eu faço</h3><div class="sub">Abre no pedaço sendo cortado, quadro da receita no fim.</div><div class="need">Precisa de você: qual sobremesa você faz de verdade.</div><div class="vacts"><button class="btn dark" data-toast="Abre o card no Baú">Abrir no Baú</button></div></div>
+      <div class="pauta"><span class="pill pink">Dom · Preparando a semana</span><h3>3 coisas do meu domingo que eu não gosto, mas faço</h3><div class="sub">Gancho de fora do nicho (casa): confissão em lista curta.</div><div class="need">Precisa de você: as 3 coisas reais.</div><div class="vacts"><button class="btn dark" data-toast="Abre o card no Baú">Abrir no Baú</button></div></div>
+    </div>
+
+    <div class="sec-t">Pra consultar</div>
+    <details class="sm"><summary>🎵 Áudios dos virais de hoje</summary><ul><li>"Training Season" (mix DJ Dark e Mia) · treino escrito</li><li>"Voyage Voyage (Electro Edit)" · poses de corrida</li><li>"It's My Life" (Bon Jovi) · certo x errado</li></ul></details>
+    <details class="sm"><summary>📅 Datas da semana</summary><ul><li>Sáb 12: Rei e Rainha do Mar no Rio [conferir]</li><li>Sáb 20: Corre das Manas, 3 km em SP [conferir]</li><li>31/12: São Silvestre</li></ul></details>
+    <details class="sm"><summary>🏠 Ganchos de fora do nicho</summary><ul><li>"3 coisas que não gosto, mas faço" (casa) → Dom</li><li>"Experimenta um dia não fazer" (limpeza) → Ter: o que você sente quando falta uma corrida</li></ul></details>
+    <details class="sm"><summary>👀 Também vistos (não entraram)</summary><ul><li>Docinho de coco fit · 3,1x, raspando na régua</li><li>"3 formas de fazer ovo" · 1x, dia normal da conta</li></ul></details>
+  </section>
+</div>
+
+<script>
+const $$ = s => document.querySelectorAll(s);
+function ver(v){
+  $$('.switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  document.getElementById('vA').hidden = v !== 'a'; document.getElementById('vR').hidden = v !== 'r';
+  document.getElementById('sA').classList.toggle('cur', v === 'a'); document.getElementById('sR').classList.toggle('cur', v === 'r');
+  scrollTo(0, 0);
+}
+$$('.switch button').forEach(b => b.onclick = () => ver(b.dataset.v));
+document.getElementById('sA').onclick = e => { e.preventDefault(); ver('a'); };
+document.getElementById('sR').onclick = e => { e.preventDefault(); ver('r'); };
+$$('#fil button').forEach(b => b.onclick = () => {
+  $$('#fil button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $$('.vcard').forEach(c => c.hidden = b.dataset.f !== 'all' && c.dataset.d !== b.dataset.f);
+});
+$$('.hist button').forEach(b => b.onclick = () => { b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); toast('No app, mostra o resumo desse dia'); });
+let tt; function toast(m){ let t = document.querySelector('.toast'); if (!t){ t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); } t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 1800); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-toast]'); if (b){ e.preventDefault(); toast(b.dataset.toast); } });
+</script>
+</body>
+</html>
