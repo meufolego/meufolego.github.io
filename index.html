@@ -489,6 +489,81 @@ dialog.quick{width:min(470px,calc(100vw - 24px));max-height:calc(100dvh - 40px);
 .ifoot{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .ipaste{background:var(--panel2);border:0;border-radius:12px;font:800 12px var(--body);padding:0 12px;color:var(--pink-deep);cursor:pointer;white-space:nowrap}
 .composer textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:500 14px var(--body);background:var(--bg);color:var(--ink);resize:vertical;min-height:56px}
+/* resumo do dia e radar (mesas) */
+.rz-switch{display:flex;background:var(--ink);border-radius:99px;padding:4px;gap:4px;margin:0 0 14px;max-width:420px}
+.rz-switch a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:99px;padding:9px;font-weight:800;font-size:13.5px;color:var(--bg);opacity:.78;text-decoration:none}
+.rz-switch a .i{width:17px;height:17px}
+.rz-switch a[aria-current="page"]{background:var(--panel);color:var(--ink);opacity:1}
+.rz-grid{display:grid;gap:14px;align-items:start}
+.rz-grid>div{min-width:0}
+.rz-resumo{background:linear-gradient(165deg,var(--panel) 30%,var(--pink-soft) 190%)}
+.rz-rhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.rz-rhead h2{font-family:var(--display);font-size:22px;margin:2px 0}
+.rz-pill{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px;white-space:nowrap;flex:none}
+.rz-pill.good{background:var(--good-bg);color:var(--good)}.rz-pill.warn{background:var(--warn-bg);color:var(--warn)}.rz-pill.bad{background:var(--bad-bg);color:var(--bad)}
+.rz-pill.pink{background:var(--pink-soft);color:var(--pink-deep)}.rz-pill.blue{background:var(--blue-bg);color:var(--blue)}.rz-pill.grey{background:var(--panel2);color:var(--muted)}
+.rz-big{font-family:var(--display);font-size:20px;font-weight:600;line-height:1.3;margin:14px 0 12px}
+.rz-big b{color:var(--pink-deep)}
+.rz-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 14px}
+.rz-kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.rz-kpi b{display:block;font-family:var(--display);font-size:22px;line-height:1.1}
+.rz-kpi span{font-size:11px;color:var(--muted);font-weight:700}
+.rz-kpi i{display:block;font-style:normal;font-size:10.5px;font-weight:800;margin-top:3px}
+.rz-kpi i.up{color:var(--good)}.rz-kpi i.dn{color:var(--bad)}.rz-kpi i.eq{color:var(--muted)}
+.rz-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rz-box{border-radius:14px;padding:11px 12px;font-size:13px}
+.rz-box h4{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.rz-box ul{margin:0;padding-left:17px}.rz-box li{margin:3px 0}
+.rz-box.ok{background:var(--good-bg)}.rz-box.ok h4{color:var(--good)}
+.rz-box.fix{background:var(--warn-bg)}.rz-box.fix h4{color:var(--warn)}
+.rz-sec{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:16px 0 6px}
+.rz-desks,.rz-todo{display:grid;gap:6px}
+.rz-desk{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:8px 10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:13px}
+.rz-desk .ic{font-size:18px;text-align:center}
+.rz-desk b{display:block}.rz-desk .t{color:var(--ink2)}
+.rz-td{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}
+.rz-td .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--pink);color:var(--on-pink);font-weight:800;font-size:11px;display:grid;place-items:center;margin-top:1px}
+.rz-td .grow{flex:1;min-width:0}
+.rz-td .when{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.rz-full{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.rz-full summary{font-weight:800;color:var(--pink-deep);cursor:pointer}
+.rz-full p{margin:8px 0;font-size:13px;color:var(--ink2)}
+.rz-hist{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 4px;margin:4px 0 12px}
+.rz-hist button{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:6px 10px;font-weight:700;font-size:12px;color:var(--ink2);text-align:left;cursor:pointer;font-family:inherit}
+.rz-hist button b{display:block;font-size:11px;color:var(--muted)}
+.rz-hist button[aria-pressed="true"]{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink-soft)}
+.rz-prow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.rz-prow:first-child{border-top:0}
+.rz-th{width:44px;height:56px;border-radius:9px;background:var(--panel2);object-fit:cover;display:block}
+.rz-pt{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
+.rz-prow .sub{display:block;font-size:12px}
+.rz-bar{display:block;height:6px;background:var(--panel2);border-radius:9px;margin-top:5px;position:relative}
+.rz-bar i{display:block;height:100%;background:var(--pink);border-radius:9px}
+.rz-med{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+.rz-lede{font-size:15px;color:var(--ink2);margin:10px 0 0}.rz-lede b{color:var(--ink)}
+.rz-today,.rz-virals,.rz-pautas{display:grid;gap:10px}
+.rz-tcard,.rz-vcard,.rz-pauta{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow)}
+.rz-tcard{border-left:4px solid var(--pink)}
+.rz-tcard .when{font-size:11px;font-weight:800;color:var(--pink-deep);text-transform:uppercase;letter-spacing:.04em}
+.rz-tcard h3,.rz-pauta h3{margin:4px 0 6px;font-size:15px}
+.rz-tip{background:var(--panel2);border-radius:10px;padding:8px 10px;font-size:13px}.rz-tip b{color:var(--pink-deep)}
+.rz-care{font-size:12px;color:var(--warn);margin-top:6px;font-weight:700}
+.rz-filters{display:flex;gap:6px;overflow-x:auto;margin:4px 0 10px;padding-bottom:2px}
+.rz-filters button{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 12px;font-weight:800;font-size:12px;color:var(--ink2);cursor:pointer;font-family:inherit}
+.rz-filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rz-vtop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.rz-mult{font-family:var(--display);font-weight:700;font-size:24px;color:var(--pink);line-height:1;text-align:right;flex:none}
+.rz-mult small{display:block;font:700 10px var(--body);color:var(--muted)}
+.rz-what{font-size:14px;font-weight:700;margin:8px 0 2px}
+.rz-why{font-size:13px;color:var(--ink2);margin:6px 0 8px}
+.rz-foryou{background:var(--pink-soft);border-radius:12px;padding:9px 11px;font-size:13px}.rz-foryou b{color:var(--pink-deep)}
+.rz-acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.rz-need{font-size:12px;color:var(--warn);font-weight:700;margin-top:6px}
+.rz-det{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.rz-det summary{font-weight:800;cursor:pointer}
+.rz-det ul{margin:8px 0 0;padding-left:18px;font-size:13px}.rz-det li{margin:5px 0}
+@media (min-width:1080px){.rz-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.rz-today,.rz-virals,.rz-pautas{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.rz-kpis{grid-template-columns:repeat(2,1fr)}.rz-two{grid-template-columns:1fr}}
 </style>
 
 </head>
@@ -588,8 +663,8 @@ function toast(m){ const t = document.createElement("div"); t.className = "toast
 /* ===================== estado ===================== */
 const S = {
   db: null, dbError: null, loaded: {}, canWrite: null,
-  conteudos: [], ideias: [], parcerias: [], ganchos: [], seguidores: [], metricas: [], reposts: [], histPosts: [], config: {}, conta: {},
-  ui: { cview: store.get("cview") || "calendario", calMonth: null, per: Number(store.get("per")) || 30, aview: "visao", bauF: "todas", bauQ: "", sort: { k: "views", d: -1 }, collapsed: store.get("collapsed") === "1", theme: store.get("theme") || "auto" }
+  conteudos: [], ideias: [], parcerias: [], ganchos: [], seguidores: [], metricas: [], reposts: [], histPosts: [], resumos: [], radares: [], config: {}, conta: {},
+  ui: { cview: store.get("cview") || "calendario", calMonth: null, per: Number(store.get("per")) || 30, aview: "resumo", rdF: "all", bauF: "todas", bauQ: "", sort: { k: "views", d: -1 }, collapsed: store.get("collapsed") === "1", theme: store.get("theme") || "auto" }
 };
 
 /* ===================== tema e menu ===================== */
@@ -599,7 +674,7 @@ function themeButtons(){ return [["auto","Auto"],["light","Claro"],["dark","Escu
 
 /* ===================== banco ===================== */
 /* Banco: Firebase (Firestore + login por e-mail). Tudo fica em users/{seu-uid}/docs/{col__id}; as regras só deixam você ler e escrever o que é seu. */
-const COLS = { conteudos: "conteudos", ideias: "ideias", parcerias: "parcerias", ganchos: "ganchos", seguidores: "seguidores", metricas: "metricas", reposts: "reposts", historico: "historico", config: "configList" };
+const COLS = { conteudos: "conteudos", ideias: "ideias", parcerias: "parcerias", ganchos: "ganchos", seguidores: "seguidores", metricas: "metricas", reposts: "reposts", historico: "historico", config: "configList", resumos: "resumos", radares: "radares" };
 let AUTH = null, FDB = null, USER = null, UNSUB = null;
 function afterLoad(col){
   if (col === "historico") { const d = S.historico.find(x => x.id === "posts"); S.histPosts = d && Array.isArray(d.posts) ? d.posts : []; }
@@ -1212,6 +1287,7 @@ async function b2Act(a, b){
 
 /* ===================== ANÁLISES ===================== */
 function vAnalises(){
+  if (S.ui.aview === "resumo") return vResumo();
   const per = S.ui.per, t = today(), ti = iso(t), from = iso(addDays(t, -per)), pfrom = iso(addDays(t, -per * 2));
   const posts = allPosts(), cur = posts.filter(p => p.date >= from), prev = posts.filter(p => p.date >= pfrom && p.date < from);
   const sum = (a, k) => a.reduce((s, p) => s + (p[k] || 0), 0); const avg = (a, k) => { const v = a.filter(p => p[k] !== null && p[k] !== undefined); return v.length ? v.reduce((s, p) => s + p[k], 0) / v.length : null; };
@@ -1222,9 +1298,9 @@ function vAnalises(){
   const ideiaAr = planned.map(c => c.criadoEm ? Math.max(0, Math.round((parseISO(c.data) - parseISO(c.criadoEm.slice(0, 10))) / 864e5)) : null).filter(x => x !== null);
   const fs = followerSeries().filter(s => s.date >= from); const ganho = fs.length > 1 ? fs[fs.length - 1].n - fs[0].n : sum(cur, "seguidores");
   const sv = S.ui.aview;
-  const head = `<div class="ph"><div><div class="eyebrow">${lastSync() ? "sincronizado com o Instagram" : "histórico salvo"}</div><h1>Análises</h1></div>
+  const head = rzSwitch("a") + `<div class="ph"><div><div class="eyebrow">${lastSync() ? "sincronizado com o Instagram" : "histórico salvo"}</div><h1>Análises</h1></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><div class="seg" role="group" aria-label="Período">${[[7,"7 dias"],[30,"30 dias"],[90,"3 meses"]].map(([d, l]) => `<button data-act="per" data-v="${d}" aria-pressed="${per === d}">${l}</button>`).join("")}</div>
-    <div class="seg" role="group" aria-label="Visão">${[["visao","Visão geral"],["posts","Posts"],["tabela","Tabela"]].map(([k, l]) => `<button data-act="aview" data-v="${k}" aria-pressed="${sv === k}">${l}</button>`).join("")}</div></div></div>`;
+    <div class="seg" role="group" aria-label="Visão">${AVIEWS.map(([k, l]) => `<button data-act="aview" data-v="${k}" aria-pressed="${sv === k}">${l}</button>`).join("")}</div></div></div>`;
   if (sv === "posts") { const ord = [...cur].sort((a, b) => (b.views || 0) - (a.views || 0));
     return head + `<div class="card"><div class="card-h"><h2>Posts do período</h2><span class="sub">ordenados por views</span></div>${ord.length ? `<div class="phones">${ord.map(p => phone(p, { open: p.contentId || "" })).join("")}</div>` : '<div class="empty">Sem posts no período.</div>'}</div>`; }
   if (sv === "tabela") { const sk = S.ui.sort; const tbl = [...cur].sort((a, b) => ((a[sk.k] ?? -1) > (b[sk.k] ?? -1) ? 1 : (a[sk.k] ?? -1) < (b[sk.k] ?? -1) ? -1 : 0) * sk.d);
@@ -1267,6 +1343,88 @@ function vAnalises(){
     <div class="card"><div class="card-h"><h2>Por pilar</h2><span class="sub">o que alcança e o que converte</span></div>${pil.length ? `<div class="plist mob-only">${pil.map(p => `<div class="prow" style="--h:${PCOL[p.k] || "#8A7580"}"><span>${p.k === "Sem pilar" ? '<span class="tag">Sem pilar</span>' : pilTag(p.k)}</span><span class="mini"><b style="color:var(--ink);font-size:15px">${fmt(p.v === null ? null : Math.round(p.v))}</b> views/post</span><div class="nums"><span><b>${p.n}</b> posts</span><span><b>${fmt(p.sv)}</b> salvos</span><span><b>${fmt(p.sh)}</b> compart.</span><span><b>${fmt(p.s)}</b> seguidoras</span></div></div>`).join("")}</div><div class="tbl desk-only"><table><thead><tr><th>Pilar</th><th class="n">Posts</th><th class="n">Views (média)</th><th class="n">Salvos</th><th class="n">Compart.</th><th class="n">Seguidoras</th></tr></thead><tbody>${pil.map(p => `<tr><td>${p.k === "Sem pilar" ? "<b>Sem pilar</b>" : pilTag(p.k)}</td><td class="n">${p.n}</td><td class="n">${fmt(p.v === null ? null : Math.round(p.v))}</td><td class="n">${fmt(p.sv)}</td><td class="n">${fmt(p.sh)}</td><td class="n"><b>${fmt(p.s)}</b></td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">Sem posts no período.</div>'}</div>
     <div class="card"><div class="card-h"><h2>Por formato</h2></div>${Object.keys(fmtBy).length ? `<div class="list">${Object.entries(fmtBy).map(([k, a]) => `<div class="row"><div class="grow"><div class="t">${esc(k)}</div><div class="sbar" style="margin-top:6px"><i style="width:${Math.round(a.length / cur.length * 100)}%;background:var(--pink)"></i></div></div><div style="text-align:right"><b>${a.length}</b><div class="mini">${kfmt(Math.round(avg(a, "views") || 0))} views/média</div></div></div>`).join("")}</div>` : '<div class="empty">Sem posts no período.</div>'}</div>
   </div>`;
+}
+
+/* ===================== RESUMO DO DIA e RADAR (escritos pelas mesas) ===================== */
+/* As mesas gravam um doc por dia: col "resumos" (Fechamento, 17h30) e col "radares" (Radar, de manhã), id = AAAA-MM-DD.
+   Texto com **assim** vira negrito; todo o resto passa por esc(). */
+const AVIEWS = [["resumo","Resumo do dia"],["visao","Visão geral"],["posts","Posts"],["tabela","Tabela"]];
+const rzB = s => esc(s || "").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+const rzTom = t => ["good","warn","bad","pink","blue","grey"].includes(t) ? t : "grey";
+const rzList = a => Array.isArray(a) ? a : [];
+const rzDocs = arr => [...arr].filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d.id)).sort((a, b) => b.id.localeCompare(a.id));
+const rzSwitch = cur => `<div class="rz-switch"><a href="#analises" ${cur === "a" ? 'aria-current="page"' : ""}>${ico("analises")} Análises</a><a href="#radar" ${cur === "r" ? 'aria-current="page"' : ""}>${ico("radar")} Radar</a></div>`;
+function rzDias(arr, sel, act){
+  const t = iso(today()), on = iso(addDays(today(), -1));
+  return `<div class="rz-hist" role="group" aria-label="Escolher o dia">${arr.slice(0, 8).map(d => `<button data-act="${act}" data-v="${esc(d.id)}" aria-pressed="${d.id === sel.id}"><b>${esc(d.id === t ? "hoje" : d.id === on ? "ontem" : (d.rotulo || WDL[dow(d.id)]))}</b>${esc(dShort(d.id).toLowerCase())}</button>`).join("")}</div>`;
+}
+function rzBtnIdeia(id, label){
+  return id && S.ideias.some(i => i.id === id) ? `<button class="btn sm" data-act="iread" data-id="${esc(id)}">${esc(label)}</button>` : `<a class="btn sm" href="#bau">Abrir o Baú</a>`;
+}
+function rzPosts(){
+  const ps = allPosts().filter(p => p.date).sort((a, b) => b.date.localeCompare(a.date));
+  if (!ps.length) return "";
+  const base = ps.slice(0, 30).map(p => p.views || 0).sort((a, b) => a - b), med = base[Math.floor(base.length / 2)] || 0;
+  const top = ps.slice(0, 5), mx = Math.max(med, ...top.map(p => p.views || 0)) || 1;
+  return `<div class="card"><div class="card-h"><h2>Últimos posts</h2><span class="sub">a linha é a mediana: ${fmt(med)} views</span></div><div>${top.map(p => {
+    const v = p.views || 0, r = med ? v / med : 1, tom = r >= 1.1 ? "good" : r <= .9 ? "bad" : "grey", lb = r >= 1.1 ? "acima" : r <= .9 ? "abaixo" : "na média";
+    const u = httpsOnly(p.url), th = imgSrc(p.thumb);
+    return `<a class="rz-prow" ${u ? `href="${esc(u)}" target="_blank" rel="noopener"` : ""}>${th ? `<img class="rz-th" src="${esc(th)}" alt="">` : '<span class="rz-th"></span>'}<span style="min-width:0"><b class="rz-pt">${esc((p.titulo || p.legenda || "post").slice(0, 70))}</b><span class="sub">${esc(dShort(p.date))} · ${fmt(v)} views · ${fmt(p.seguidores)} seguidoras</span><span class="rz-bar"><i style="width:${Math.round(v / mx * 100)}%${tom === "bad" ? ";background:var(--bad)" : ""}"></i><span class="rz-med" style="left:${Math.round(med / mx * 100)}%"></span></span></span><span class="rz-pill ${tom}">${lb}</span></a>`; }).join("")}</div>
+    <div style="margin-top:10px"><button class="btn sm" data-act="aview" data-v="posts">Ver todos os posts</button></div></div>`;
+}
+function vResumo(){
+  const docs = rzDocs(S.resumos), d = docs.find(x => x.id === S.ui.rzDia) || docs[0];
+  const seg = `<div class="seg" role="group" aria-label="Visão">${AVIEWS.map(([k, l]) => `<button data-act="aview" data-v="${k}" aria-pressed="${S.ui.aview === k}">${l}</button>`).join("")}</div>`;
+  const head = rzSwitch("a") + `<div class="ph"><div><div class="eyebrow">o que aconteceu</div><h1>Análises</h1></div>${seg}</div>`;
+  const seg2 = d ? rzList(d.seguidora) : [];
+  const side = rzPosts() + (seg2.length ? `<div class="card"><h2>O que traz seguidora</h2>${d.seguidoraSub ? `<div class="sub" style="margin-bottom:8px">${esc(d.seguidoraSub)}</div>` : ""}<div class="rz-desks">${seg2.map(x => `<div class="rz-desk"><span class="ic">${esc(x.ic || "•")}</span><span><b>${esc(x.nome)}</b><span class="t">${rzB(x.txt)}</span></span>${x.selo ? `<span class="rz-pill ${rzTom(x.tom)}">${esc(x.selo)}</span>` : "<span></span>"}</div>`).join("")}</div></div>` : "");
+  if (!d) return head + `<div class="rz-grid"><div class="card"><div class="empty">O resumo do dia chega aqui todo dia às 17h30, escrito pela mesa de Fechamento.</div></div><div>${side}</div></div>`;
+  const wd = WDL[dow(d.id)], k = rzList(d.kpis).slice(0, 4), certo = rzList(d.certo), prox = rzList(d.proxima), mesas = rzList(d.mesas), falta = rzList(d.falta), comp = rzList(d.completa);
+  const card = `<div class="card rz-resumo">
+    <div class="rz-rhead"><div><div class="eyebrow">resumo do dia</div><h2>${esc(d.titulo || wd[0].toUpperCase() + wd.slice(1) + ", " + dDM(d.id))}</h2><div class="sub">escrito pela ${esc(d.autor || "mesa de Fechamento")}${d.hora ? " às " + esc(d.hora) : ""}</div></div>${d.selo && d.selo.txt ? `<span class="rz-pill ${rzTom(d.selo.tom)}">${esc(d.selo.txt)}</span>` : ""}</div>
+    ${d.frase ? `<p class="rz-big">${rzB(d.frase)}</p>` : ""}
+    ${k.length ? `<div class="rz-kpis">${k.map(x => `<div class="rz-kpi"><b>${esc(x.v)}</b><span>${esc(x.l)}</span>${x.d ? `<i class="${x.seta === "up" ? "up" : x.seta === "dn" ? "dn" : "eq"}">${x.seta === "up" ? "▲ " : x.seta === "dn" ? "▼ " : ""}${esc(x.d)}</i>` : ""}</div>`).join("")}</div>` : ""}
+    ${certo.length || prox.length ? `<div class="rz-two">${certo.length ? `<div class="rz-box ok"><h4>Deu certo</h4><ul>${certo.map(x => `<li>${rzB(x)}</li>`).join("")}</ul></div>` : ""}${prox.length ? `<div class="rz-box fix"><h4>${esc(d.proximaTitulo || "Pra próxima")}</h4><ul>${prox.map(x => `<li>${rzB(x)}</li>`).join("")}</ul></div>` : ""}</div>` : ""}
+    ${mesas.length ? `<div class="rz-sec">O que as mesas fizeram</div><div class="rz-desks">${mesas.map(x => `<div class="rz-desk"><span class="ic">${esc(x.ic || "•")}</span><span><b>${esc(x.nome)}</b><span class="t">${rzB(x.txt)}</span></span><span class="rz-pill ${rzTom(x.tom)}">${esc(x.status || "")}</span></div>`).join("")}</div>` : ""}
+    ${falta.length ? `<div class="rz-sec">O que falta de você</div><div class="rz-todo">${falta.map((x, i) => `<div class="rz-td"><span class="n">${i + 1}</span><span class="grow">${x.quando ? `<span class="when">${esc(x.quando)}</span>` : ""}${rzB(x.txt)}</span>${rzBtnIdeia(x.ideiaId, "Responder")}</div>`).join("")}</div>` : ""}
+    ${comp.length ? `<details class="rz-full"><summary>${esc(d.completaTitulo || "Ler a análise completa")} ›</summary>${comp.map(x => `<p>${x.t ? `<b>${esc(x.t)}:</b> ` : ""}${rzB(x.x)}</p>`).join("")}</details>` : ""}
+  </div>`;
+  return head + rzDias(docs, d, "rz-dia") + `<div class="rz-grid"><div>${card}</div><div>${side}</div></div>`;
+}
+function vRadar(){
+  const docs = rzDocs(S.radares), d = docs.find(x => x.id === S.ui.rdDia) || docs[0];
+  if (!d) return rzSwitch("r") + vRadarAntigo();
+  const u = httpsOnly(S.config.radarUrl);
+  const head = rzSwitch("r") + `<div class="ph"><div><div class="eyebrow">o que está bombando</div><h1>Radar</h1></div>${u ? `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Relatório completo</a>` : ""}</div>`;
+  const hoje = rzList(d.hoje), vir = rzList(d.virais), pautas = rzList(d.pautas), cons = rzList(d.consulta);
+  const dias = []; vir.forEach(v => { if (v.dia && !dias.some(x => x[0] === v.dia)) dias.push([v.dia, v.dia + (v.tema ? " · " + v.tema : "")]); });
+  const f = dias.some(x => x[0] === S.ui.rdF) ? S.ui.rdF : "all";
+  const guard = (k, i, it, lbl) => it.ideiaId && S.ideias.some(x => x.id === it.ideiaId) ? `<span class="rz-pill good">já está no Baú</span><button class="btn sm" data-act="iread" data-id="${esc(it.ideiaId)}">Abrir</button>` : `<button class="btn sm dark" data-act="rd-guardar" data-d="${esc(d.id)}" data-k="${k}" data-i="${i}">${lbl}</button>`;
+  const rs = S.ideias.filter(i => i.tipo === "radar" && !i.usada).sort((a, b) => (b.criadoEm || "").localeCompare(a.criadoEm || ""));
+  return head + rzDias(docs, d, "rd-dia") + `
+  <div class="card rz-resumo"><div class="rz-rhead"><div><div class="eyebrow">o radar em 3 linhas</div><h2>${esc(d.titulo || "Radar de " + dDM(d.id))}</h2></div>${d.contagem ? `<span class="rz-pill grey">${esc(d.contagem)}</span>` : ""}</div>
+    ${d.resumo ? `<p class="rz-lede">${rzB(d.resumo)}</p>` : ""}${d.nota ? `<p class="sub" style="margin:8px 0 0">${esc(d.nota)}</p>` : ""}</div>
+  ${hoje.length ? `<div class="rz-sec">Pra hoje e amanhã</div><div class="rz-today">${hoje.map(x => `<div class="rz-tcard"><div class="when">${esc(x.quando || "")}</div><h3>${esc(x.titulo || "")}</h3>${x.dica ? `<div class="rz-tip">${x.dicaT ? `<b>${esc(x.dicaT)}:</b> ` : ""}${rzB(x.dica)}</div>` : ""}${x.cuidado ? `<div class="rz-care">⚠ ${esc(x.cuidado)}</div>` : ""}</div>`).join("")}</div>` : ""}
+  ${vir.length ? `<div class="rz-sec">Em alta no nicho</div>${dias.length > 1 ? `<div class="rz-filters" role="group" aria-label="Filtrar por dia"><button data-act="rd-f" data-v="all" aria-pressed="${f === "all"}">Todos</button>${dias.map(([k, l]) => `<button data-act="rd-f" data-v="${esc(k)}" aria-pressed="${f === k}">${esc(l)}</button>`).join("")}</div>` : ""}
+  <div class="rz-virals">${vir.map((v, i) => f !== "all" && v.dia !== f ? "" : `<div class="rz-vcard"><div class="rz-vtop"><div>${v.tema ? `<span class="rz-pill blue">${esc(v.tema)}</span> ` : ""}${v.diaLabel ? `<span class="rz-pill pink">${esc(v.diaLabel)}</span>` : ""}<div class="rz-what">${esc(v.oque || "")}</div>${v.conta ? `<div class="sub">${esc(v.conta)}</div>` : ""}</div>${v.mult ? `<div class="rz-mult">${esc(v.mult)}${v.views ? `<small>${esc(v.views)}</small>` : ""}</div>` : ""}</div>
+    ${v.porque ? `<p class="rz-why">${rzB(v.porque)}</p>` : ""}${v.pravoce ? `<div class="rz-foryou"><b>Pra você:</b> ${rzB(v.pravoce)}</div>` : ""}
+    <div class="rz-acts">${guard("virais", i, v, "Guardar no Baú")}${httpsOnly(v.link) ? `<a class="btn sm" href="${esc(httpsOnly(v.link))}" target="_blank" rel="noopener">Ver o reel ↗</a>` : ""}</div></div>`).join("")}</div>` : ""}
+  ${pautas.length ? `<div class="rz-sec">Pautas prontas pra depois</div><div class="rz-pautas">${pautas.map((p, i) => `<div class="rz-pauta">${p.diaLabel ? `<span class="rz-pill pink">${esc(p.diaLabel)}</span>` : ""}<h3>${esc(p.titulo || "")}</h3>${p.txt ? `<div class="sub">${rzB(p.txt)}</div>` : ""}${p.precisa ? `<div class="rz-need">Precisa de você: ${esc(p.precisa)}</div>` : ""}<div class="rz-acts">${guard("pautas", i, p, "Guardar no Baú")}</div></div>`).join("")}</div>` : ""}
+  ${cons.length || rs.length ? `<div class="rz-sec">Pra consultar</div>` : ""}
+  ${cons.map(c => `<details class="rz-det"><summary>${esc(c.t || "")}</summary><ul>${rzList(c.itens).map(x => `<li>${rzB(x)}</li>`).join("")}</ul></details>`).join("")}
+  ${rs.length ? `<details class="rz-det"><summary>📥 Pautas do radar que estão no Baú (${rs.length})</summary><ul>${rs.slice(0, 30).map(i => `<li><button class="btn sm" style="margin-right:6px" data-act="iread" data-id="${esc(i.id)}">Ver</button>${esc((i.texto || "").slice(0, 110))}</li>`).join("")}</ul></details>` : ""}`;
+}
+async function rdGuardar(did, k, i){
+  const d = S.radares.find(x => x.id === did); if (!d || !["virais", "pautas"].includes(k)) return;
+  const arr = rzList(d[k]), it = arr[i]; if (!it || it.ideiaId && S.ideias.some(x => x.id === it.ideiaId)) return;
+  const sem = s => String(s || "").replace(/\*\*/g, "");
+  const texto = k === "virais" ? sem(it.pravoce || it.oque) : sem(it.titulo);
+  const detalhe = (k === "virais" ? [it.oque && "O que bombou: " + sem(it.oque), it.conta && "Visto em " + sem(it.conta) + (it.mult ? " (" + sem(it.mult) + " o normal da conta)" : ""), it.porque && "Por que funcionou: " + sem(it.porque), it.pravoce && "Pra você: " + sem(it.pravoce)]
+    : [sem(it.txt), it.precisa && "Precisa de você: " + sem(it.precisa)]).filter(Boolean).join("\n\n");
+  const nid = await saveDoc("ideias", null, { texto: texto.slice(0, 200), detalhe, link: httpsOnly(it.link) || "", tipo: "radar", pilar: "", rotulo: sem(it.diaLabel) || "Radar", data: d.id, tags: [], fav: false, usada: false, criadoEm: new Date().toISOString() });
+  if (!nid) return;
+  await saveDoc("radares", d.id, { ...stripId(d), [k]: arr.map((x, j) => j === i ? { ...x, ideiaId: nid } : x) });
+  toast("Guardado no Baú");
 }
 
 /* ===================== REPOST ===================== */
@@ -1312,7 +1470,7 @@ function vParcerias(){
       <div class="grid g2" style="gap:8px"><div class="kpi"><span class="lbl">Postadas</span><b>${feitas}</b></div><div class="kpi"><span class="lbl">Próximas</span><b>${prox.length}</b></div></div>
       ${p.cupom ? `<div class="mini">Cupom: <b>${esc(p.cupom)}</b></div>` : ""}<div class="list">${prox.slice(0, 5).map(c => rowC(c)).join("") || '<div class="empty">Nenhuma entrega planejada.</div>'}</div></div>`; }).join("")}</div>` : '<div class="empty">Nenhuma parceria cadastrada.</div>'}`;
 }
-function vRadar(){
+function vRadarAntigo(){
   const u = httpsOnly(S.config.radarUrl); const rs = S.ideias.filter(i => i.tipo === "radar").sort((a, b) => (b.criadoEm || "").localeCompare(a.criadoEm || ""));
   return `<div class="ph"><div><div class="eyebrow">todo dia às 6h30</div><h1>Radar de pautas</h1></div>${u ? `<a class="btn dark" href="${esc(u)}" target="_blank" rel="noopener">Abrir o radar de hoje</a>` : ""}</div>
   <div class="banner"><div>Toda manhã o radar pesquisa o que está viralizando no nicho, ganchos de fora do nicho, áudios em alta e datas da semana. As pautas chegam aqui e no Baú.</div></div>
@@ -1347,6 +1505,10 @@ document.addEventListener("click", async e => {
   else if (a === "cview") { S.ui.cview = b.dataset.v; store.set("cview", b.dataset.v); render(); }
   else if (a === "cal-prev" || a === "cal-next" || a === "cal-today") { const t = today(); let cm = S.ui.calMonth ? parseISO(S.ui.calMonth) : new Date(t.getFullYear(), t.getMonth(), 1); cm = a === "cal-today" ? new Date(t.getFullYear(), t.getMonth(), 1) : new Date(cm.getFullYear(), cm.getMonth() + (a === "cal-next" ? 1 : -1), 1); S.ui.calMonth = iso(cm); render(); }
   else if (a === "approve") { const c = S.conteudos.find(x => x.id === b.dataset.id); if (c) { await saveDoc("conteudos", c.id, { ...stripId(c), status: "pronto", atualizadoEm: new Date().toISOString() }); toast("Aprovado: pronto para postar"); } }
+  else if (a === "rz-dia") { S.ui.rzDia = b.dataset.v; render(); }
+  else if (a === "rd-dia") { S.ui.rdDia = b.dataset.v; S.ui.rdF = "all"; render(); }
+  else if (a === "rd-f") { S.ui.rdF = b.dataset.v; render(); }
+  else if (a === "rd-guardar") { await rdGuardar(b.dataset.d, b.dataset.k, Number(b.dataset.i)); }
   else if (a === "per") { S.ui.per = Number(b.dataset.v); store.set("per", b.dataset.v); render(); }
   else if (a === "aview") { S.ui.aview = b.dataset.v; if (route() !== "analises") location.hash = "analises"; else render(); }
   else if (a === "sort") { const k = b.dataset.k; S.ui.sort = S.ui.sort.k === k ? { k, d: -S.ui.sort.d } : { k, d: -1 }; render(); }
