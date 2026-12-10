@@ -589,6 +589,31 @@ dialog.quick{width:min(470px,calc(100vw - 24px));max-height:calc(100dvh - 40px);
 .hl-ex .m{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-top:3px}
 .hl-ex .m em{font-style:normal;color:var(--pink-deep)}
 @media (min-width:1080px){.hl-list{grid-template-columns:1fr 1fr;align-items:start}}
+/* ---- gravador de narração ---- */
+.nr-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin:0 0 16px}
+.nr-card h2{font-family:var(--display);font-size:20px;line-height:1.2;margin:2px 0 0}
+.nr-bar{height:7px;border-radius:9px;background:var(--panel2);overflow:hidden;margin:12px 0 8px}.nr-bar i{display:block;height:100%;background:var(--pink)}
+.nr-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.nr-acts .btn{flex:1 1 180px;min-height:46px;justify-content:center}
+#nr{position:fixed;inset:0;z-index:84;background:var(--bg);display:flex;flex-direction:column}
+#nr [hidden]{display:none!important}#nr button{font:inherit;cursor:pointer;color:inherit}#nr button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.nr-top{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 6px}
+.nr-top .t{flex:1;min-width:0;text-align:center;font-weight:800;font-size:14px}.nr-top .t small{display:block;color:var(--muted);font-weight:600;font-size:12px}
+#nr .nr-ic{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-weight:800;flex:none}
+.nr-chips{display:flex;gap:6px;overflow-x:auto;padding:6px 14px 10px;scrollbar-width:none;flex:none}.nr-chips::-webkit-scrollbar{display:none}
+#nr .nr-chips button{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-weight:800;font-size:13px}
+#nr .nr-chips button.ok{background:var(--good-bg);color:var(--good);border-color:transparent}#nr .nr-chips button.on{box-shadow:0 0 0 2px var(--pink);border-color:transparent}
+.nr-txt{flex:1;min-height:0;overflow:auto;padding:8px 22px 24px;max-width:640px;width:100%;margin:0 auto}
+.nr-txt p{font-size:26px;line-height:1.42;font-weight:600;margin:0;white-space:pre-wrap}
+.nr-pe{border-top:1px solid var(--line);background:var(--panel);padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px))}.nr-pe>div{max-width:560px;margin:0 auto}
+.nr-msg{font-size:13px;color:var(--muted);text-align:center;min-height:20px;margin-bottom:8px}.nr-msg.err{color:var(--bad);font-weight:700}
+.nr-rec{display:flex;align-items:center;justify-content:center;gap:18px}.nr-rec .tm{width:64px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.nr-rec .lv{width:64px;height:8px;border-radius:9px;background:var(--panel2);overflow:hidden}.nr-rec .lv i{display:block;height:100%;width:0;background:var(--pink)}
+#nr .nr-big{width:78px;height:78px;border-radius:50%;border:5px solid var(--pink-soft);background:var(--pink);display:grid;place-items:center;padding:0}
+.nr-big i{width:26px;height:26px;border-radius:50%;background:var(--on-pink)}.gravando .nr-big i{border-radius:6px}
+.nr-lbl{text-align:center;font-weight:800;font-size:13px;margin-top:6px}
+#nr audio{width:100%;height:44px;margin-bottom:10px}
+.nr-two{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}
+#nr .nr-b{border:0;border-radius:99px;padding:12px 10px;font-weight:800;min-height:50px;background:var(--pink-soft);color:var(--pink-deep)}#nr .nr-b.p{background:var(--pink);color:var(--on-pink)}#nr .nr-b:disabled{opacity:.5}
 </style>
 
 </head>
@@ -689,7 +714,7 @@ function toast(m){ const t = document.createElement("div"); t.className = "toast
 /* ===================== estado ===================== */
 const S = {
   db: null, dbError: null, loaded: {}, canWrite: null,
-  conteudos: [], ideias: [], parcerias: [], ganchos: [], seguidores: [], metricas: [], reposts: [], histPosts: [], resumos: [], radares: [], headlines: [], config: {}, conta: {},
+  conteudos: [], ideias: [], parcerias: [], ganchos: [], seguidores: [], metricas: [], reposts: [], histPosts: [], resumos: [], radares: [], headlines: [], narracoes: [], config: {}, conta: {},
   ui: { cview: store.get("cview") || "calendario", calMonth: null, per: Number(store.get("per")) || 30, aview: "resumo", rdF: "all", hlF: "all", hlV: "fr", frP: "all", bauF: "todas", bauQ: "", sort: { k: "views", d: -1 }, collapsed: store.get("collapsed") === "1", theme: store.get("theme") || "auto" }
 };
 
@@ -700,7 +725,7 @@ function themeButtons(){ return [["auto","Auto"],["light","Claro"],["dark","Escu
 
 /* ===================== banco ===================== */
 /* Banco: Firebase (Firestore + login por e-mail). Tudo fica em users/{seu-uid}/docs/{col__id}; as regras só deixam você ler e escrever o que é seu. */
-const COLS = { conteudos: "conteudos", ideias: "ideias", parcerias: "parcerias", ganchos: "ganchos", seguidores: "seguidores", metricas: "metricas", reposts: "reposts", historico: "historico", config: "configList", resumos: "resumos", radares: "radares", headlines: "headlines" };
+const COLS = { conteudos: "conteudos", ideias: "ideias", parcerias: "parcerias", ganchos: "ganchos", seguidores: "seguidores", metricas: "metricas", reposts: "reposts", historico: "historico", config: "configList", resumos: "resumos", radares: "radares", headlines: "headlines", narracoes: "narracoes" };
 let AUTH = null, FDB = null, USER = null, UNSUB = null;
 function afterLoad(col){
   if (col === "historico") { const d = S.historico.find(x => x.id === "posts"); S.histPosts = d && Array.isArray(d.posts) ? d.posts : []; }
@@ -932,7 +957,7 @@ function vGeral(){
   return `
   <div class="ph"><div><div class="eyebrow">${WDL[dow(ti)]}, ${t.getDate()} de ${MONTHS[t.getMonth()]}</div><h1>${h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite"}, <em>Thais</em></h1></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#radar">${ico("radar")} Radar de hoje</a><button class="btn dark" data-act="plan-week">Planejar minha semana</button></div></div>
-  <div class="grid gHome">
+  ${nrCards()}<div class="grid gHome">
     <div class="card"><div class="card-h"><h2>Esta semana</h2><span class="sub">${dDM(wa)} a ${dDM(wb)}</span></div>
       <div class="big">${postW}<small>de ${metaW} postados</small></div>
       <div class="sbar"><i style="width:${Math.min(100, postW / metaW * 100)}%;background:var(--good)"></i><i style="width:${Math.min(100 - Math.min(100, postW / metaW * 100), schW / metaW * 100)}%;background:var(--warn)"></i></div>
@@ -1158,7 +1183,7 @@ function linkify(t){ return esc(t).replace(/https:\/\/[^\s<"']+/g, u => `<a href
 function openRead(i){
   closeRead(); S.ui.fbId = i.id; S.ui.fbNota = undefined; const h = TCOL[i.tipo] || "#9A8590";
   const el = document.createElement("div"); el.className = "rd-bg"; el.id = "rd";
-  el.innerHTML = `<div class="rd" role="dialog" aria-modal="true" aria-label="${esc(i.texto)}"><div class="rd-h"><div style="flex:1;min-width:0"><span class="pt" style="--h:${h}">${esc(TSHORT[i.tipo] || "Ideia")}</span>${i.pilar ? " " + pilTag(i.pilar) : ""}<h2>${esc(i.texto)}</h2></div><button class="iconbtn" data-act="iread-close" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="rd-b">${(i.partes || []).length ? `<div class="b2-secs">${b2Partes(i)}</div>` : ""}${i.detalhe ? linkify(i.detalhe) : ""}</div><details class="b2-fbd"><summary>💬 Comentar ou pedir ajuste${i.feedback && i.feedback.texto ? " · você já comentou" : ""}</summary>${fbBlock(i)}</details><div class="rd-f">${i.usada ? '<span class="mini" style="align-self:center">já virou conteúdo</span>' : `<button class="btn dark" data-act="iread-to" data-id="${esc(i.id)}" style="flex:1">Virar conteúdo</button>`}<button class="btn" data-act="iread-close">Fechar</button></div></div>`;
+  el.innerHTML = `<div class="rd" role="dialog" aria-modal="true" aria-label="${esc(i.texto)}"><div class="rd-h"><div style="flex:1;min-width:0"><span class="pt" style="--h:${h}">${esc(TSHORT[i.tipo] || "Ideia")}</span>${i.pilar ? " " + pilTag(i.pilar) : ""}<h2>${esc(i.texto)}</h2></div><button class="iconbtn" data-act="iread-close" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="rd-b">${nrTem(i) ? `<div class="nr-acts" style="margin:0 0 14px">${nrBotoes(i)}</div>` : ""}${(i.partes || []).length ? `<div class="b2-secs">${b2Partes(i)}</div>` : ""}${i.detalhe ? linkify(i.detalhe) : ""}</div><details class="b2-fbd"><summary>💬 Comentar ou pedir ajuste${i.feedback && i.feedback.texto ? " · você já comentou" : ""}</summary>${fbBlock(i)}</details><div class="rd-f">${i.usada ? '<span class="mini" style="align-self:center">já virou conteúdo</span>' : `<button class="btn dark" data-act="iread-to" data-id="${esc(i.id)}" style="flex:1">Virar conteúdo</button>`}<button class="btn" data-act="iread-close">Fechar</button></div></div>`;
   el.addEventListener("click", e => { if (e.target === el) closeRead(); });
   document.body.appendChild(el); document.body.style.overflow = "hidden";
 }
@@ -1247,7 +1272,7 @@ function b2Semana(){
     if (!items.length) items.push(`<div class="b2-it"><div class="b2-t b2-muted">Ainda sem pauta</div><div class="b2-row"><span class="b2-st b2-vazio">⚪ Em aberto</span></div><div class="b2-need">${esc(P[2])}</div></div>`);
     return `<div class="b2-day ${di === ti ? "is-today" : ""}"><div class="b2-d"><span>${B2_DIAS[wd]}</span><b>${pad(d.getDate())}</b><small>${wd === 4 ? "18h" : "19h"}</small></div><div class="b2-c"><div class="b2-pil">${esc(P[0])} · <i>${esc(sub)}</i></div>${items.join("")}</div></div>`;
   }).join("");
-  return b2Help("Cada dia tem o seu assunto fixo. A cor diz o que falta: <b>🟡 precisa de você</b> (gravar ou contar o que aconteceu) · <b>🔵 roteiro pronto</b> (ler e aprovar) · <b>🟢 aprovado</b> (já está no calendário).") +
+  return nrCards() + b2Help("Cada dia tem o seu assunto fixo. A cor diz o que falta: <b>🟡 precisa de você</b> (gravar ou contar o que aconteceu) · <b>🔵 roteiro pronto</b> (ler e aprovar) · <b>🟢 aprovado</b> (já está no calendário).") +
     `<div class="b2-wk"><button class="iconbtn" data-act="b2-wk" data-v="-1" aria-label="Semana anterior">‹</button><div><h2>${pad(mon.getDate())}/${pad(mon.getMonth() + 1)} a ${pad(sun.getDate())}/${pad(sun.getMonth() + 1)}</h2><span class="mini">semana ${cyc + 1} do ciclo${off === 0 ? " · esta semana" : off === 1 ? " · semana que vem" : ""}${today().getDay() === 0 && off === 1 ? " (hoje é domingo)" : ""}</span></div><button class="iconbtn" data-act="b2-wk" data-v="1" aria-label="Próxima semana">›</button></div>` + rows;
 }
 function b2Partes(i){ const p = Array.isArray(i.partes) ? i.partes.filter(x => x && x.t) : []; return p.map(x => `<div class="b2-sec"><h3>${esc(x.t)}</h3><div>${linkify(String(x.x || ""))}</div></div>`).join(""); }
@@ -1579,6 +1604,128 @@ function vEstrategia(){
     <div class="card strat"><h2>O que os dados mostram</h2><ul><li><b>Converte:</b> comida útil (marmitas, compras, receitas).</li><li><b>Alcança:</b> humor de identificação e frase própria sobre corrida.</li><li><b>Não funciona:</b> frase motivacional genérica, carrossel sem contexto, GRWM padrão.</li><li><b>Treino e vlog:</b> sempre com uma missão no gancho.</li></ul></div></div>`;
 }
 
+/* ===================== gravador de narração =====================
+   ideia.narracao = { titulo, pasta, cenas:[{t,x}] }  (o texto pra ler)
+   docs "narracoes" id=<ideia>: { cenas:{ "1":{v,n,dur,mime} }, enviadoEm, puxadoEm }
+   o áudio fica FORA de docs, em users/{uid}/narracao_audio, pra não pesar a abertura do app */
+let NR = null; const NRB = {}; // NR = estúdio aberto · NRB = áudios já ouvidos nesta sessão
+const nrDoc = id => S.narracoes.find(x => x.id === id) || {};
+const nrFeitas = i => { const c = nrDoc(i.id).cenas || {}; return i.narracao.cenas.filter((_, k) => c[k + 1]).length; };
+const nrTem = i => i && i.narracao && Array.isArray(i.narracao.cenas) && i.narracao.cenas.length;
+function nrBotoes(i){
+  const N = i.narracao.cenas.length, f = nrFeitas(i), d = nrDoc(i.id);
+  return (f === N && !d.enviadoEm ? `<button class="btn dark" data-act="nr-enviar" data-id="${esc(i.id)}">Mandar pro editor</button>` : "") +
+    `<button class="btn ${f === N ? "" : "dark"}" data-act="nr-abrir" data-id="${esc(i.id)}">${f === N ? "Ouvir ou regravar" : f ? "Continuar a narração" : "Gravar narração"}</button>`;
+}
+function nrCards(){
+  const lim = iso(addDays(today(), -7));
+  return S.ideias.filter(i => nrTem(i) && !i.arquivada && (!i.data || i.data >= lim)).map(i => {
+    const N = i.narracao.cenas.length, f = nrFeitas(i), d = nrDoc(i.id);
+    return `<div class="nr-card"><span class="mini">Narração${i.data ? " · " + esc(dShort(i.data)) : ""}</span><h2>${esc(i.narracao.titulo || i.texto)}</h2><div class="nr-bar"><i style="width:${Math.round(f / N * 100)}%"></i></div><span class="mini">${d.enviadoEm ? (d.puxadoEm && d.puxadoEm >= d.enviadoEm ? "Os áudios já estão no computador" : "Narração mandada. Agora avisa a Ana.") : `${f} de ${N} cenas gravadas`}</span><div class="nr-acts">${nrBotoes(i)}</div></div>`;
+  }).join("");
+}
+const nr$ = k => document.querySelector(`#nr [data-e="${k}"]`);
+const nrSalva = k => !!((nrDoc(NR.id).cenas || {})[k + 1]);
+const nrPrazo = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("prazo")), ms))]);
+const nrCol = () => FDB.collection("users").doc(USER.uid).collection("narracao_audio");
+const nrKey = (k, v) => NR.id + "__" + (k + 1) + "__" + v;
+function nrAbrir(id){
+  const i = S.ideias.find(x => x.id === id); if (!nrTem(i) || NR) return; closeRead();
+  NR = { id, cenas: i.narracao.cenas, at: 0, blob: null, novo: false, fs: Number(store.get("nrfs")) || 26 };
+  const el = document.createElement("div"); el.id = "nr"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Gravar narração");
+  el.innerHTML = `<div class="nr-top"><button class="nr-ic" data-nr="sair" aria-label="Voltar">←</button><div class="t" data-e="tt"></div><button class="nr-ic" data-nr="menos" aria-label="Diminuir a letra">A−</button><button class="nr-ic" data-nr="mais" aria-label="Aumentar a letra">A+</button></div>
+  <div class="nr-chips" data-e="chips"></div><div class="nr-txt" data-e="scroll"><p data-e="txt"></p></div>
+  <div class="nr-pe" data-e="pe"><div><div class="nr-msg" data-e="msg" role="status"></div>
+  <div data-e="pg"><div class="nr-rec"><span class="tm" data-e="tm">0:00</span><button class="nr-big" data-nr="rec" aria-label="Gravar"><i></i></button><span class="lv"><i data-e="lv"></i></span></div><div class="nr-lbl" data-e="lbl">Gravar</div></div>
+  <div data-e="po" hidden><audio data-e="au" controls></audio><div class="nr-two"><button class="nr-b" data-nr="denovo">Gravar de novo</button><button class="nr-b p" data-nr="salvar" data-e="sv"></button></div></div></div></div>`;
+  el.addEventListener("click", nrClick); document.body.appendChild(el); document.body.style.overflow = "hidden";
+  nr$("txt").style.fontSize = NR.fs + "px"; const p = NR.cenas.findIndex((_, k) => !nrSalva(k)); nrCena(Math.max(0, p));
+}
+function nrMsg(t, err){ const m = nr$("msg"); m.textContent = t; m.className = "nr-msg" + (err ? " err" : ""); }
+function nrPronto(t, err){ nr$("au").pause(); nr$("po").hidden = true; nr$("pg").hidden = false; nr$("tm").textContent = "0:00"; nr$("lbl").textContent = "Gravar"; nr$("lv").style.width = 0; nr$("pe").classList.remove("gravando"); nrMsg(t, err); }
+function nrOuvir(t){
+  nr$("pg").hidden = true; nr$("po").hidden = false; const au = nr$("au"); if (NR.url) URL.revokeObjectURL(NR.url); NR.url = null;
+  if (NR.blob) { NR.url = URL.createObjectURL(NR.blob); au.src = NR.url; } else au.removeAttribute("src");
+  au.hidden = !NR.blob; nr$("sv").textContent = NR.novo ? "Salvar e ir pra próxima" : "Próxima"; nrMsg(t);
+}
+async function nrCena(k){
+  NR.at = k; NR.blob = null; NR.novo = false; const c = NR.cenas[k];
+  nr$("tt").innerHTML = `${esc(c.t)}<small>cena ${k + 1} de ${NR.cenas.length}</small>`; nr$("txt").textContent = c.x; nr$("scroll").scrollTop = 0; nrChips();
+  if (!nrSalva(k)) { nrPronto("Lê no seu ritmo normal. A voz acelera depois, na edição."); return; }
+  const m = nrDoc(NR.id).cenas[k + 1], key = nrKey(k, m.v);
+  NR.blob = NRB[key] || null; nrOuvir(NR.blob ? "Essa cena já está salva." : "Essa cena já está salva. Carregando o áudio…"); if (NR.blob) return;
+  const dono = NR;
+  try {
+    const ps = await nrPrazo(Promise.all(Array.from({ length: m.n }, (_, j) => nrCol().doc(key + "__" + j).get())), 20000);
+    if (ps.some(p => !p.exists)) throw new Error("faltou parte");
+    const b = new Blob(ps.map(p => p.data().bytes.toUint8Array()), { type: m.mime }); NRB[key] = b;
+    if (NR === dono && NR.at === k && !NR.novo && !NR.rec && !nr$("po").hidden) { NR.blob = b; nrOuvir("Essa cena já está salva."); }
+  } catch(e){ if (NR === dono && NR.at === k && !NR.novo && !NR.rec && !nr$("po").hidden) nrMsg("Essa cena está salva, mas não consegui carregar o áudio pra ouvir agora."); }
+}
+function nrChips(){
+  nr$("chips").innerHTML = NR.cenas.map((c, k) => `<button data-nr="ir" data-k="${k}" class="${nrSalva(k) ? "ok" : ""} ${k === NR.at ? "on" : ""}" aria-label="Cena ${k + 1}: ${esc(c.t)}${nrSalva(k) ? ", gravada" : ""}">${nrSalva(k) ? "✓" : k + 1}</button>`).join("");
+  const el = nr$("chips"), on = el.querySelector(".on"); el.scrollLeft = on.offsetLeft - el.clientWidth / 2 + 20;
+}
+function nrMicOff(){ if (!NR) return; clearInterval(NR.tick); if (NR.stream) NR.stream.getTracks().forEach(t => t.stop()); if (NR.ctx) NR.ctx.close().catch(() => {}); if (NR.lock) NR.lock.release().catch(() => {}); NR.stream = NR.ctx = NR.lock = null; }
+async function nrGravar(){
+  if (NR.rec) { NR.rec.stop(); return; }
+  if (NR.abrindo) return; const dono = NR; NR.abrindo = true;
+  if (!navigator.mediaDevices || !window.MediaRecorder) { NR.abrindo = false; nrPronto("Este navegador não grava áudio.", true); return; }
+  let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } }); }
+  catch(e){ dono.abrindo = false; if (NR === dono) nrPronto("Preciso do microfone. Libera o acesso nas permissões do navegador e tenta de novo.", true); return; }
+  dono.abrindo = false; if (NR !== dono) { stream.getTracks().forEach(t => t.stop()); return; }
+  NR.stream = stream; try { if (navigator.wakeLock) NR.lock = await navigator.wakeLock.request("screen"); } catch(e){}
+  if (NR !== dono) { stream.getTracks().forEach(t => t.stop()); if (dono.lock) dono.lock.release().catch(() => {}); return; }
+  const mime = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg"].find(m => MediaRecorder.isTypeSupported(m)), ch = [], k = NR.at;
+  let r; try { r = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 128000 } : undefined); r.start(250); } catch(e){ nrMicOff(); nrPronto("Não consegui começar a gravar. Tenta de novo.", true); return; }
+  NR.rec = r; const t0 = Date.now();
+  r.ondataavailable = e => e.data.size && ch.push(e.data);
+  r.onstop = () => { if (NR !== dono) return; NR.rec = null; nrMicOff(); nr$("pe").classList.remove("gravando"); if (r.jogar || NR.at !== k) return;
+    if (!ch.length) { nrPronto("Não saiu som nessa gravação. Tenta de novo.", true); return; }
+    NR.blob = new Blob(ch, { type: (r.mimeType || mime || "audio/mp4") }); NR.dur = Math.round((Date.now() - t0) / 1000); NR.novo = true; nrOuvir("Ouve. Ficou bom?"); };
+  stream.getAudioTracks()[0].onended = () => { if (NR === dono && NR.rec === r && r.state !== "inactive") r.stop(); };
+  nr$("pe").classList.add("gravando"); nr$("lbl").textContent = "Parar"; nrMsg("Gravando");
+  let an = null, buf = null; try { NR.ctx = new (window.AudioContext || window.webkitAudioContext)(); an = NR.ctx.createAnalyser(); NR.ctx.createMediaStreamSource(stream).connect(an); buf = new Uint8Array(an.fftSize); } catch(e){ an = null; }
+  NR.tick = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); nr$("tm").textContent = Math.floor(s / 60) + ":" + pad(s % 60); if (an) { an.getByteTimeDomainData(buf); let p = 0; buf.forEach(v => { p = Math.max(p, Math.abs(v - 128)); }); nr$("lv").style.width = Math.min(100, p * 1.2) + "%"; } if (s >= 300 && NR.rec) NR.rec.stop(); }, 100);
+}
+async function nrGuardar(){ // áudio + marcação da cena no mesmo lote: ou salva tudo, ou nada
+  const k = NR.at, blob = NR.blob, id = NR.id, d = stripId(nrDoc(id)), old = (d.cenas || {})[k + 1], v = Date.now().toString(36), PART = 900000, n = Math.ceil(blob.size / PART), key = nrKey(k, v);
+  const data = { ...d, cenas: { ...(d.cenas || {}), [k + 1]: { v, n, dur: NR.dur || 0, mime: blob.type } }, enviadoEm: null };
+  if (S.demo) { NRB[key] = blob; await saveDoc("narracoes", id, data); return; }
+  if (!FDB || !USER || navigator.onLine === false) throw new Error("sem conexão");
+  const bytes = new Uint8Array(await blob.arrayBuffer()), lote = FDB.batch(), em = firebase.firestore.FieldValue.serverTimestamp();
+  for (let j = 0; j < n; j++) lote.set(nrCol().doc(key + "__" + j), { bytes: firebase.firestore.Blob.fromUint8Array(bytes.slice(j * PART, (j + 1) * PART)), em });
+  if (old) for (let j = 0; j < old.n; j++) lote.delete(nrCol().doc(nrKey(k, old.v) + "__" + j));
+  lote.set(userDocs().doc("narracoes__" + id), { col: "narracoes", id, data, updated_at: em });
+  await nrPrazo(lote.commit(), 45000); NRB[key] = blob; applyRow({ col: "narracoes", id, data });
+}
+async function nrSalvar(){
+  if (NR.salvando) return; const dono = NR, sv = nr$("sv");
+  if (NR.novo) {
+    NR.salvando = true; sv.disabled = true; nrMsg("Salvando…");
+    try { await nrGuardar(); } catch(e){ if (NR === dono) { NR.salvando = false; sv.disabled = false; nrMsg("Não consegui salvar. Confere a internet e toca em salvar de novo.", true); } return; }
+    if (NR !== dono) return; NR.salvando = false; sv.disabled = false; NR.novo = false;
+  }
+  const N = NR.cenas.length, p = Array.from({ length: N }, (_, j) => (NR.at + 1 + j) % N).find(k => !nrSalva(k));
+  if (p === undefined) nrFechar(); else nrCena(p);
+}
+function nrLargar(){
+  if (NR.salvando) return false; if (!NR.rec && !NR.novo) return true;
+  if (!confirm("A gravação dessa cena ainda não foi salva. Sair mesmo assim?")) return false;
+  if (NR.rec) { NR.rec.jogar = true; NR.rec.stop(); NR.rec = null; nrMicOff(); } NR.novo = false; return true;
+}
+function nrFechar(){ nrMicOff(); if (NR.url) URL.revokeObjectURL(NR.url); NR = null; const el = document.getElementById("nr"); if (el) el.remove(); document.body.style.overflow = ""; render(); }
+function nrClick(e){
+  const b = e.target.closest("[data-nr]"); if (!b || !NR) return; const a = b.dataset.nr;
+  if (a === "sair") { if (nrLargar()) nrFechar(); }
+  else if (a === "ir") { if (nrLargar()) nrCena(Number(b.dataset.k)); }
+  else if (a === "menos" || a === "mais") { NR.fs = Math.max(20, Math.min(40, NR.fs + (a === "mais" ? 2 : -2))); store.set("nrfs", NR.fs); nr$("txt").style.fontSize = NR.fs + "px"; }
+  else if (a === "rec") nrGravar();
+  else if (a === "denovo") { if (NR.salvando) return; NR.blob = null; NR.novo = false; nrPronto(nrSalva(NR.at) ? "A versão salva continua guardada até você salvar outra." : "Vamos de novo."); }
+  else if (a === "salvar") nrSalvar();
+}
+async function nrEnviar(id){ if (await saveDoc("narracoes", id, { ...stripId(nrDoc(id)), enviadoEm: new Date().toISOString() })) toast("Narração mandada. Agora avisa a Ana."); }
+
 /* ===================== ações globais ===================== */
 document.addEventListener("click", async e => {
   if (e.target.closest("dialog")) return;
@@ -1609,6 +1756,8 @@ document.addEventListener("click", async e => {
   else if (a === "aview") { S.ui.aview = b.dataset.v; if (route() !== "analises") location.hash = "analises"; else render(); }
   else if (a === "sort") { const k = b.dataset.k; S.ui.sort = S.ui.sort.k === k ? { k, d: -S.ui.sort.d } : { k, d: -1 }; render(); }
   else if (a === "bview") { S.ui.bview = b.dataset.v; render(); }
+  else if (a === "nr-abrir") nrAbrir(b.dataset.id);
+  else if (a === "nr-enviar") { await nrEnviar(b.dataset.id); closeRead(); }
   else if (a === "iread") { const i = S.ideias.find(x => x.id === b.dataset.id); if (i) openRead(i); }
   else if (a === "iread-close") { closeRead(); }
   else if (a === "fbnota") { S.ui.fbId = b.dataset.id; S.ui.fbNota = b.dataset.v; b.parentElement.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b)); }
