@@ -62,6 +62,11 @@ summary{font-weight:800;color:var(--pink-deep);cursor:pointer;font-size:13px}
 .btn{border:0;border-radius:99px;padding:9px 15px;font-weight:800;font-size:13px;background:var(--pink);color:#fff}
 .btn.ghost{background:var(--panel2);color:var(--ink2)}
 .btn[disabled]{background:var(--good-bg);color:var(--good);cursor:default}
+.sub2{display:flex;gap:6px;margin:4px 0 6px}.sub2 button{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:9px 14px;font-weight:800;font-size:13.5px;color:var(--ink2)}.sub2 button[aria-pressed=true]{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink-soft);color:var(--pink-deep)}
+[hidden]{display:none!important}
+.fr q{display:block;font-family:var(--display);font-size:18px;line-height:1.35;font-weight:600;quotes:none;margin:6px 0 10px}
+.fr .how{font-size:12.5px;color:var(--ink2);background:var(--panel2);border-radius:10px;padding:8px 10px}
+.fr.done{opacity:.55}
 .note{font-size:12px;color:var(--muted);margin:18px 2px 0}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#2A1E24;color:#fff;padding:9px 16px;border-radius:99px;font-weight:700;font-size:13px;z-index:20}
 @media (min-width:900px){
@@ -82,7 +87,7 @@ summary{font-weight:800;color:var(--pink-deep);cursor:pointer;font-size:13px}
 </style>
 </head>
 <body>
-<div class="proto">PROTÓTIPO · headlines reais do compilado da mesa de Reels curtos, mas os botões não salvam nada.</div>
+<div class="proto">PROTÓTIPO · frases e moldes reais, mas os botões não salvam nada.</div>
 <div class="mtop"><span class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5c-2.2 0-3.5 1.4-3.5 3.8V20"/><path d="M8 11h6"/><path d="M14.5 15c1.6-1.4 3.2 1.4 5 0"/><path d="M14.5 18.5c1.6-1.4 3.2 1.4 5 0"/></svg></span>Fôlego</span><span class="av">TK</span></div>
 <aside class="side"><div class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5c-2.2 0-3.5 1.4-3.5 3.8V20"/><path d="M8 11h6"/><path d="M14.5 15c1.6-1.4 3.2 1.4 5 0"/><path d="M14.5 18.5c1.6-1.4 3.2 1.4 5 0"/></svg></span><span>Fôlego<small>seu sistema sem neura</small></span></div>
   <nav class="smenu"><a href="#">Início</a><a href="#">Conteúdo</a><a href="#">Baú</a><a href="#">Edição</a><a href="#">Análises</a><hr><a href="#" class="cur">Radar</a><a href="#">Estratégia</a></nav>
@@ -92,11 +97,13 @@ summary{font-weight:800;color:var(--pink-deep);cursor:pointer;font-size:13px}
 <div class="wrap">
   <nav class="switch"><a href="#">📊 Análises</a><a href="#">📡 Radar</a><a href="#" class="cur">🔥 Headlines</a></nav>
   <div class="eyebrow">o que viraliza no seu nicho</div><h1>Headlines</h1>
-  <p class="lede">Os <b>moldes de texto na tela</b> que a mesa de Reels curtos achou viralizando. Você copia <b>o molde, nunca a frase</b>: os exemplos são só pra estudar.</p>
+  <div class="sub2" role="group"><button data-v="fr" aria-pressed="true">✍️ Frases prontas</button><button data-v="mo" aria-pressed="false">🧩 Moldes</button></div>
+  <section id="sFr"><p class="lede">Frases pra você gravar quando quiser. <b>Toda segunda chegam 10 novas</b>, escritas no padrão dos perfis que viralizam.</p><div class="filters" id="ffr"></div><div class="list" id="lfr"></div></section>
+  <section id="sMo" hidden><p class="lede">Os <b>moldes de texto na tela</b> que a mesa de Reels curtos achou viralizando. Você copia <b>o molde, nunca a frase</b>: os exemplos são só pra estudar.</p>
   <div class="stats" id="stats"></div>
   <div class="filters" id="filters"></div>
   <div class="list" id="list"></div>
-  <p class="note">Atualizado pela mesa de Reels curtos em 07/12. A cada pesquisa ela soma moldes novos e mais exemplos aos que já existem; nada é apagado.</p>
+  <p class="note">Atualizado pela mesa de Reels curtos em 07/12. A cada pesquisa ela soma moldes novos e mais exemplos aos que já existem; nada é apagado.</p></section>
 </div>
 
 <script>
@@ -199,6 +206,28 @@ document.addEventListener("click", e => {
   if (u){ usadas.add(u.dataset.use); render(); const t = document.createElement("div"); t.className = "toast"; t.textContent = "Foi pro Baú como ideia de reel curto"; document.body.appendChild(t); setTimeout(() => t.remove(), 1800); }
 });
 render();
+const FR=[
+["Conselho tóxico","Conselho tóxico pra você parar de faltar treino: separa a roupa na noite anterior. Acordou, veste. Vestiu, vai.","Você falando pra câmera, já de roupa de treino."],
+["Conselho tóxico","Conselho tóxico: tá cansada? Vai cansada. Vinte minutos de treino contam muito mais que zero.","Você falando pra câmera, depois treinando."],
+["Pro \"você\"","Você que tem vergonha de ser a mais lenta da corrida: eu também sou. E tô aqui toda semana.","Você correndo, depois falando pra câmera."],
+["Permissão","Vai na academia sozinha mesmo. Ninguém tá reparando em você, todo mundo tá contando a própria série.","Você entre uma série e outra."],
+["Permissão","Pode ir correr devagar. Pode caminhar no meio. Ainda conta como correr.","Você trotando e caminhando."],
+["Aprendi na prática","Uma coisa que eu aprendi começando a correr do zero: o dia mais difícil é o de sair de casa.","Você amarrando o tênis, depois correndo."],
+["POV da vida que ela quer","POV: você parou de começar toda segunda-feira e finalmente engatou.","Você feliz no fim de um treino."],
+["Sincera","Ninguém vê os treinos que eu fiz sem vontade. Mas foram eles que me trouxeram até aqui.","Você treinando num dia comum."],
+["Sincera","Se eu parar, eu volto. Quantas vezes precisar.","Você voltando pra academia."],
+["Pra quarta","Hoje é dia de descanso e eu não vou me sentir culpada por isso.","Você em casa, com o seu gato."]];
+let ff="all";const done=new Set(),nope=new Set();
+function rfr(){const tipos=["all",...new Set(FR.map(x=>x[0]))];
+document.getElementById("ffr").innerHTML=tipos.map(t=>`<button data-ff="${esc(t)}" aria-pressed="${t===ff}">${t==="all"?"Todas":esc(t)} · ${t==="all"?FR.length:FR.filter(x=>x[0]===t).length}</button>`).join("");
+document.getElementById("lfr").innerHTML=FR.map((x,i)=>ff!=="all"&&x[0]!==ff||nope.has(i)?"":`<article class="hl fr${done.has(i)?" done":""}"><div class="tag"><span class="pill pink">${esc(x[0])}</span>${done.has(i)?"<span class=\"pill good\">já postei</span>":""}</div><q>${esc(x[1])}</q><div class="how"><b>Como gravar:</b> ${esc(x[2])} Frase em legenda grande, 5 a 10s.</div><div class="acts"><button class="btn" data-copy="${i}">Copiar frase</button>${done.has(i)?"":`<button class="btn ghost" data-done="${i}">Já postei</button>`}<button class="btn ghost" data-nope="${i}">Não curti</button></div></article>`).join("");}
+rfr();
+document.addEventListener("click",e=>{const s=e.target.closest(".sub2 button");if(s){document.querySelectorAll(".sub2 button").forEach(b=>b.setAttribute("aria-pressed",b===s));document.getElementById("sFr").hidden=s.dataset.v!=="fr";document.getElementById("sMo").hidden=s.dataset.v!=="mo";return;}
+const f=e.target.closest("[data-ff]");if(f){ff=f.dataset.ff;rfr();return;}
+const t=(m)=>{const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)};
+const c=e.target.closest("[data-copy]");if(c){navigator.clipboard&&navigator.clipboard.writeText(FR[c.dataset.copy][1]).catch(()=>{});t("Frase copiada");}
+const d=e.target.closest("[data-done]");if(d){done.add(+d.dataset.done);rfr();t("Marcada como postada");}
+const n=e.target.closest("[data-nope]");if(n){nope.add(+n.dataset.nope);rfr();t("A mesa vai aprender com isso");}});
 </script>
 </body>
 </html>

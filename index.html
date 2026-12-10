@@ -577,6 +577,12 @@ dialog.quick{width:min(470px,calc(100vw - 24px));max-height:calc(100dvh - 40px);
 .hl-card h3{margin:0;font-size:16px;line-height:1.3}
 .hl-molde{background:var(--panel2);border-radius:12px;padding:10px 12px;margin:10px 0 8px;font-size:14px;font-weight:700}
 .hl-molde span{display:block;font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.hl-sub{display:flex;gap:6px;margin:0 0 10px}
+.hl-sub button{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:9px 14px;font-weight:800;font-size:13.5px;color:var(--ink2);cursor:pointer;font-family:inherit}
+.hl-sub button[aria-pressed="true"]{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink-soft);color:var(--pink-deep)}
+.fr-q{display:block;font-family:var(--display);font-size:18px;line-height:1.35;font-weight:600;margin:6px 0 10px}
+.fr-how{font-size:12.5px;color:var(--ink2);background:var(--panel2);border-radius:10px;padding:8px 10px}
+.hl-card.done{opacity:.6}
 .hl-ex{display:block;padding:9px 0;border-top:1px solid var(--line);font-size:13px;color:inherit;text-decoration:none}
 .hl-ex:first-of-type{border-top:0}
 .hl-ex q{display:block;font-style:italic;color:var(--ink2)}
@@ -684,7 +690,7 @@ function toast(m){ const t = document.createElement("div"); t.className = "toast
 const S = {
   db: null, dbError: null, loaded: {}, canWrite: null,
   conteudos: [], ideias: [], parcerias: [], ganchos: [], seguidores: [], metricas: [], reposts: [], histPosts: [], resumos: [], radares: [], headlines: [], config: {}, conta: {},
-  ui: { cview: store.get("cview") || "calendario", calMonth: null, per: Number(store.get("per")) || 30, aview: "resumo", rdF: "all", hlF: "all", bauF: "todas", bauQ: "", sort: { k: "views", d: -1 }, collapsed: store.get("collapsed") === "1", theme: store.get("theme") || "auto" }
+  ui: { cview: store.get("cview") || "calendario", calMonth: null, per: Number(store.get("per")) || 30, aview: "resumo", rdF: "all", hlF: "all", hlV: "fr", frP: "all", bauF: "todas", bauQ: "", sort: { k: "views", d: -1 }, collapsed: store.get("collapsed") === "1", theme: store.get("theme") || "auto" }
 };
 
 /* ===================== tema e menu ===================== */
@@ -1457,7 +1463,8 @@ function vHeadlines(){
   const ok = (x, k) => k === "all" || (k === "fit" ? !!x.fit : k === "novo" ? !!last && x.desde === last : x.efeito === k);
   const f = HLF.some(x => x[0] === S.ui.hlF) ? S.ui.hlF : "all";
   const n = k => hs.filter(x => ok(x, k)).length;
-  const head = rzSwitch("h") + `<div class="ph"><div><div class="eyebrow">o que viraliza no seu nicho</div><h1>Headlines</h1></div></div>`;
+  const head = rzSwitch("h") + `<div class="ph"><div><div class="eyebrow">o que viraliza no seu nicho</div><h1>Headlines</h1></div></div><div class="hl-sub" role="group" aria-label="Parte"><button data-act="hl-v" data-v="fr" aria-pressed="${S.ui.hlV !== "mo"}">✍️ Frases prontas</button><button data-act="hl-v" data-v="mo" aria-pressed="${S.ui.hlV === "mo"}">🧩 Moldes</button></div>`;
+  if (S.ui.hlV !== "mo") return head + vFrases();
   if (!hs.length) return head + `<div class="card"><div class="empty">As headlines chegam aqui quando a mesa de Reels curtos pesquisar.</div></div>`;
   const card = x => {
     const ex = rzList(x.ex), noBau = x.ideiaId && S.ideias.some(i => i.id === x.ideiaId);
@@ -1477,6 +1484,29 @@ function vHeadlines(){
   <div class="rz-filters" role="group" aria-label="Filtrar headlines" style="margin-top:12px">${HLF.map(([k, l]) => `<button data-act="hl-f" data-v="${k}" aria-pressed="${f === k}">${l} · ${n(k)}</button>`).join("")}</div>
   <div class="hl-list">${hs.filter(x => ok(x, f)).map(card).join("") || '<div class="empty">Nada neste filtro.</div>'}</div>
   ${last ? `<p class="sub" style="margin:16px 2px 0">Atualizado pela mesa de Reels curtos em ${esc(dShort(last))}. A cada pesquisa ela soma moldes e exemplos novos; nada é apagado.</p>` : ""}`;
+}
+
+const FR_PIL = ["Treino e corrida","Comida sem neura","Autoestima e se arrumar","Rotina, casa e descanso","Mentalidade e vida"];
+const frPil = i => FR_PIL.includes(i.pilarFrase) ? i.pilarFrase : "Treino e corrida";
+const frTxt = i => { const p = (i.partes || []).find(x => x.t === "A frase"); return String(p ? p.x : (i.texto || "").replace(/^Frase:\s*/, "")); };
+function vFrases(){
+  const all = S.ideias.filter(i => i.subtema === "Frase" && !i.arquivada).sort((a, b) => (a.usada ? 1 : 0) - (b.usada ? 1 : 0) || (b.criadoEm || "").localeCompare(a.criadoEm || "") || String(a.id).localeCompare(String(b.id)));
+  const f = S.ui.frP === "feitas" || FR_PIL.includes(S.ui.frP) ? S.ui.frP : "all";
+  const ok = (i, k) => k === "all" ? !i.usada : k === "feitas" ? !!i.usada : frPil(i) === k && !i.usada;
+  const n = k => all.filter(i => ok(i, k)).length;
+  if (!all.length) return `<div class="card"><div class="empty">As frases chegam aqui toda segunda, escritas pela mesa de Reels curtos.</div></div>`;
+  const list = all.filter(i => ok(i, f));
+  return `<p class="rz-lede" style="margin:0 0 12px">Frases pra você gravar quando quiser. <b>Toda segunda chegam 10 novas</b>, 2 de cada pilar, no padrão dos perfis que viralizam.</p>
+  <div class="rz-filters" role="group" aria-label="Filtrar frases">${[["all","Todas"], ...FR_PIL.map(p => [p, p]), ["feitas","Já postei"]].map(([k, l]) => `<button data-act="fr-p" data-v="${esc(k)}" aria-pressed="${f === k}">${esc(l)} · ${n(k)}</button>`).join("")}</div>
+  <div class="hl-list">${list.map(i => { const how = (i.partes || []).find(x => x.t === "Como postar" || x.t === "Como gravar" || x.t === "Vídeo por baixo");
+    return `<article class="hl-card${i.usada ? " done" : ""}"><div class="hl-tags"><span class="rz-pill pink">${esc(frPil(i))}</span>${i.formato ? `<span class="rz-pill grey">${esc(i.formato)}</span>` : ""}${i.dia ? `<span class="rz-pill blue">boa pra ${esc(i.dia)}</span>` : ""}${i.usada ? '<span class="rz-pill good">já postei</span>' : ""}</div>
+      <span class="fr-q">${esc(frTxt(i))}</span>${how ? `<div class="fr-how"><b>Como postar:</b> ${esc(how.x)}</div>` : ""}
+      <div class="rz-acts"><button class="btn sm dark" data-act="fr-copiar" data-id="${esc(i.id)}">Copiar frase</button>${i.usada ? "" : `<button class="btn sm" data-act="fr-feito" data-id="${esc(i.id)}">Já postei</button><button class="btn sm" data-act="b2-nao" data-id="${esc(i.id)}">Não curti</button>`}<button class="btn sm" data-act="iread" data-id="${esc(i.id)}">Abrir</button></div></article>`; }).join("") || '<div class="empty">Nada neste filtro.</div>'}</div>`;
+}
+async function frAct(a, id){
+  const i = S.ideias.find(x => x.id === id); if (!i) return;
+  if (a === "fr-copiar") { try { await navigator.clipboard.writeText(frTxt(i)); toast("Frase copiada"); } catch(e){ toast("Não consegui copiar. Abra a frase e copie."); } }
+  if (a === "fr-feito") { if (await saveDoc("ideias", i.id, { ...stripId(i), usada: true, usadaEm: new Date().toISOString() })) toast("Marcada como postada"); }
 }
 async function hlUsar(id){
   const x = S.headlines.find(h => h.id === id); if (!x || x.ideiaId && S.ideias.some(i => i.id === x.ideiaId)) return;
@@ -1569,6 +1599,9 @@ document.addEventListener("click", async e => {
   else if (a === "rz-dia") { S.ui.rzDia = b.dataset.v; render(); }
   else if (a === "rd-dia") { S.ui.rdDia = b.dataset.v; S.ui.rdF = "all"; render(); }
   else if (a === "rd-f") { S.ui.rdF = b.dataset.v; render(); }
+  else if (a === "hl-v") { S.ui.hlV = b.dataset.v; render(); }
+  else if (a === "fr-p") { S.ui.frP = b.dataset.v; render(); }
+  else if (a === "fr-copiar" || a === "fr-feito") { await frAct(a, b.dataset.id); }
   else if (a === "hl-f") { S.ui.hlF = b.dataset.v; render(); }
   else if (a === "hl-usar") { await hlUsar(b.dataset.id); }
   else if (a === "rd-guardar") { await rdGuardar(b.dataset.d, b.dataset.k, Number(b.dataset.i)); }
