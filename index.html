@@ -614,6 +614,18 @@ dialog.quick{width:min(470px,calc(100vw - 24px));max-height:calc(100dvh - 40px);
 #nr audio{width:100%;height:44px;margin-bottom:10px}
 .nr-two{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}
 #nr .nr-b{border:0;border-radius:99px;padding:12px 10px;font-weight:800;min-height:50px;background:var(--pink-soft);color:var(--pink-deep)}#nr .nr-b.p{background:var(--pink);color:var(--on-pink)}#nr .nr-b:disabled{opacity:.5}
+/* ---- estúdio ---- */
+.es-tabs{display:flex;gap:4px;background:var(--panel2);border-radius:99px;padding:4px;margin:6px 0 16px;max-width:560px}
+.es-tabs button{flex:1;border:0;background:none;border-radius:99px;min-height:44px;padding:0 4px;font:800 13px var(--body);color:var(--muted);cursor:pointer;white-space:nowrap}
+.es-tabs button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+.es-pg{max-width:560px}.es-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}.es-tag{background:var(--pink-soft);color:var(--pink-deep);border-radius:99px;padding:3px 10px;font-weight:800;font-size:12px}
+.es-tks{margin-top:8px}.es-tk{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);padding:10px 0;font:500 14.5px/1.4 var(--body);cursor:pointer}
+.es-tk i{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--pink);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}.es-tk.ok i{background:var(--good);border-color:var(--good);color:var(--panel)}.es-tk.ok span{text-decoration:line-through;color:var(--muted)}
+.es-pg .btn:disabled{opacity:.45;cursor:default}.es-nota{text-align:center;margin:10px 0 0}
+.es-st{list-style:none;margin:10px 0 0;padding:0}.es-st li{display:flex;gap:10px;padding:5px 0;color:var(--muted);font-weight:600;font-size:14px}.es-st li::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--line);margin-top:3px}.es-st .ok{color:var(--ink)}.es-st .ok::before{background:var(--good);border-color:var(--good)}.es-st .ag{color:var(--pink-deep)}.es-st .ag::before{background:var(--pink);border-color:var(--pink)}
+.es-b{max-width:85%;width:fit-content;padding:10px 14px;border-radius:18px;margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}.es-b.e{margin-left:auto;background:var(--pink);color:var(--on-pink)}.es-b.a{background:var(--panel);border:1px solid var(--line)}.es-b small{display:block;font-size:11px;opacity:.85}.es-b a{color:inherit}
+.es-f textarea{width:100%;min-height:88px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);padding:12px;font:16px/1.4 var(--body);resize:vertical}.es-f .btn{width:100%;min-height:48px;justify-content:center;margin-top:8px}
+body:has(.es-tabs) .fab{display:none}
 </style>
 
 </head>
@@ -668,6 +680,7 @@ const MONTHS = ["janeiro","fevereiro","março","abril","maio","junho","julho","a
 const IC = {
   geral:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
   conteudo:'<path d="M4 5h16M4 12h16M4 19h10"/>',
+  estudio:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
   bau:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3Z"/>',
   analises:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
   repost:'<path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/>',
@@ -681,7 +694,7 @@ const IC = {
   moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>',
   auto:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'
 };
-const ROUTES = [["geral","Geral"],["conteudo","Conteúdo"],["bau","Baú"],["analises","Análises"],["repost","Repost"],["meta","Minha meta"],["-"],["parcerias","Parcerias"],["radar","Radar"],["headlines","Headlines"],["estrategia","Estratégia"]];
+const ROUTES = [["geral","Geral"],["conteudo","Conteúdo"],["estudio","Estúdio"],["bau","Baú"],["analises","Análises"],["repost","Repost"],["meta","Minha meta"],["-"],["parcerias","Parcerias"],["radar","Radar"],["headlines","Headlines"],["estrategia","Estratégia"]];
 
 /* ===================== utilidades ===================== */
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -714,7 +727,7 @@ function toast(m){ const t = document.createElement("div"); t.className = "toast
 /* ===================== estado ===================== */
 const S = {
   db: null, dbError: null, loaded: {}, canWrite: null,
-  conteudos: [], ideias: [], parcerias: [], ganchos: [], seguidores: [], metricas: [], reposts: [], histPosts: [], resumos: [], radares: [], headlines: [], narracoes: [], config: {}, conta: {},
+  conteudos: [], ideias: [], parcerias: [], ganchos: [], seguidores: [], metricas: [], reposts: [], histPosts: [], resumos: [], radares: [], headlines: [], narracoes: [], estudio: [], recados: [], config: {}, conta: {},
   ui: { cview: store.get("cview") || "calendario", calMonth: null, per: Number(store.get("per")) || 30, aview: "resumo", rdF: "all", hlF: "all", hlV: "fr", frP: "all", bauF: "todas", bauQ: "", sort: { k: "views", d: -1 }, collapsed: store.get("collapsed") === "1", theme: store.get("theme") || "auto" }
 };
 
@@ -725,7 +738,7 @@ function themeButtons(){ return [["auto","Auto"],["light","Claro"],["dark","Escu
 
 /* ===================== banco ===================== */
 /* Banco: Firebase (Firestore + login por e-mail). Tudo fica em users/{seu-uid}/docs/{col__id}; as regras só deixam você ler e escrever o que é seu. */
-const COLS = { conteudos: "conteudos", ideias: "ideias", parcerias: "parcerias", ganchos: "ganchos", seguidores: "seguidores", metricas: "metricas", reposts: "reposts", historico: "historico", config: "configList", resumos: "resumos", radares: "radares", headlines: "headlines", narracoes: "narracoes" };
+const COLS = { conteudos: "conteudos", ideias: "ideias", parcerias: "parcerias", ganchos: "ganchos", seguidores: "seguidores", metricas: "metricas", reposts: "reposts", historico: "historico", config: "configList", resumos: "resumos", radares: "radares", headlines: "headlines", narracoes: "narracoes", estudio: "estudio", recados: "recados" };
 let AUTH = null, FDB = null, USER = null, UNSUB = null;
 function afterLoad(col){
   if (col === "historico") { const d = S.historico.find(x => x.id === "posts"); S.histPosts = d && Array.isArray(d.posts) ? d.posts : []; }
@@ -889,7 +902,7 @@ function rowC(c, flag){
 /* ===================== navegação ===================== */
 const route = () => { const h = (location.hash || "").replace("#", ""); return ROUTES.some(r => r[0] === h) ? h : "geral"; };
 function navHtml(cur){
-  const cnt = { conteudo: S.conteudos.filter(c => c.status !== "postado").length, bau: S.ideias.filter(i => !i.usada).length };
+  const cnt = { estudio: esPend().length, conteudo: S.conteudos.filter(c => c.status !== "postado").length, bau: S.ideias.filter(i => !i.usada).length };
   return ROUTES.map(r => r[0] === "-" ? "<hr>" : `<a href="#${r[0]}" ${r[0] === cur ? 'aria-current="page"' : ""} title="${r[1]}">${ico(r[0])}<span>${r[1]}</span>${cnt[r[0]] ? `<span class="cnt">${cnt[r[0]]}</span>` : ""}</a>`).join("");
 }
 function renderChrome(){
@@ -898,14 +911,14 @@ function renderChrome(){
   document.getElementById("sync").innerHTML = syncHtml();
   document.getElementById("theme").innerHTML = themeButtons();
   const open = !!document.querySelector("#sheet .sheet") && !document.getElementById("sheet").classList.contains("closing");
-  const tb = `${[["geral","Início"],["conteudo","Conteúdo"],["bau","Baú"],["analises","Análises"]].map(([k, l]) => `<a href="#${k}" ${k === cur && !open ? 'aria-current="page"' : ""}>${ico(k)}<span>${l}</span></a>`).join("")}<button class="tb" data-act="sheet" aria-expanded="${open}" aria-label="Mais opções">${ico("menu")}<span>Mais</span></button>`;
+  const tb = `${[["geral","Início"],["conteudo","Conteúdo"],["estudio","Estúdio"],["bau","Baú"]].map(([k, l]) => `<a href="#${k}" ${k === cur && !open ? 'aria-current="page"' : ""}>${ico(k)}<span>${l}</span></a>`).join("")}<button class="tb" data-act="sheet" aria-expanded="${open}" aria-label="Mais opções">${ico("menu")}<span>Mais</span></button>`;
   const tbEl = document.getElementById("tabbar"); if (tbEl.innerHTML !== tb) tbEl.innerHTML = tb;
 }
 function syncHtml(){ const ls = lastSync(); return `<i class="dot ${ls ? "on" : "off"}"></i><span>${ls ? "Sincronizado " + new Date(ls).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "Aguardando 1ª sincronização"}</span>`; }
 let LAST_VIEW = "";
 function render(){
   renderChrome();
-  const fn = { geral: vGeral, conteudo: vConteudo, bau: vBau, analises: vAnalises, repost: vRepost, meta: vMeta, parcerias: vParcerias, radar: vRadar, headlines: vHeadlines, estrategia: vEstrategia }[route()];
+  const fn = { geral: vGeral, conteudo: vConteudo, estudio: vEstudio, bau: vBau, analises: vAnalises, repost: vRepost, meta: vMeta, parcerias: vParcerias, radar: vRadar, headlines: vHeadlines, estrategia: vEstrategia }[route()];
   const v = document.getElementById("view"); const ae = document.activeElement && document.activeElement.id; const val = ae && document.getElementById(ae) ? document.getElementById(ae).value : null;
   const html = dbBanner() + fn(); if (html === LAST_VIEW && v.childElementCount) return; LAST_VIEW = html;
   const sy = window.scrollY; v.style.minHeight = v.offsetHeight + "px"; v.innerHTML = html; window.scrollTo(0, sy); requestAnimationFrame(() => { v.style.minHeight = ""; });
@@ -957,7 +970,7 @@ function vGeral(){
   return `
   <div class="ph"><div><div class="eyebrow">${WDL[dow(ti)]}, ${t.getDate()} de ${MONTHS[t.getMonth()]}</div><h1>${h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite"}, <em>Thais</em></h1></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#radar">${ico("radar")} Radar de hoje</a><button class="btn dark" data-act="plan-week">Planejar minha semana</button></div></div>
-  ${nrCards()}<div class="grid gHome">
+  ${esHome()}<div class="grid gHome">
     <div class="card"><div class="card-h"><h2>Esta semana</h2><span class="sub">${dDM(wa)} a ${dDM(wb)}</span></div>
       <div class="big">${postW}<small>de ${metaW} postados</small></div>
       <div class="sbar"><i style="width:${Math.min(100, postW / metaW * 100)}%;background:var(--good)"></i><i style="width:${Math.min(100 - Math.min(100, postW / metaW * 100), schW / metaW * 100)}%;background:var(--warn)"></i></div>
@@ -1272,7 +1285,7 @@ function b2Semana(){
     if (!items.length) items.push(`<div class="b2-it"><div class="b2-t b2-muted">Ainda sem pauta</div><div class="b2-row"><span class="b2-st b2-vazio">⚪ Em aberto</span></div><div class="b2-need">${esc(P[2])}</div></div>`);
     return `<div class="b2-day ${di === ti ? "is-today" : ""}"><div class="b2-d"><span>${B2_DIAS[wd]}</span><b>${pad(d.getDate())}</b><small>${wd === 4 ? "18h" : "19h"}</small></div><div class="b2-c"><div class="b2-pil">${esc(P[0])} · <i>${esc(sub)}</i></div>${items.join("")}</div></div>`;
   }).join("");
-  return nrCards() + b2Help("Cada dia tem o seu assunto fixo. A cor diz o que falta: <b>🟡 precisa de você</b> (gravar ou contar o que aconteceu) · <b>🔵 roteiro pronto</b> (ler e aprovar) · <b>🟢 aprovado</b> (já está no calendário).") +
+  return b2Help("Cada dia tem o seu assunto fixo. A cor diz o que falta: <b>🟡 precisa de você</b> (gravar ou contar o que aconteceu) · <b>🔵 roteiro pronto</b> (ler e aprovar) · <b>🟢 aprovado</b> (já está no calendário).") +
     `<div class="b2-wk"><button class="iconbtn" data-act="b2-wk" data-v="-1" aria-label="Semana anterior">‹</button><div><h2>${pad(mon.getDate())}/${pad(mon.getMonth() + 1)} a ${pad(sun.getDate())}/${pad(sun.getMonth() + 1)}</h2><span class="mini">semana ${cyc + 1} do ciclo${off === 0 ? " · esta semana" : off === 1 ? " · semana que vem" : ""}${today().getDay() === 0 && off === 1 ? " (hoje é domingo)" : ""}</span></div><button class="iconbtn" data-act="b2-wk" data-v="1" aria-label="Próxima semana">›</button></div>` + rows;
 }
 function b2Partes(i){ const p = Array.isArray(i.partes) ? i.partes.filter(x => x && x.t) : []; return p.map(x => `<div class="b2-sec"><h3>${esc(x.t)}</h3><div>${linkify(String(x.x || ""))}</div></div>`).join(""); }
@@ -1617,13 +1630,6 @@ function nrBotoes(i){
   return (f === N && !d.enviadoEm ? `<button class="btn dark" data-act="nr-enviar" data-id="${esc(i.id)}">Mandar pro editor</button>` : "") +
     `<button class="btn ${f === N ? "" : "dark"}" data-act="nr-abrir" data-id="${esc(i.id)}">${f === N ? "Ouvir ou regravar" : f ? "Continuar a narração" : "Gravar narração"}</button>`;
 }
-function nrCards(){
-  const lim = iso(addDays(today(), -7));
-  return S.ideias.filter(i => nrTem(i) && !i.arquivada && (!i.data || i.data >= lim)).map(i => {
-    const N = i.narracao.cenas.length, f = nrFeitas(i), d = nrDoc(i.id);
-    return `<div class="nr-card"><span class="mini">Narração${i.data ? " · " + esc(dShort(i.data)) : ""}</span><h2>${esc(i.narracao.titulo || i.texto)}</h2><div class="nr-bar"><i style="width:${Math.round(f / N * 100)}%"></i></div><span class="mini">${d.enviadoEm ? (d.puxadoEm && d.puxadoEm >= d.enviadoEm ? "Os áudios já estão no computador" : "Narração mandada. Agora avisa a Ana.") : `${f} de ${N} cenas gravadas`}</span><div class="nr-acts">${nrBotoes(i)}</div></div>`;
-  }).join("");
-}
 const nr$ = k => document.querySelector(`#nr [data-e="${k}"]`);
 const nrSalva = k => !!((nrDoc(NR.id).cenas || {})[k + 1]);
 const nrPrazo = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("prazo")), ms))]);
@@ -1724,7 +1730,81 @@ function nrClick(e){
   else if (a === "denovo") { if (NR.salvando) return; NR.blob = null; NR.novo = false; nrPronto(nrSalva(NR.at) ? "A versão salva continua guardada até você salvar outra." : "Vamos de novo."); }
   else if (a === "salvar") nrSalvar();
 }
-async function nrEnviar(id){ if (await saveDoc("narracoes", id, { ...stripId(nrDoc(id)), enviadoEm: new Date().toISOString() })) toast("Narração mandada. Agora avisa a Ana."); }
+async function nrEnviar(id){ if (await saveDoc("narracoes", id, { ...stripId(nrDoc(id)), enviadoEm: new Date().toISOString(), etapa: null })) { S.ui.esT = "enviados"; toast("Mandei pra Ana"); if (route() === "estudio") { render(); window.scrollTo(0, 0); } else location.hash = "estudio"; } }
+
+/* ===================== estúdio =====================
+   ideia.narracao = gravar voz · ideia.takes = ["take", ...] = filmar
+   docs "estudio" id=<ideia>: { takes:{ "0":true }, enviadoEm, recebidoEm, etapa }   (vídeo)
+   docs "narracoes" id=<ideia>: { cenas, enviadoEm, puxadoEm, etapa }               (voz)
+   docs "recados": { de:"thais"|"ana", texto, em, lidoEm } */
+const esDoc = id => S.estudio.find(x => x.id === id) || {};
+const esTakes = i => Array.isArray(i.takes) ? i.takes : [];
+const esNome = i => (i.narracao && i.narracao.titulo) || i.titulo || i.texto;
+function esPend(){
+  const lim = iso(addDays(today(), -7)), out = [];
+  S.ideias.filter(i => !i.arquivada && (!i.data || i.data >= lim)).forEach(i => {
+    if (nrTem(i) && !nrDoc(i.id).enviadoEm) out.push({ i, k: "voz" });
+    if (esTakes(i).length && !esDoc(i.id).enviadoEm) out.push({ i, k: "video" });
+  });
+  return out.sort((a, b) => ((a.i.data || "9") + (a.i.hora || "")).localeCompare((b.i.data || "9") + (b.i.hora || "")));
+}
+const esNovos = () => S.recados.filter(r => r.de === "ana" && !r.lidoEm);
+function esHome(){
+  const p = esPend(), n = esNovos().length; if (!p.length && !n) return "";
+  return `<div class="nr-card"><span class="mini">Estúdio</span><h2>${p.length ? (p.length === 1 ? "1 coisa pra gravar" : p.length + " coisas pra gravar") : "A Ana te respondeu"}</h2>${p.length ? `<span class="mini">${p.map(x => esc(esNome(x.i))).join(" · ")}${n ? " · recado novo da Ana" : ""}</span>` : ""}<div class="nr-acts"><button class="btn dark" data-act="es-tab" data-v="${p.length ? "gravar" : "ana"}">Abrir o Estúdio</button></div></div>`;
+}
+function esCard(x){
+  const i = x.i, quando = i.data ? esc(dShort(i.data)) + (i.hora ? " · " + esc(i.hora.replace(":00", "h").replace(":", "h")) : "") : "";
+  const cab = t => `<div class="es-top"><span class="es-tag">${t}</span><span class="mini">${quando}</span></div><h2>${esc(esNome(i))}</h2>`;
+  if (x.k === "voz") {
+    const N = i.narracao.cenas.length, f = nrFeitas(i);
+    return `<div class="nr-card">${cab("🎙️ Narração")}<div class="nr-bar"><i style="width:${Math.round(f / N * 100)}%"></i></div><span class="mini">${f} de ${N} cenas gravadas</span><div class="nr-acts">${nrBotoes(i)}</div></div>`;
+  }
+  const t = esTakes(i), d = esDoc(i.id).takes || {}, f = t.filter((_, k) => d[k]).length;
+  return `<div class="nr-card">${cab("🎬 Vídeo")}<div class="nr-bar"><i style="width:${Math.round(f / t.length * 100)}%"></i></div><span class="mini">${f} de ${t.length} takes filmados</span><div class="es-tks">${t.map((n, k) => `<button class="es-tk ${d[k] ? "ok" : ""}" data-act="es-take" data-id="${esc(i.id)}" data-k="${k}" aria-pressed="${!!d[k]}"><i>${d[k] ? "✓" : ""}</i><span>${esc(n)}</span></button>`).join("")}</div><div class="nr-acts">${(i.partes || []).length || i.detalhe ? `<button class="btn" data-act="iread" data-id="${esc(i.id)}">Ver o roteiro</button>` : ""}<button class="btn dark" data-act="es-video" data-id="${esc(i.id)}" ${f < t.length ? "disabled" : ""}>Subi na pasta, pode editar</button></div><p class="mini es-nota">Os vídeos vão pela pasta do computador. Aqui você só avisa a Ana.</p></div>`;
+}
+function esEnviados(){
+  const lim = addDays(today(), -14).toISOString(), l = [];
+  S.ideias.forEach(i => {
+    const n = nrDoc(i.id), v = esDoc(i.id);
+    if (nrTem(i) && n.enviadoEm >= lim) l.push({ i, t: "Narração", d: n, rec: n.puxadoEm, voz: true });
+    if (esTakes(i).length && v.enviadoEm >= lim) l.push({ i, t: "Vídeo", d: v, rec: v.recebidoEm });
+  });
+  l.sort((a, b) => b.d.enviadoEm.localeCompare(a.d.enviadoEm));
+  return l.map(x => {
+    const e = x.d.etapa === "pronto" ? 3 : x.d.etapa === "edicao" ? 2 : x.rec && x.rec >= x.d.enviadoEm ? 1 : 0;
+    return `<div class="nr-card"><span class="mini">${x.t} · enviado ${esc(dShort(iso(new Date(x.d.enviadoEm))))}</span><h2>${esc(esNome(x.i))}</h2><ul class="es-st">${["Enviado", "A Ana recebeu", "Na edição", "Pronto pra assistir"].map((s, k) => `<li class="${k < e || e === 3 ? "ok" : k === e ? "ag" : ""}">${s}</li>`).join("")}</ul>${e === 0 ? `<p class="mini es-nota">Se o computador estiver desligado, a Ana recebe quando ele ligar.</p>` : ""}<div class="nr-acts">${x.voz ? `<button class="btn" data-act="nr-abrir" data-id="${esc(x.i.id)}">Ouvir ou regravar</button>` : `<button class="btn" data-act="es-volta" data-id="${esc(x.i.id)}">Filmei de novo</button>`}<button class="btn" data-act="es-ajuste" data-id="${esc(x.i.id)}">Pedir um ajuste</button></div></div>`;
+  }).join("") || `<div class="nr-card"><span class="mini">O que você mandar aparece aqui, com o andamento da edição.</span></div>`;
+}
+function esRecados(){
+  const l = S.recados.filter(r => r.texto).sort((a, b) => String(a.em).localeCompare(String(b.em))).slice(-30);
+  return `<div class="es-chat">${l.length ? l.map(r => `<div class="es-b ${r.de === "ana" ? "a" : "e"}">${linkify(String(r.texto))}${r.de === "ana" ? "" : `<small>${r.lidoEm ? "A Ana recebeu ✓✓" : "Enviado ✓"}</small>`}</div>`).join("") : `<div class="es-b a">Oi, Thais! Pode mandar recado por aqui.</div>`}</div><form class="es-f" data-form="recado"><textarea id="es-tx" placeholder="Escreve do seu jeito…" aria-label="Recado pra Ana" maxlength="4000">${esc(S.ui.esTx || "")}</textarea><button class="btn dark" type="submit">Mandar recado</button></form><p class="mini es-nota">A Ana responde com o computador ligado e a conversa aberta.</p>`;
+}
+function vEstudio(){
+  const t = S.ui.esT || "gravar", p = esPend(), n = esNovos().length;
+  return `<div class="ph"><div><div class="eyebrow">Luz, câmera, Thais</div><h1>Estúdio</h1><p class="mini">Tudo o que você precisa gravar, num lugar só.</p></div></div>
+  <div class="es-tabs" role="group" aria-label="Partes do Estúdio">${[["gravar", "Pra gravar" + (p.length ? " (" + p.length + ")" : "")], ["enviados", "Enviados"], ["ana", "Recado pra Ana" + (n ? " •" : "")]].map(([k, l]) => `<button data-act="es-tab" data-v="${k}" aria-pressed="${t === k}">${l}</button>`).join("")}</div>
+  <div class="es-pg">${t === "gravar" ? p.map(esCard).join("") || `<div class="nr-card"><h2>Tudo gravado!</h2><span class="mini">Quando tiver coisa nova pra gravar, aparece aqui.</span></div>` : t === "enviados" ? esEnviados() : esRecados()}</div>`;
+}
+async function esAct(a, b){
+  const id = b.dataset.id, d = stripId(esDoc(id));
+  if (a === "es-tab") {
+    S.ui.esT = b.dataset.v; if (route() !== "estudio") location.hash = "estudio"; else render();
+    if (b.dataset.v === "ana") for (const r of esNovos()) await saveDoc("recados", r.id, { ...stripId(r), lidoEm: new Date().toISOString() });
+  }
+  else if (a === "es-take") await saveDoc("estudio", id, { ...d, takes: { ...(d.takes || {}), [b.dataset.k]: !(d.takes || {})[b.dataset.k] } });
+  else if (a === "es-video") { b.disabled = true; if (await saveDoc("estudio", id, { ...d, enviadoEm: new Date().toISOString(), etapa: null })) { S.ui.esT = "enviados"; render(); window.scrollTo(0, 0); toast("Avisei a Ana"); } else b.disabled = false; }
+  else if (a === "es-volta") { if (await saveDoc("estudio", id, { takes: {}, enviadoEm: null, etapa: null })) { S.ui.esT = "gravar"; render(); window.scrollTo(0, 0); } }
+  else if (a === "es-ajuste") { const i = S.ideias.find(x => x.id === id); S.ui.esTx = "Sobre " + (i ? esNome(i) : "o vídeo") + ": "; S.ui.esT = "ana"; render(); const t = document.getElementById("es-tx"); if (t) { t.focus(); t.selectionStart = t.value.length; } }
+}
+document.addEventListener("input", e => { if (e.target.id === "es-tx") S.ui.esTx = e.target.value; });
+document.addEventListener("submit", async e => {
+  const f = e.target.closest('[data-form="recado"]'); if (!f) return; e.preventDefault();
+  const t = f.querySelector("textarea"), b = f.querySelector("button"), texto = t.value.trim(); if (!texto || b.disabled) return;
+  b.disabled = true; S.ui.esTx = ""; t.value = ""; t.blur();
+  if (!await saveDoc("recados", null, { de: "thais", texto, em: new Date().toISOString() })) { S.ui.esTx = texto; t.value = texto; }
+  b.disabled = false; LAST_VIEW = ""; render();
+});
 
 /* ===================== ações globais ===================== */
 document.addEventListener("click", async e => {
@@ -1756,6 +1836,7 @@ document.addEventListener("click", async e => {
   else if (a === "aview") { S.ui.aview = b.dataset.v; if (route() !== "analises") location.hash = "analises"; else render(); }
   else if (a === "sort") { const k = b.dataset.k; S.ui.sort = S.ui.sort.k === k ? { k, d: -S.ui.sort.d } : { k, d: -1 }; render(); }
   else if (a === "bview") { S.ui.bview = b.dataset.v; render(); }
+  else if (a && a.startsWith("es-")) await esAct(a, b);
   else if (a === "nr-abrir") nrAbrir(b.dataset.id);
   else if (a === "nr-enviar") { await nrEnviar(b.dataset.id); closeRead(); }
   else if (a === "iread") { const i = S.ideias.find(x => x.id === b.dataset.id); if (i) openRead(i); }
