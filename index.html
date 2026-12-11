@@ -269,6 +269,17 @@ label.f textarea{min-height:84px;resize:vertical;line-height:1.45}
 .kc{position:relative;overflow:hidden;padding:11px 11px 11px 14px;gap:7px;border-radius:14px;box-shadow:var(--shadow)}
 .kc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--p,transparent)}
 .kc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kanban .kc{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.kc-ghost{position:fixed;z-index:200;pointer-events:none;transform:rotate(2deg) scale(1.03);box-shadow:0 18px 40px rgba(30,10,20,.3);margin:0}
+.kc-drag{opacity:.3}
+.kanban .col.drop{outline:2px dashed var(--h);outline-offset:-2px;background:color-mix(in srgb,var(--h) 12%,var(--panel2))}
+body.dragging,body.dragging *{cursor:grabbing!important} body.dragging .kanban{scroll-snap-type:none}
+.khint{font-size:12px;color:var(--muted);margin:0 2px 8px}
+dialog[open]:not(.quick){display:flex;flex-direction:column}
+dialog[open]:not(.quick)>.mgrid{flex:1 1 auto;min-height:0}
+.mfoot{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:12px 18px;border-top:1px solid var(--line);background:var(--panel)}
+.msave{margin-right:auto;font-size:12px;color:var(--muted)}
+.msave.ok{color:var(--good,#2EA36A);font-weight:700}
 .col{border-top:3px solid var(--h)}
 .kstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .ks{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow)}
@@ -410,7 +421,19 @@ dialog.quick{width:min(470px,calc(100vw - 24px));max-height:calc(100dvh - 40px);
   .form{grid-template-columns:1fr}
   .cal-wrap{display:none} .mcal{display:block}
   dialog{width:100vw;max-width:100vw;height:100%;max-height:100%;border-radius:0}
-  .mgrid{max-height:calc(100% - 52px)}
+  .mgrid{max-height:none}
+  dialog[open]:not(.quick){height:100dvh;max-height:100dvh}
+  dialog:not(.quick) .mh{padding:max(10px,env(safe-area-inset-top,0px)) 12px 10px}
+  dialog:not(.quick) .mh .crumb>span:nth-child(-n+2){display:none}
+  dialog:not(.quick) .mh .btn.sm{padding:6px 9px;font-size:12px}
+  .mleft{padding:14px 16px;gap:10px}
+  .mright{padding:14px 16px 20px}
+  .titlein{font-size:18px}
+  .prop{grid-template-columns:86px 1fr;font-size:13px}
+  .prop select,.prop input{border-color:var(--line);background:var(--panel2);padding:9px 10px;min-height:42px}
+  .mfoot{padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 18px rgba(30,10,20,.06)}
+  .mfoot .btn{min-height:44px;padding-inline:18px}
+  .mfoot .btn.pri{flex:1;justify-content:center}
   .phones{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   h1{font-size:28px}
   /* celular mais bonito: fundo com brilho rosado, cartões mais redondos, controles em linha que rolam */
@@ -1037,8 +1060,8 @@ function calChip(c){ return `<button class="kc cc" data-open="${esc(c.id)}" styl
 function kcard(c, showDate = true){ return `<button class="kc" data-open="${esc(c.id)}" style="--p:${PCOL[c.pilar] || "transparent"}"><span class="kc-top">${stTag(c.status)}${showDate ? `<span class="mini">${esc(dShort(c.data))}${c.hora ? " · " + esc(c.hora) : ""}</span>` : ""}</span><span class="t">${esc(c.titulo || "Sem título")}</span>${c.pilar || c.parceria ? `<span class="m">${pilTag(c.pilar)}${brandTag(c.parceria)}</span>` : ""}</button>`; }
 function vEsteira(){
   const groups = [["PLANO", ["ideia","roteiro"]], ["PRODUÇÃO", ["gravar","editar","revisar"]], ["PUBLICAÇÃO", ["pronto","agendado","postado"]]];
-  return `<div class="kanban">${groups.flatMap(([g, ks]) => ks.map((k, i) => { const list = S.conteudos.filter(c => c.status === k).sort((a, b) => (a.data || "9").localeCompare(b.data || "9")); const shown = k === "postado" ? list.slice(-10).reverse() : list;
-    return `<div class="col" style="--h:${STC[k]}">${i === 0 ? `<div class="sect" style="margin:0 4px">${g}</div>` : '<div class="sect" style="margin:0 4px;visibility:hidden">.</div>'}<h3><span class="st" style="--h:${STC[k]};font-size:11px"><i></i>${stLabel(k)}</span><span>${list.length}</span></h3>
+  return `<div class="khint">Arraste os cards de uma etapa pra outra. No celular, segure o card um instante e arraste.</div><div class="kanban">${groups.flatMap(([g, ks]) => ks.map((k, i) => { const list = S.conteudos.filter(c => c.status === k).sort((a, b) => (a.data || "9").localeCompare(b.data || "9")); const shown = k === "postado" ? list.slice(-10).reverse() : list;
+    return `<div class="col" data-st="${k}" style="--h:${STC[k]}">${i === 0 ? `<div class="sect" style="margin:0 4px">${g}</div>` : '<div class="sect" style="margin:0 4px;visibility:hidden">.</div>'}<h3><span class="st" style="--h:${STC[k]};font-size:11px"><i></i>${stLabel(k)}</span><span>${list.length}</span></h3>
       ${shown.map(c => kcard(c)).join("") || '<div class="empty" style="padding:10px">vazio</div>'}
       <button class="btn sm" data-act="new-content" data-status="${k}" style="justify-content:center">+ Adicionar</button></div>`; })).join("")}</div>`;
 }
@@ -1063,12 +1086,23 @@ function vReta(){
 /* ===================== modal do conteúdo ===================== */
 const dlg = document.getElementById("dlg"); let ed = null, edTab = "plano", edOrder = [];
 function openContent(id, preset = {}){
+  flushEd();
   const c = id ? S.conteudos.find(x => x.id === id) : null;
   if (id && !c) { toast("Esse post não tem card no planejamento"); return; }
   ed = c ? JSON.parse(JSON.stringify(c)) : { titulo: preset.titulo || "", data: preset.data ?? iso(today()), hora: "18:00", pilar: preset.pilar || "", formato: "Reel", funcao: "", status: preset.status || "ideia", parceria: "", gancho: preset.gancho || "", textoTela: "", roteiro: "", legenda: "", cta: "", notas: preset.notas || "", linkBruto: "", linkEditado: "", linkApoio: "", urlPost: "", checklist: {}, metricas: {} };
   ed.metricas = ed.metricas || {}; ed.checklist = ed.checklist || {};
   edOrder = [...S.conteudos].sort((a, b) => (a.data || "9").localeCompare(b.data || "9")).map(x => x.id);
-  dlg.classList.remove("quick"); QK = null; edTab = "plano"; drawDlg(); if (!dlg.open) dlg.showModal();
+  edSaved = JSON.stringify(ed); dlg.classList.remove("quick"); QK = null; edTab = "plano"; drawDlg(); if (!dlg.open) dlg.showModal();
+}
+let edSaved = "";
+const edOpen = () => dlg.open && ed && ed.id && !QK && !dlg.classList.contains("quick") && dlg.querySelector("#f-titulo");
+function flushEd(){ if (!edOpen()) return; readDlg(); if (JSON.stringify(ed) !== edSaved) autoSave(false); }
+async function autoSave(redraw){
+  if (!ed || !ed.id || !String(ed.titulo || "").trim()) return;
+  const snap = JSON.stringify(ed); const { id, ...data } = JSON.parse(snap); data.atualizadoEm = new Date().toISOString();
+  const prev = edSaved; edSaved = snap; const m = dlg.querySelector(".msave"); if (m) { m.classList.remove("ok"); m.textContent = "Salvando…"; }
+  if (await saveDoc("conteudos", id, data)) { if (redraw && edOpen()) drawDlg(); const m2 = dlg.querySelector(".msave"); if (m2) { m2.classList.add("ok"); m2.textContent = "Salvo ✓"; } }
+  else { edSaved = prev; const m2 = dlg.querySelector(".msave"); if (m2) m2.textContent = "Não salvou. Tenta de novo."; }
 }
 const P = (label, key, type, opts) => {
   const v = ed[key] ?? "";
@@ -1112,7 +1146,7 @@ function drawDlg(){
         <h2>Retenção (do app)</h2><div class="mini">O Instagram só mostra retenção no app. Digite aqui o que aparecer no gráfico.</div>
         <div class="form">${M("Ficam aos 3s (%)", "ret3s")}${M("Ficam no meio (%)", "retMeio")}${M("Chegam ao fim (%)", "retFim")}${M("Tempo médio (s)", "tempoMedio")}</div>`}
     </div></div>
-  <div style="display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line)"><span class="mini" style="margin-right:auto;align-self:center">${c.id ? "Alterações são salvas ao clicar em Salvar" : "Novo conteúdo"}</span><button class="btn" data-act="dclose">Cancelar</button><button class="btn pri" data-act="dsave">Salvar</button></div>`;
+  <div class="mfoot"><span class="msave" role="status">${c.id ? "Status, data e campos salvam sozinhos" : "Novo conteúdo"}</span><button class="btn" data-act="dclose">Fechar</button><button class="btn pri" data-act="dsave">Salvar</button></div>`;
 }
 function readDlg(){
   dlg.querySelectorAll("[data-k]").forEach(el => ed[el.dataset.k] = el.value);
@@ -1123,11 +1157,11 @@ async function saveEd(close = true){
   readDlg(); if (!String(ed.titulo || "").trim()) { toast("Dá um título pro conteúdo"); return false; }
   const { id, ...data } = ed; data.atualizadoEm = new Date().toISOString(); if (!data.criadoEm) data.criadoEm = data.atualizadoEm;
   const nid = await saveDoc("conteudos", id, data); if (!nid) return false;
-  ed.id = nid; toast("Salvo"); if (close) dlg.close(); else drawDlg(); return true;
+  ed.id = nid; edSaved = JSON.stringify(ed); toast("Salvo"); if (close) dlg.close(); else drawDlg(); return true;
 }
 dlg.addEventListener("click", async e => {
   const b = e.target.closest("[data-act]"); if (!b) return; const a = b.dataset.act;
-  if (a === "dclose") dlg.close();
+  if (a === "dclose") { flushEd(); dlg.close(); }
   else if (a === "dtab") { readDlg(); edTab = b.dataset.v; drawDlg(); }
   else if (a === "dsave") saveEd(true);
   else if (a === "dnext") { readDlg(); ed.status = NEXT[ed.status]; await saveEd(false); }
@@ -1135,8 +1169,59 @@ dlg.addEventListener("click", async e => {
   else if (a === "dprev" || a === "dnextc") { const i = edOrder.indexOf(ed.id) + (a === "dprev" ? -1 : 1); if (edOrder[i]) openContent(edOrder[i]); }
   else if (a === "dcopy") { const v = dlg.querySelector("#f-legenda2").value; try { await navigator.clipboard.writeText(v); toast("Legenda copiada"); } catch(err){ const ta = dlg.querySelector("#f-legenda2"); ta.select(); toast("Selecionei a legenda: copie com Ctrl+C"); } }
   else if (a === "ddup") { readDlg(); const { id, ...r } = ed; ed = { ...JSON.parse(JSON.stringify(r)), titulo: r.titulo + " (cópia)", status: "ideia", urlPost: "", metricas: {}, checklist: {}, criadoEm: null }; edTab = "plano"; drawDlg(); toast("Cópia pronta: clique em Salvar"); }
-  else if (a === "ddel") { if (b.dataset.confirm) { await delDoc("conteudos", ed.id); dlg.close(); toast("Excluído"); } else { b.dataset.confirm = "1"; b.textContent = "Confirmar exclusão"; } }
+  else if (a === "ddel") { if (b.dataset.confirm) { const delId = ed.id; ed = null; await delDoc("conteudos", delId); dlg.close(); toast("Excluído"); } else { b.dataset.confirm = "1"; b.textContent = "Confirmar exclusão"; } }
 });
+
+dlg.addEventListener("change", e => {
+  if (!edOpen() || !e.target.matches("[data-k],[data-m],[data-ck]")) return;
+  readDlg(); autoSave(e.target.dataset.k === "status");
+});
+dlg.addEventListener("cancel", () => flushEd());
+dlg.addEventListener("close", () => { if (!dlg.classList.contains("quick")) { if (ed && ed.id && dlg.querySelector("#f-titulo")) { readDlg(); if (JSON.stringify(ed) !== edSaved) autoSave(false); } setTimeout(render, 0); } });
+
+/* ===================== arrastar na esteira ===================== */
+let DRAG = null;
+function dragStart(card, x, y){
+  const col = card.closest(".col"); if (!col || DRAG) return;
+  const r = card.getBoundingClientRect(), g = card.cloneNode(true);
+  g.classList.add("kc-ghost"); g.style.width = r.width + "px"; g.style.left = r.left + "px"; g.style.top = r.top + "px"; document.body.appendChild(g);
+  card.classList.add("kc-drag"); document.body.classList.add("dragging");
+  DRAG = { card, g, id: card.dataset.open, from: col.dataset.st, dx: x - r.left, dy: y - r.top, over: null };
+  if (navigator.vibrate) try { navigator.vibrate(15); } catch(e){}
+}
+function dragMove(x, y){
+  if (!DRAG) return; const d = DRAG;
+  d.g.style.left = (x - d.dx) + "px"; d.g.style.top = (y - d.dy) + "px";
+  const el = document.elementFromPoint(x, y), col = el && el.closest(".kanban .col");
+  if (d.over !== col) { if (d.over) d.over.classList.remove("drop"); d.over = col; if (col) col.classList.add("drop"); }
+  const kb = document.querySelector(".kanban"); if (kb) { const b = kb.getBoundingClientRect(); if (x < b.left + 40) kb.scrollLeft -= 12; else if (x > b.right - 40) kb.scrollLeft += 12; }
+}
+async function dragEnd(){
+  if (!DRAG) return; const d = DRAG; DRAG = null;
+  d.g.remove(); d.card.classList.remove("kc-drag"); document.body.classList.remove("dragging"); if (d.over) d.over.classList.remove("drop");
+  window._noClick = Date.now();
+  const to = d.over && d.over.dataset.st; if (!to || to === d.from) return;
+  const c = S.conteudos.find(x => x.id === d.id); if (!c) return;
+  const { id, ...data } = c; data.status = to; data.atualizadoEm = new Date().toISOString();
+  if (await saveDoc("conteudos", id, data)) toast("Foi para " + stLabel(to));
+}
+document.addEventListener("mousedown", e => {
+  if (e.button !== 0) return; const card = e.target.closest(".kanban .kc"); if (!card) return;
+  const sx = e.clientX, sy = e.clientY;
+  const mv = ev => { if (!DRAG && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 6) dragStart(card, sx, sy); if (DRAG) { ev.preventDefault(); dragMove(ev.clientX, ev.clientY); } };
+  const up = () => { removeEventListener("mousemove", mv); removeEventListener("mouseup", up); dragEnd(); };
+  addEventListener("mousemove", mv); addEventListener("mouseup", up);
+});
+document.addEventListener("touchstart", e => {
+  const card = e.target.closest(".kanban .kc"); if (!card || e.touches.length > 1) return;
+  const t = e.touches[0], sx = t.clientX, sy = t.clientY; let lx = sx, ly = sy;
+  const timer = setTimeout(() => dragStart(card, lx, ly), 350);
+  const cleanup = () => { clearTimeout(timer); removeEventListener("touchmove", mv); removeEventListener("touchend", end); removeEventListener("touchcancel", end); };
+  const mv = ev => { const p = ev.touches[0]; lx = p.clientX; ly = p.clientY; if (DRAG) { ev.preventDefault(); dragMove(lx, ly); } else if (Math.hypot(lx - sx, ly - sy) > 10) cleanup(); };
+  const end = () => { cleanup(); if (DRAG) dragEnd(); };
+  addEventListener("touchmove", mv, { passive: false }); addEventListener("touchend", end); addEventListener("touchcancel", end);
+}, { passive: true });
+document.addEventListener("contextmenu", e => { if (DRAG || e.target.closest(".kanban .kc")) e.preventDefault(); });
 
 /* ===================== BAÚ ===================== */
 const TIPOS = [["ideia","Ideia"],["pergunta","Pergunta da audiência"],["extra","Extra (lifestyle)"],["radar","Do radar"]];
@@ -1810,7 +1895,7 @@ document.addEventListener("submit", async e => {
 document.addEventListener("click", async e => {
   if (e.target.closest("dialog")) return;
   const href = e.target.closest("[data-href]"); if (href && href.dataset.href) { const a = document.createElement("a"); a.href = href.dataset.href; a.target = "_blank"; a.rel = "noopener"; a.click(); return; }
-  const op = e.target.closest("[data-open]"); if (op && op.dataset.open) { openContent(op.dataset.open); return; }
+  const op = e.target.closest("[data-open]"); if (op && op.dataset.open) { if (Date.now() - (window._noClick || 0) < 450) return; openContent(op.dataset.open); return; }
   const b = e.target.closest("[data-act]"); if (!b) return; const a = b.dataset.act;
   if (a === "collapse") { S.ui.collapsed = !S.ui.collapsed; store.set("collapsed", S.ui.collapsed ? "1" : "0"); applyCollapse(); }
   else if (a === "theme") { S.ui.theme = b.dataset.v; store.set("theme", S.ui.theme); applyTheme(); renderChrome(); if (document.querySelector(".sheet")) openSheet(); }
